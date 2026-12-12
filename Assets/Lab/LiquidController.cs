@@ -7,6 +7,8 @@ public sealed class LiquidController {
     public LiquidController(LabGeometry geo,Transform vessel,Shader shader,Mesh volume,bool cup){
         mat=geo.Liquid(shader);lime=cup;
         body=geo.Shape(vessel,"LiquidPivot",volume,mat,Vector3.zero);
+        // Bubbles, the powder packet and the submerged hose render after the liquid.
+        mat.SetFloat("_DepthWrite",0);
         mat.SetVector("_FillAxis",Vector3.up);
         mat.SetVector("_WobbleAxis1",Vector3.right);mat.SetVector("_WobbleAxis2",Vector3.forward);
     }

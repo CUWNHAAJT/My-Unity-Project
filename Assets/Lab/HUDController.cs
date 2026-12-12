@@ -86,7 +86,7 @@ public sealed partial class HUDController:MonoBehaviour {
         if(icon!="")Pic(icon,x+w-43,y+15,24,24,tint);
     }
     void Link(string label,float x,float y,float w,Action act,string color=Teal){
-        Click(Box(x,y,w,44,"FFFFFF00",10),act,label);Label(label,x,y,w,44,15,color,true,C);
+        Click(Box(x,y,w,44,"FFFFFF01",10),act,label);Label(label,x,y,w,44,15,color,true,C);
     }
     void Header(string section,string title){
         Icon("back",20,13,m.Back);Label(section,76,13,252,42,14,Teal,true);

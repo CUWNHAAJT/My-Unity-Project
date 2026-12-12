@@ -69,7 +69,7 @@ public sealed class LabRun {
         if(!CanContinue)return;
         Log?.Write(this,"continue",Fault); Fault=Message="";Revision++;
         if(V.soda && !V.acid)Move(LabStep.AddVinegar);
-        else if(!V.lime)Move(V.lime ? LabStep.AddSoda : LabStep.AddLimewater);
+        else if(!V.lime)Move(LabStep.AddLimewater);
         else Move(LabStep.ConnectTube);
     }
     public void Apply(ZoneType z){

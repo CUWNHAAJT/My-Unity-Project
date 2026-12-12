@@ -26,7 +26,7 @@ public sealed partial class HUDController {
             Link("Dùng bàn 3D",202,h-76,165,()=>{m.Device(false);m.Begin();},Card);
             return;
         }
-        var surf=Box(-ox,-oy,Screen.width/canvas.scaleFactor,Screen.height/canvas.scaleFactor,"00000000",0,null,true);
+        var surf=Box(-ox,-oy,Screen.width/canvas.scaleFactor,Screen.height/canvas.scaleFactor,"00000001",0,null,true);
         surf.name="Chạm dụng cụ";surf.gameObject.AddComponent<TouchSurface>().tap=m.Hit;
         var n=(int)r.Step;bool observe=n==5;bool guided=r.Guided;
         int height=observe?109:166;
@@ -135,7 +135,7 @@ public sealed partial class HUDController {
         bool can=r.CanContinue && r.Step!=LabStep.Observe;
         float y=h-(can?254:211);
         Box(10,y,380,h-y-10,Hud,22,null,true);
-        Label(r.Fault+"    /    Kiểm tra thao tác",28,y+13,345,32,18,Gold,true);
+        Label(r.Fault+"    /    Kiểm tra thao tác",28,y+13,345,32,18,r.Fault=="L3" || r.Fault=="L4"?"FF998F":Gold,true);
         Label(r.Message,28,y+44,345,80,16,Card);
         ActionButton("Làm lại bước này",y+131,m.Again,"reset",true);
         if(can)Link("Tiếp tục quan sát hậu quả",26,y+191,346,m.Proceed,Gold);

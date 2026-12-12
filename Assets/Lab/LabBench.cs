@@ -9,7 +9,7 @@ public sealed class LabBench {
     readonly Material streamMat,band,glow;
     readonly ReactionEffects fx;
     readonly LiquidController flask,cup;
-    public void Dispose(){geo.Release();Object.Destroy(Root.gameObject);}
+    public void Dispose(){geo.Release();if(Root)Object.Destroy(Root.gameObject);}
     public LabBench(Transform anchor,Shader liquid,GameObject[] parts){
         Root=Node(anchor,"Bàn thí nghiệm",Vector3.zero);
         Transform Part(int n,Vector3 pos){

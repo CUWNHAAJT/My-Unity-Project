@@ -29,8 +29,8 @@ public sealed class ReactionEffects {
         Node(bridge,"TubeTip",path[path.Count-1]);
         for(int i=1;i<path.Count;i++)length+=Vector3.Distance(path[i],path[i-1]);
         for(int i=0;i<beads.Length;i++)beads[i]=g.Ball(tube,Vector3.zero,3.5f,white);
-        flask=Emitter(left, P(0,4),.012f,.85f,.043f,.00265f,white);
-        cup=Emitter(right, P(0,14),.002f,.86f,.034f,.003f,white);
+        flask=Emitter(left,P(0,4),.012f,.85f,.043f,.00345f,white);
+        cup=Emitter(right,P(0,14),.0055f,.86f,.038f,.0042f,g.Surface("58B5D0",.93f,1,3012));
         escape=Emitter(left,P(0,84),.0045f,.83f,.064f,.005f,g.Surface("C1E9FC",.31f,.45f,3020));
     }
     static ParticleSystem Emitter(Transform parent,Vector3 pos,float radius,float life,float speed,float size,Material mat){

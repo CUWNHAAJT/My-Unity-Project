@@ -10,6 +10,7 @@ Shader "Custom/LiquidWobble"
         _WobbleAxis1 ("Trục nghiêng 1", Vector) = (0, 1, 0, 0)
         _WobbleAxis2 ("Trục nghiêng 2", Vector) = (0, 0, 1, 0)
         _WobbleX ("Nghiêng 1", Float) = 0.0
+        [Toggle] _DepthWrite ("Write depth", Float) = 1
         _WobbleZ ("Nghiêng 2", Float) = 0.0
     }
 
@@ -24,7 +25,7 @@ Shader "Custom/LiquidWobble"
 
         Pass
         {
-            ZWrite On
+            ZWrite [_DepthWrite]
             Cull Off
             AlphaToMask Off
             Blend SrcAlpha OneMinusSrcAlpha
