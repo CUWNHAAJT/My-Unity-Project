@@ -136,3 +136,11 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Lab 26110 local build files and Vuforia compile-time artifacts
+/work/
+/Assets/VuforiaLicense.cs
+/Assets/VuforiaLicense.cs.meta
+/Assets/Resources/alpha.shader
+/Assets/Resources/alpha.shader.meta
+/Assets/Resources/PerformanceTestRun*.json*

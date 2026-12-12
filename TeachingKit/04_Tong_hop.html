@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26110 • So sánh giấy và AR</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.55 'Segoe UI',Arial,sans-serif;color:#112d43;background:#f4f8fa;margin:0}main{max-width:1260px;margin:auto;padding:28px 30px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(23px,4vw,34px);letter-spacing:-.6px}small{color:#006d63;font-weight:bold;letter-spacing:1.2px}p{color:#496474}header{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}button,.btn{display:inline-block;background:#006e66;color:#fff;cursor:pointer;font:600 14px 'Segoe UI';border:0;padding:12px 18px;border-radius:11px}button:hover,.btn:hover{background:#0b4858}.secondary{background:#e0f4ee;color:#006e66}.secondary:hover{background:#d4ebe8}section{margin:18px 0;background:white;border:1px solid #dce7eb;border-radius:17px;padding:20px}h2{font-size:20px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{padding:8px 7px;text-align:center;border-bottom:1px solid #dce7eb}th{color:#326073;background:#eff6f7;font-size:13px}td:first-child,th:first-child{text-align:left}input,select{font:inherit;border-radius:6px;border:1px solid #c5d9dd;background:white;color:#0c5481;padding:7px;width:71px}input[aria-invalid=true]{border-color:#c4472b;background:#fff1e8}input[type=file]{display:none}button.pick{font-size:12px;padding:8px 11px;background:#e4f4ee;color:#006e66}.code{font-weight:700}output{color:#006d63;font-weight:bold}#note{font-weight:600;color:#a0411b}aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:14px}article{padding:12px;border-radius:12px;background:#f0f6f8}article b{display:block;margin-bottom:8px}article label{display:flex;gap:7px;align-items:center;font-weight:bold;font-size:13px}article i{background:#1c5570;height:10px;border-radius:7px}article label+label i{background:#00937f}details{margin:14px 0}summary{cursor:pointer;font-weight:600;color:#006d63}#summary td{min-width:78px}footer{color:#496474}.status{font-size:13px;margin:0 0 5px;color:#497080}
+@media(max-width:700px){main{padding:17px 10px}section{padding:14px 10px}}
+@media print{header div:last-child,.pick,.btn,#note,.status,details{display:none}main{max-width:none;padding:0}section{break-inside:avoid;padding:6px}input{border:none;width:45px}td,th{font-size:10px;padding:4px}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.scroll{overflow:visible} @page{size:A4 landscape;margin:10mm}}
+</style>
+<main>
+<header><div><small>LAB PROCEDURE GUIDE   /   26110</small><h1>So sánh hướng dẫn giấy và AR</h1></div>
+<div><label class="btn secondary">Mở dữ liệu<input type="file" id="restore" accept=".json"></label>
+<button id="backup" class="secondary">Lưu bản sao</button>
+<button id="export">Xuất bảng CSV</button></div></header>
+<p>10 lượt theo mã ẩn danh. Nhóm A học trên giấy, nhóm B dùng Camera AR ở chế độ Hướng dẫn. Dùng cùng cách bấm giờ cho cả hai nhóm.</p>
+<div class="status" id="status"></div><div id="note" role="alert"></div>
+<section><h2>Kết quả theo nhóm</h2><aside id="bars"></aside><div class="scroll"><table id="summary"></table></div>
+<p class="status">Mỗi chỉ số được tính từ các ô đã nhập hợp lệ. Dấu “–” là chưa có số liệu. Điểm tiến bộ chỉ tính khi người tham gia đã làm cả hai bài. Mẫu nhỏ chỉ dùng để mô tả.</p></section>
+<section><h2>01 &nbsp; Kết quả của từng người</h2>
+<p>Nhập điểm trên 6, thời gian học theo giây và số lỗi trong bài xếp thẻ, vẽ ống. Nút Nạp CSV đọc dòng hoàn thành trong tệp do app xuất. Thời gian thao tác AR không bao gồm lúc đọc bài hoặc mất thẻ.</p>
+<div class="scroll"><table><thead><tr><th>Mã</th><th>Nhóm</th><th>Trước</th><th>Sau</th><th>Tiến bộ</th><th>Học (giây)</th><th>Lỗi bài làm</th><th>AR (giây)</th><th>Lỗi app</th><th>Sai câu hỏi</th><th>SUS</th><th>Nhật ký</th></tr></thead><tbody id="people"></tbody></table></div></section>
+<section><h2>02 &nbsp; Mức dễ sử dụng của ứng dụng</h2><p>Chỉ nhóm B trả lời. Nhập 10 mức từ 1 đến 5 theo đúng thứ tự trên phiếu.</p><div class="scroll"><table id="scale"></table></div>
+<details><summary>Cách tính điểm SUS</summary><p>Với câu lẻ, lấy điểm trả lời trừ 1. Với câu chẵn, lấy 5 trừ điểm trả lời. Cộng 10 giá trị và nhân 2,5. Điểm từ 0 đến 100, không phải phần trăm. Chưa đủ 10 câu thì để trống.</p></details></section>
+<footer>Dữ liệu được xử lý trong trình duyệt trên máy này. Lưu bản sao JSON sau buổi thử nghiệm để mở lại trên máy khác. Tệp CSV dùng để đọc trong Excel. Không nhập tên hoặc thông tin liên hệ.</footer>
+</main>
+<script>
+'use strict'
+const by=id=>document.getElementById(id), key='lab26110.study.v1', rows=Array.from({length:10},(_,i)=>i);
+const code=i=>(i<5?'A':'B')+String(i%5+1).padStart(2,'0')
+const ids=['pre','post','time','errors','active','mistakes','wrong',...rows.map(i=>'q'+i)]
+const bound=k=>k[0]==='q'?[1,5,1]:k==='time'||k==='active'?[0,86400,.001]:['pre','post','errors'].includes(k)?[0,6,1]:[0,99999,1]
+const valid=(v,k)=>{const [a,b,s]=bound(k);return v!==''&&v!=null&&Number.isFinite(+v)&&+v>=a&&+v<=b&&(s!==1||Number.isInteger(+v))}
+const num=(v,k)=>valid(v,k)?Number(v):null
+const stats=x=>{const a=x.filter(v=>v!==null).sort((a,b)=>a-b),n=a.length;return n?[n,a.reduce((s,v)=>s+v,0)/n,(a[Math.floor(n/2)]+a[Math.floor((n-1)/2)])/2]:[0,null,null]}
+const sus=q=>q.length===10&&q.every(v=>valid(v,'q'))?q.reduce((s,v,i)=>s+(i%2?5-v:v-1),0)*2.5:null
+const delta=(a,b)=>a===null||b===null?null:b-a
+const fmt=x=>x===null?'–':x.toLocaleString('vi-VN',{maximumFractionDigits:2})
+function parseLog(txt){
+ let [head,...lines]=txt.trim().replace(/^\ufeff/,'').split(/\r?\n/);
+ const keys=head.split(','), row=lines.map(l=>l.split(',')).find(f=>f[3]==='complete'&&f[4]==='Result')
+ if(!row||row[2]!=='Guided-AR'||row.length!==keys.length||!/^\d{8}_\d{6}_\d{3}_[a-f0-9]{4}$/.test(row[0]))throw Error('Chọn CSV của lượt Hướng dẫn bằng Camera AR đã hoàn thành.')
+ const out=[row[keys.indexOf('active_s')],row[keys.indexOf('mistakes')],row[keys.indexOf('wrong_checks')]]
+ if(!out.every((x,i)=>valid(x,ids[i+4])))throw Error('Tệp thiếu số liệu.')
+ return {id:row[0],out}
+}
+const field=(i,k)=>{const [lo,hi,s]=bound(k);return '<td><input type="number" min="'+lo+'" max="'+hi+'" step="'+s+'" aria-label="'+code(i)+' '+k+'" id="'+k+i+'"></td>'}
+let sessions=Array(10).fill('')
+function body(){
+by('people').innerHTML=rows.map(i=>'<tr><td class="code">'+code(i)+'</td><td>'+(i<5?'Giấy':'AR')+'</td>'+field(i,'pre')+field(i,'post')+'<td><output id="gain'+i+'"></output></td>'+field(i,'time')+field(i,'errors')+(i<5?'<td colspan="5">–</td>':ids.slice(4,7).map(k=>field(i,k)).join('')+'<td id="score'+i+'"></td><td><label class="btn pick" id="pick'+i+'">Nạp CSV<input id="log'+i+'" type="file" accept=".csv"></label></td>')+'</tr>').join('')
+by('scale').innerHTML='<tr><th>Mã</th>'+rows.map(i=>'<th>Câu '+(i+1)+'</th>').join('')+'<th>SUS / 100</th></tr>'+rows.slice(5).map(i=>'<tr><td class="code">'+code(i)+'</td>'+ids.slice(7).map(k=>field(i,k)).join('')+'<td><output id="sus'+i+'"></output></td></tr>').join('')
+for(const i of rows.slice(5))by('log'+i).onchange=async e=>{
+ try{const f=e.target.files[0];if(!f)return;const log=parseLog(await f.text())
+ if(sessions.some((s,j)=>j!==i&&s===log.id))throw Error('Lượt này đã gán cho một người khác.')
+ if(ids.slice(4,7).some(k=>by(k+i).value!=='')&&!confirm('Thay ba số liệu AR của '+code(i)+' bằng tệp này?'))return
+ log.out.forEach((v,j)=>by(ids[j+4]+i).value=v);sessions[i]=log.id;update();by('note').textContent='Đã nạp lượt '+log.id+' cho '+code(i)
+ }catch(err){by('note').textContent=err.message}finally{e.target.value=''}
+}
+}
+const read=()=>rows.map(i=>Object.fromEntries(ids.map(k=>[k,by(k+i)?.value??''])))
+const measure=(v,i)=>{let a=num(v.pre,'pre'),b=num(v.post,'post');return [a,b,delta(a,b),num(v.time,'time'),num(v.errors,'errors'),...i<5?[null,null,null,null]:[num(v.active,'active'),num(v.mistakes,'mistakes'),num(v.wrong,'wrong'),sus(ids.slice(7).map(k=>num(v[k],k)))]]}
+const titles=['Trước','Sau','Tiến bộ','Học (giây)','Lỗi bài làm','AR (giây)','Lỗi app','Sai câu hỏi','SUS']
+function update(){
+ let data=read(),res=data.map(measure),bad=0
+ for(const i of rows){by('gain'+i).textContent=fmt(res[i][2])
+ if(i>=5){by('sus'+i).textContent=by('score'+i).textContent=fmt(res[i][8]);by('pick'+i).firstChild.textContent=sessions[i]?'Đã nạp':'Nạp CSV'}
+ for(const k of ids){let x=by(k+i);if(!x)continue;let invalid=x.validity.badInput||x.value!==''&&!valid(x.value,k);x.setAttribute('aria-invalid',invalid);if(invalid)bad++}
+ }
+ by('note').textContent=bad?'Có '+bad+' ô chưa hợp lệ. Kiểm tra các ô màu đỏ.':''
+ by('export').disabled=bad>0
+ const statsByGroup=[0,5].map(i=>titles.map((_,j)=>stats(res.slice(i,i+5).map(a=>a[j]))))
+ by('summary').innerHTML='<tr><th>Chỉ số</th><th>A · Số lượt</th><th>A · Trung bình</th><th>A · Trung vị</th><th>B · Số lượt</th><th>B · Trung bình</th><th>B · Trung vị</th></tr>'+titles.map((t,j)=>'<tr><td>'+t+'</td>'+statsByGroup.map((a,i)=>a[j].map(x=>'<td>'+(i===0&&j>4?'–':fmt(x))+'</td>').join('')).join('')+'</tr>').join('')
+ by('bars').innerHTML=[0,1,3,4].map(j=>{const vs=statsByGroup.map(a=>a[j][1]),mx=Math.max(...vs,1)
+ return '<article><b>'+titles[j]+' · TB</b>'+vs.map((v,i)=>'<label>'+'AB'[i]+' <i style="width:'+65*v/mx+'%"></i>'+fmt(v)+'</label>').join('')+'</article>'}).join('')
+ try{localStorage.setItem(key,JSON.stringify({data,sessions}));by('status').textContent='Tự lưu trên trình duyệt này.'}catch{by('status').textContent='Trình duyệt không tự lưu được. Hãy dùng Lưu bản sao.'}
+}
+function restore(obj){
+ if(!obj||!Array.isArray(obj.data)||obj.data.length!==10||!obj.data.every(a=>a&&ids.every(k=>typeof a[k]==='string'&&a[k].length<32))||obj.sessions?.length!==10||!obj.sessions.every(s=>typeof s==='string'&&/^[a-f0-9_]*$/.test(s)))throw Error('Bản sao không đúng định dạng.')
+ sessions=obj.sessions;obj.data.forEach((a,i)=>ids.forEach(k=>{if(by(k+i))by(k+i).value=a[k]}));update()
+}
+function download(filename,body,mime){
+ const url=URL.createObjectURL(new Blob([body],{type:mime})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+body()
+try{const cache=localStorage.getItem(key);if(cache)restore(JSON.parse(cache))}catch{}
+update()
+document.querySelectorAll('input[type=number]').forEach(x=>x.oninput=()=>{if(/^(active|mistakes|wrong)/.test(x.id))sessions[+x.id.slice(-1)]='';update()})
+by('backup').onclick=()=>download('Lab26110.json',JSON.stringify({data:read(),sessions}),'application/json')
+by('restore').onchange=async e=>{try{let f=e.target.files[0];if(f&&confirm('Khôi phục bản sao và thay bảng đang mở?'))restore(JSON.parse(await f.text()))}catch(err){by('note').textContent=err.message}finally{e.target.value=''}}
+by('export').onclick=()=>{let output=[['Mã','Nhóm',...titles,...rows.map(i=>'SUS_'+(i+1)),'Mã lượt AR'],...read().map((v,i)=>[code(i),i<5?'Giấy':'AR',...measure(v,i),...ids.slice(7).map(k=>i<5?'':num(v[k],k)),sessions[i]])];download('So_sanh_giay_AR.csv','\ufeff'+output.map(r=>r.join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+</script></html>

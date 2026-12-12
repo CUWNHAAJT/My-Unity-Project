@@ -90,27 +90,7 @@ public class LabLiquidController : MonoBehaviour
 
     private void UpdateShaderAxes()
     {
-        Vector3 fillAxis, wobble1, wobble2;
-
-        if (huongMiengBinh == TrucBinh.TrucX_Do)
-        {
-            fillAxis = flaskTransform.right;
-            wobble1 = flaskTransform.up;
-            wobble2 = flaskTransform.forward;
-        }
-        else if (huongMiengBinh == TrucBinh.TrucY_XanhLa)
-        {
-            fillAxis = flaskTransform.up;
-            wobble1 = flaskTransform.right;
-            wobble2 = flaskTransform.forward;
-        }
-        else
-        {
-            fillAxis = flaskTransform.forward;
-            wobble1 = flaskTransform.right;
-            wobble2 = flaskTransform.up;
-        }
-
+        Vector3 fillAxis = Vector3.up, wobble1 = Vector3.right, wobble2 = Vector3.forward;
         liquidMat.SetVector("_FillAxis", fillAxis);
         liquidMat.SetVector("_WobbleAxis1", wobble1);
         liquidMat.SetVector("_WobbleAxis2", wobble2);

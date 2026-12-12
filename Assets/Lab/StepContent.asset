@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 549a0473aa2996b4ba57f94e7c6d2856, type: 3}
+  m_Name: StepContent
+  m_EditorClassIdentifier: Assembly-CSharp::Lab26110.StepContent
+  titles:
+  - "R\xF3t gi\u1EA5m"
+  - "R\xF3t n\u01B0\u1EDBc v\xF4i"
+  - "Th\u1EA3 baking soda"
+  - "L\u1EAFp \u1ED1ng d\u1EABn"
+  - "Quan s\xE1t"
+  hints:
+  - "R\xF3t gi\u1EA5m \u0111\xE3 pha n\u01B0\u1EDBc v\xE0o b\xECnh tam gi\xE1c."
+  - "R\xF3t n\u01B0\u1EDBc v\xF4i trong \u0111\u1EBFn 3/4 c\u1ED1c."
+  - "Th\u1EA3 g\xF3i baking soda v\xE0o b\xECnh tam gi\xE1c."
+  - "G\u1EAFn ngay n\xFAt v\xE0o mi\u1EC7ng b\xECnh. \u0110\u1EC3 \u0111\u1EA7u \u1ED1ng ng\u1EADp trong n\u01B0\u1EDBc v\xF4i."
+  - "Quan s\xE1t b\u1ECDt kh\xED trong b\xECnh v\xE0 s\u1EF1 thay \u0111\u1ED5i c\u1EE7a n\u01B0\u1EDBc v\xF4i."
+  tools:
+  - "Gi\u1EA5m"
+  - "N\u01B0\u1EDBc v\xF4i"
+  - Baking soda
+  - "\u1ED0ng d\u1EABn"
+  - "N\u01B0\u1EDBc c\u1EA5t"
+  equations:
+  - "NaHCO\u2083 + CH\u2083COOH \u2192 CH\u2083COONa + H\u2082O + CO\u2082\u2191"
+  - "CO\u2082 + Ca(OH)\u2082 \u2192 CaCO\u2083\u2193 + H\u2082O"
+  checks:
+  - prompt: "N\u01B0\u1EDBc v\xF4i trong d\xF9ng \u0111\u1EC3 l\xE0m g\xEC?"
+    choices:
+    - "T\u1EA1o th\xEAm kh\xED"
+    - "Nh\u1EADn bi\u1EBFt CO\u2082"
+    - "L\xE0m ngu\u1ED9i b\xECnh"
+    correct: 1
+    why: "CO\u2082 t\xE1c d\u1EE5ng v\u1EDBi n\u01B0\u1EDBc v\xF4i t\u1EA1o k\u1EBFt t\u1EE7a CaCO\u2083 m\xE0u tr\u1EAFng."
+  - prompt: "\u0110\u1EB7t \u0111\u1EA7u \u1ED1ng b\xEAn c\u1ED1c \u1EDF \u0111\xE2u?"
+    choices:
+    - "Ng\u1EADp trong dung d\u1ECBch"
+    - "Ngay tr\xEAn m\u1EB7t n\u01B0\u1EDBc"
+    - "T\u1EF1a tr\xEAn mi\u1EC7ng c\u1ED1c"
+    correct: 0
+    why: "\u0110\u1EA7u \u1ED1ng ph\u1EA3i ng\u1EADp \u0111\u1EC3 kh\xED s\u1EE5c qua dung d\u1ECBch."
+  - prompt: "B\u1EA1n th\u1EA5y g\xEC trong c\u1ED1c?"
+    choices:
+    - "Dung d\u1ECBch chuy\u1EC3n xanh"
+    - "Dung d\u1ECBch v\u1EABn trong"
+    - "N\u01B0\u1EDBc v\xF4i v\u1EA9n \u0111\u1EE5c tr\u1EAFng"
+    correct: 2
+    why: "C\xE1c h\u1EA1t CaCO\u2083 kh\xF4ng tan l\xE0m n\u01B0\u1EDBc v\xF4i v\u1EA9n \u0111\u1EE5c."
+  quiz:
+  - prompt: "Sau khi th\u1EA3 g\xF3i b\u1ED9t, c\u1EA7n l\xE0m g\xEC ngay?"
+    choices:
+    - "R\xF3t n\u01B0\u1EDBc v\xF4i"
+    - "G\u1EAFn n\xFAt v\xE0 \u1ED1ng d\u1EABn"
+    - "\u0110\u1EE3i h\u1EBFt b\u1ECDt"
+    correct: 1
+    why: "N\u01B0\u1EDBc v\xF4i c\u1EA7n \u0111\u01B0\u1EE3c chu\u1EA9n b\u1ECB t\u1EEB tr\u01B0\u1EDBc. G\u1EAFn n\xFAt ngay \u0111\u1EC3 h\u1EA1n ch\u1EBF kh\xED tho\xE1t."
+  - prompt: "Gi\u1EA5m ph\u1EA3n \u1EE9ng v\u1EDBi NaHCO\u2083 t\u1EA1o ra nh\u1EEFng ch\u1EA5t n\xE0o?"
+    choices:
+    - "CH\u2083COONa, H\u2082O v\xE0 CO\u2082"
+    - "CaCO\u2083 v\xE0 H\u2082O"
+    - "CH\u2083COONa, H\u2082O v\xE0 O\u2082"
+    correct: 0
+    why: "Axit axetic t\xE1c d\u1EE5ng v\u1EDBi natri hi\u0111rocacbonat t\u1EA1o mu\u1ED1i, n\u01B0\u1EDBc v\xE0 CO\u2082."
+  - prompt: "V\xEC sao n\u01B0\u1EDBc v\xF4i v\u1EA9n \u0111\u1EE5c?"
+    choices:
+    - "Gi\u1EA5m l\xE0m \u0111\u1ED5i m\xE0u n\u01B0\u1EDBc"
+    - "B\u1ECDt kh\xED l\xE0 ch\u1EA5t r\u1EAFn"
+    - "CaCO\u2083 k\u1EBFt t\u1EE7a trong c\u1ED1c"
+    correct: 2
+    why: "CO\u2082 ph\u1EA3n \u1EE9ng v\u1EDBi Ca(OH)\u2082 t\u1EA1o CaCO\u2083 kh\xF4ng tan v\xE0 n\u01B0\u1EDBc."
+  delay: 1.5
+  tau: 6
+  total: 10
+  threshold: 6
+  lossLimit: 0.5
+  pourSeconds: 2.2
