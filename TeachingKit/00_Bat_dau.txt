@@ -1,46 +1,61 @@
-LAB PROCEDURE GUIDE   /   26110
-ĐIỀU CHẾ VÀ NHẬN BIẾT CO₂
+CO₂ STUDIO 2.0.0
+Lab Procedure Guide · Đề tài 26110
+Điều chế và nhận biết CO₂
 
-1. Dùng Camera AR trên Android
-   • Cài LabProcedureGuide.apk trên máy Android 10 trở lên, chip ARM64.
-   • In 01_The_quet_AR.pdf trên A4 ngang, chọn Actual size hoặc 100%.
-     Đo cạnh ngang ảnh là 20 cm. Vạch dưới ảnh phải dài 5 cm.
-   • Đặt tờ giấy nằm phẳng, đủ sáng. Mở bài học, xem dụng cụ, chọn
-     Hướng dẫn và Camera AR. Cấp quyền camera khi điện thoại hỏi.
-   • Cầm điện thoại dọc, hướng vào cả bốn góc thẻ. Bàn ảo chỉ hiện
-     khi nhận ra đúng ảnh. Nếu mất dấu, đưa đủ bốn góc vào hình.
-   • Nếu cần luyện thao tác khi chưa có thẻ, chọn Bàn 3D.
-     Đây là mô hình cố định, không đo khả năng nhận diện ảnh.
+1. Chuẩn bị thiết bị
 
-2. Thao tác
-   • Chọn ô có vạch xanh rồi chạm vào dụng cụ có viền sáng.
-     Cũng có thể kéo ô thả lên vật đích.
-   • Giấm vào bình bên trái. Nước vôi vào cốc bên phải.
-     Sau khi thả gói bột vào bình, gắn ống ngay vào miệng bình.
-   • Câu hỏi xuất hiện ở bước 2, 4 và 5. Trả lời đúng để tiếp tục.
-     Biểu tượng quyển sách mở phần lý thuyết. Mũi tên tròn để làm lại.
-   • Trong Tự làm, thử nước cất thay giấm rồi thả bột sau khi chuẩn bị
-     nước vôi. Dùng Làm lại bước này để sửa mà vẫn giữ số lỗi.
-   • Chất lỏng có màu và các hạt trong ống dùng để minh họa.
-     Thí nghiệm trên app là mô phỏng định tính.
+   Windows 64 bit
+   • Giải nén Downloads/CO2Studio-Windows.zip.
+   • Mở thư mục CO2 Studio rồi bấm đúp CO2Studio.exe.
+   • Giữ nguyên các thư mục và tệp DLL đi kèm.
 
-3. Xem trên Windows
-   Giải nén toàn bộ gói Windows rồi mở LabProcedureGuide.exe.
-   Chọn Bàn 3D để dùng chuột, không cần camera và thẻ.
-   Giữ nguyên các thư mục dữ liệu đi kèm tệp chạy.
+   Android 10 trở lên, ARM64
+   • Chuyển Downloads/CO2Studio.apk vào điện thoại và cài đặt.
+   • Mở CO2 Studio. Chọn Bàn 3D để thao tác ngay.
 
-4. So sánh với bản giấy
-   • Người điều phối đọc trang 1 trong 03_Phieu_danh_gia.pdf trước.
-     Không phát trang này vì có đáp án. Điền liên hệ và thời hạn lưu
+   Dùng thẻ ảnh
+   • In 01_The_quet_AR.pdf trên A4 ngang ở tỉ lệ 100%.
+     Cạnh ngang của ảnh cần dài 20 cm, vạch chuẩn dài 5 cm.
+   • Đặt thẻ nằm phẳng, đủ sáng. Chọn Quét AR ở phía trên.
+     Cấp quyền camera khi có yêu cầu và đưa đủ bốn góc thẻ vào hình.
+   • Nếu mất dấu, căn lại thẻ để tiếp tục. Có thể chuyển về Bàn 3D
+     mà vẫn giữ bước đang làm. Bản Windows dùng webcam khi quét.
+
+2. Thực hành
+
+   • Ở Hướng dẫn, chạm vào gợi ý hoặc dụng cụ có vòng sáng.
+     Bạn cũng có thể chọn ô hóa chất rồi chạm vào vật đích hoặc kéo thả.
+   • Rót giấm vào bình bên trái. Rót nước vôi vào cốc bên phải.
+     Thả baking soda vào bình rồi gắn ống ngay vào miệng bình.
+     Quan sát khí đi qua ống và nước vôi đục dần.
+   • Trả lời câu hỏi tại các bước 2, 4 và 5. Nút thông tin (i) mở
+     hai phương trình. Nút mũi tên tròn cho phép bắt đầu lại.
+   • Để luyện tập độc lập, bấm Hướng dẫn ở góc dưới bên trái và
+     chọn Tự làm. Đổi chế độ bắt đầu một lượt mới.
+   • Dùng Thử lại để sửa bước sai và giữ số lỗi đã ghi nhận.
+     Các màu và hạt khí là hình ảnh minh họa.
+
+3. Xem kết quả và nhật ký
+
+   • Chọn Ôn tập 3 câu nếu muốn lưu thêm điểm ôn tập.
+   • Tại màn hình kết quả, chọn Xem dữ liệu. Có thể mở lại Lịch sử
+     bằng biểu tượng danh sách phía trên bàn thí nghiệm.
+   • Chọn CSV cùng dòng với lượt cần lấy. Trên Windows, ứng dụng mở
+     thư mục nhật ký. Trên Android, tìm bản xuất trong Download/Lab26110.
+
+4. Tổ chức buổi so sánh với hướng dẫn giấy
+
+   • Người điều phối đọc trang 1 của 03_Phieu_danh_gia.pdf trước.
+     Trang này có đáp án, hãy giữ riêng. Điền liên hệ và thời hạn lưu
      dữ liệu trước khi phát phiếu đồng ý.
-   • Nhóm A đọc 02_Huong_dan_giay.pdf. Nhóm B dùng Hướng dẫn với AR.
-     Cả hai làm hai bài 6 câu ngoài ứng dụng. Làm bài ôn tập 3 câu
+   • Nhóm A đọc 02_Huong_dan_giay.pdf. Nhóm B chọn Quét AR và
+     Hướng dẫn trước khi thao tác đầu tiên, giữ AR suốt lượt đo.
+     Cả hai nhóm làm hai bài 6 câu ngoài ứng dụng. Để phần ôn tập
      trong ứng dụng sau khi hoàn tất phần đánh giá chung.
-   • Chạm Xuất nhật ký CSV ở màn kết quả. Trên Android, mở thư mục
-     Download/Lab26110. Trên Windows, ứng dụng mở thư mục nhật ký.
-     Biểu tượng đồng hồ trong Thư viện cho phép xuất lại.
-   • Mở 04_Tong_hop.html bằng Chrome. Nhập điểm, thời gian học đo
-     bằng đồng hồ, số lỗi bài chuyển giao và 10 mức SUS của nhóm B.
-     Nạp CSV của lượt Guided-AR đã hoàn tất ở đúng dòng B01 đến B05.
-   • Dùng Lưu bản sao để giữ tệp JSON có thể nạp lại. Xuất CSV để xem
-     trong Excel. Dữ liệu do người điều phối thu, không có lượt mẫu sẵn.
+   • Mở 04_Tong_hop.html bằng trình duyệt. Nhập điểm, thời gian học,
+     số lỗi bài chuyển giao và 10 mức đánh giá SUS của nhóm B.
+     Nạp CSV của lượt Guided-AR hoàn tất vào đúng dòng B01 đến B05.
+   • Dùng Lưu bản sao để giữ tệp JSON và Xuất CSV để xem trong Excel.
+     Chỉ nhập dữ liệu đã thu được với sự đồng ý của người tham gia.
+
+Mở README.md ở thư mục gốc để xem hướng dẫn cho Unity và cách đóng gói.

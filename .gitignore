@@ -144,3 +144,6 @@ crashlytics-build.properties
 /Assets/Resources/alpha.shader
 /Assets/Resources/alpha.shader.meta
 /Assets/Resources/PerformanceTestRun*.json*
+
+# Only the maintained release APK belongs in source control.
+!/Downloads/CO2Studio.apk

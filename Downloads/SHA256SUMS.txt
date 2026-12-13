@@ -1,0 +1,5 @@
+bbb5e677726116c0a734493be6d25d9bc38cf951551e0f51c7d60e157509670d  Downloads/CO2Studio-Windows.zip
+5a809db3e6388bde5e66ee020e8705e1479f31c0a3de6bf0d1d68ad0d1574260  Downloads/CO2Studio.apk
+ae5b97b8784b526c4d6c349450b0457d282f080eeaf32a4f555f19b4a906ac03  TeachingKit/01_The_quet_AR.pdf
+0287a5527b6e9316ba0534757c59c17716ee68434cf395500a990a4c6c45774f  Assets/Lab/Resources/Art/target.jpg
+47a1a1d41a5268e30910ba4ca9f8650cbe6c1cb3abdcb87163355d02359d7bab  Packages/com.ptc.vuforia.engine-11.4.4.tgz

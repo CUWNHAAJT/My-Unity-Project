@@ -1,224 +1,315 @@
-# Lab Procedure Guide 26110 — Điều chế và nhận biết CO₂
+# CO₂ Studio
 
-Ứng dụng tiếng Việt chạy bằng Unity. Bài học có 5 bước thực hành, 3 câu hỏi trong lúc làm và 3 câu ôn tập cuối bài. Bạn có thể dùng chuột trên máy tính hoặc dùng camera điện thoại để đặt dụng cụ lên một thẻ ảnh.
+**Lab Procedure Guide · Đề tài 26110 · Phiên bản 2.0.0**
 
-## 1. Mở ngay trên máy tính khi chưa có Android
+Ứng dụng mô phỏng điều chế và nhận biết khí CO₂ bằng Unity và thực tế tăng cường (AR).
 
-1. Trong thư mục nhận sản phẩm, mở `Windows` rồi bấm đúp **LabProcedureGuide.exe**. Trên máy này cũng có thể mở `E:\LabProcedureGuide-AR\Builds\Windows\LabProcedureGuide.exe`. Nếu nhận tệp `Lab26110_Windows.zip`, hãy chọn **Extract All / Giải nén tất cả** trước. Giữ nguyên các thư mục và tệp DLL đi kèm.
-2. Bấm **Bắt đầu bài học → Xem dụng cụ → Chọn chế độ**.
-3. Chọn **Hướng dẫn** và **Bàn 3D**, sau đó bấm **Mở bàn 3D**. Máy tính sẽ hiện bình tam giác bên trái và cốc bên phải. Không cần mở Unity, bật webcam hay in thẻ.
-4. Dùng chuột trái chọn ô có vạch xanh ở dưới rồi bấm lên đúng dụng cụ ở giữa màn hình. Bạn cũng có thể giữ chuột và kéo ô đó tới dụng cụ rồi thả. Chờ hoạt ảnh kết thúc trước khi chọn ô tiếp theo.
+![Bọt khí đi từ bình tam giác qua ống dẫn vào cốc nước vôi trong CO₂ Studio](Docs/Images/phan-ung.png)
 
-**Lượt đầu nên làm như sau**
+## 1. Tổng quan
 
-| Bước | Bạn thao tác | Dấu hiệu để đi tiếp |
+CO₂ Studio cho phép người học tự sắp xếp các thao tác trong một thí nghiệm ảo. Khi giấm tiếp xúc với baking soda, bọt khí xuất hiện trong bình. Nếu gắn ống dẫn kịp thời, người học sẽ thấy khí đi sang cốc và nước vôi chuyển từ trong sang đục. Có thể làm lại lượt tiếp theo và thay đổi thời điểm nối ống để so sánh kết quả.
+
+Ứng dụng mở thẳng vào bàn thí nghiệm. Thanh trên chọn môi trường. Nút ở góc dưới bên trái chọn cách thực hành.
+
+| Vị trí | Lựa chọn | Tác dụng |
 | --- | --- | --- |
-| 1. Rót giấm | Chọn **Giấm**, bấm vào thân bình tam giác bên trái. | Ca nghiêng, chất lỏng dâng lên. Khi rót xong, ứng dụng mở bước 2. |
-| 2. Rót nước vôi | Chọn **Nước vôi**, bấm vào cốc bên phải. | Cốc đầy khoảng 3/4. Chọn **Nhận biết CO₂** khi được hỏi công dụng của nước vôi. |
-| 3. Thả bột | Chọn **Baking soda**, bấm vào bình bên trái. | Gói bột rơi vào bình. Ô Ống dẫn sáng lên. Chuyển ngay sang bước 4. |
-| 4. Nối ống | Chọn **Ống dẫn**, bấm đúng **miệng bình bên trái** có vòng xanh. | Nút và ống tự gắn, đầu còn lại đi vào cốc. Chọn **Ngập trong dung dịch**. |
-| 5. Quan sát | Đợi khoảng 6 giây. Có thể mở **Giải thích hiện tượng** rồi chọn **Quan sát tiếp**. | Khí đi qua ống, nước vôi đục dần. Chọn **Nước vôi vẩn đục trắng** để xem kết quả. |
+| Phía trên | **Bàn 3D** | Xoay và phóng to bộ dụng cụ trong phòng thí nghiệm ảo. Dùng được khi không có camera hay thẻ in. |
+| Phía trên | **Quét AR** | Đặt bộ dụng cụ lên một thẻ ảnh qua camera. Có thể chuyển qua lại với Bàn 3D mà vẫn giữ bước đang thực hiện. |
+| Góc dưới bên trái | **Hướng dẫn** | Làm theo vòng sáng, tên dụng cụ và gợi ý ngắn tại từng bước. |
+| Góc dưới bên trái | **Tự làm** | Tự chọn hóa chất và thứ tự thao tác. Có thêm nước cất để thử đối chứng. Đổi chế độ sẽ bắt đầu lượt mới. |
 
-Màn hình kết quả cho biết thời gian, số lỗi thao tác, số câu trả lời sai và tỉ lệ khí đã đi vào cốc trong mô phỏng. Bấm **Ôn tập 3 câu**, chọn một đáp án mỗi câu, đọc giải thích rồi bấm **Câu tiếp theo** hoặc **Xem điểm**. Nếu muốn giữ cả điểm ôn tập, chọn **Xuất CSV kèm điểm** ở màn cuối.
+Một lượt gồm **5 bước thực hành**, **3 câu hỏi tại các bước 2, 4, 5** và phần ôn tập tự chọn gồm **3 câu**. Màu chất lỏng, hạt khí và phần trăm khí trong cốc là các giá trị minh họa của mô hình.
 
-Để thử tính năng báo lỗi, bấm **Thử chế độ Tự làm → Mở bàn 3D**, chọn **Giấm** rồi bấm nhầm vào cốc bên phải. Ứng dụng báo **L1**. Bấm **Làm lại bước này** rồi rót vào bình bên trái. Bộ đếm vẫn giữ số lỗi đã mắc.
+[Quá trình xây dựng](#quy-trinh) · [Cài môi trường](#cai-dat) · [Chạy trong Unity](#chay-unity) · [Thao tác](#thao-tac) · [Bản chạy sẵn](#tai-ve) · [Tự đóng gói](#dong-goi) · [Khắc phục lỗi](#xu-ly-loi)
 
-- Nút hình quyển sách mở lại hai phương trình. Nút mũi tên tròn bắt đầu lại cả lượt sau khi xác nhận.
-- Mũi tên quay lại hoặc phím **Esc** mở lựa chọn rời bàn. Bấm **Tiếp tục thực hành** nếu muốn ở lại.
-- Khi cần gửi cho bạn khác dùng Windows, gửi cả `Lab26110_Windows.zip`. Chỉ gửi tệp EXE sẽ thiếu dữ liệu của Unity.
+<a id="quy-trinh"></a>
+## 2. Quá trình xây dựng sản phẩm
 
-## 2. Các tệp đã bàn giao
+### Bước 1. Xác định mục tiêu và trình tự thí nghiệm
 
-| Tệp hoặc thư mục | Dùng khi nào |
-| --- | --- |
-| `Windows/LabProcedureGuide.exe` | Chạy trực tiếp trên Windows 64 bit. |
-| `Lab26110_Windows.zip` | Mang bản Windows sang máy khác. |
-| `LabProcedureGuide.apk` | Cài thử trên Android 10 trở lên, bộ xử lý ARM64, hỗ trợ OpenGL ES 3. |
-| `01_The_quet_AR.pdf` | In thẻ để camera nhận diện khi dùng AR. |
-| `Lab26110_Unity.zip` | Mã nguồn đã kèm gói Vuforia, mở bằng Unity để sửa hoặc xuất lại. |
-| `Lab26110_Tai_lieu.zip` | Thẻ, hướng dẫn giấy, phiếu đánh giá, bảng tổng hợp ngoại tuyến và ghi chú cho lớp học. Các tệp này cũng có trong `TeachingKit` của mã nguồn. |
-| `README.md` | Cách dùng, quá trình thực hiện và cách mở lại dự án. |
+Từ yêu cầu của đề tài, nhóm chia thí nghiệm thành hai việc cần quan sát. Trong bình tam giác, giấm và baking soda sinh ra CO₂. Trong cốc, CO₂ đi qua nước vôi tạo kết tủa trắng. Hai phương trình được đặt dưới nút **ⓘ** để người học mở khi cần.
 
-## 3. Các bước đã thực hiện trên máy này
+| Vị trí | Phương trình mô phỏng | Dấu hiệu trên màn hình |
+| --- | --- | --- |
+| Bình tam giác | NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂↑ | Gói bột rơi xuống, bọt khí đi lên. |
+| Cốc nước vôi | CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O | Bọt khí đi ra ở đầu ống, dung dịch đục dần. |
 
-### Bước 1. Đọc yêu cầu và xem dự án gốc
+Từ hai hiện tượng đó, nhóm xác định thứ tự chuẩn bị dung dịch, thả bột, gắn ống và quan sát. Mỗi bước có một thao tác hợp lệ, một dấu hiệu hoàn tất và điều kiện chuyển bước. Nội dung câu hỏi, đáp án và thời lượng được lưu trong [StepContent.asset](Assets/Lab/StepContent.asset) để có thể điều chỉnh trong Inspector.
 
-Đọc file Word **Kế hoạch thống nhất Đề tài 26110 Lab Procedure Guide**. Chốt một thí nghiệm điều chế và nhận biết CO₂ trên một thẻ ảnh. Xem [video AR Chemistry Lab](https://www.youtube.com/watch?v=WzikXYOd0E8) để tham khảo bố cục dọc và thao tác chọn dụng cụ ở cạnh dưới.
+### Bước 2. Thiết lập dự án Unity
 
-Kiểm tra [kho mã nguồn của nhóm](https://github.com/CUWNHAAJT/My-Unity-Project). Bản gốc đã có camera AR, một ảnh nhận diện, mô hình bình, phần hiển thị chất lỏng và các nút thử hóa chất. Phần cần phát triển tiếp là toàn bộ luồng học, các bước tương tác, mô phỏng phản ứng, bắt lỗi, kiểm tra và lưu kết quả.
+1. Dùng Unity **6000.6.4f1** và hệ thống dựng hình Universal Render Pipeline (URP). Thiết lập chất lượng riêng cho máy tính và điện thoại.
+2. Dùng Input System để nhận chuột và cảm ứng, dùng uGUI để hiển thị các nút trên mô hình.
+3. Khai báo gói Vuforia Engine trong [Packages/manifest.json](Packages/manifest.json). Gói cài đặt định dạng `.tgz` nằm trong dự án và được quản lý bằng Git LFS.
+4. Chọn [LabProcedure.unity](Assets/Scenes/LabProcedure.unity) làm cảnh khởi động duy nhất trong [danh sách cảnh của bản dựng](ProjectSettings/EditorBuildSettings.asset).
 
-### Bước 2. Lấy mã nguồn và tách nhánh
+### Bước 3. Thiết lập thẻ ảnh và camera
 
-Đặt dự án ở `E:\LabProcedureGuide-AR` để còn đủ chỗ cho Unity tải thư viện và biên dịch. Bắt đầu từ commit `e86d9c3` của nhánh `main`. Có thể lấy lại **bản gốc** trên máy mới bằng các lệnh sau.
+- Dùng một ảnh nhận diện tên `tamgiac` cho cả bàn. [Bộ dữ liệu Vuforia](Assets/StreamingAssets/Vuforia/) gồm `BinhTamGiac_Ar.xml` và `BinhTamGiac_Ar.dat`. Chiều rộng khai báo là **0,20 m**, tương ứng cạnh ngang 20 cm trên thẻ in.
+- Đặt một camera cho Bàn 3D. Khi người dùng chọn Quét AR trên Android, [TargetStatusRelay.cs](Assets/Lab/TargetStatusRelay.cs) xin quyền camera, khởi động Vuforia và báo trạng thái nhận diện thẻ.
+- Trong bản Windows chạy độc lập, [DesktopScanner.cs](Assets/Lab/DesktopScanner.cs) đọc hình từ webcam, tìm vùng có màu phù hợp rồi so mẫu bên trong với ảnh thẻ. Đây là bộ nhận diện riêng cho thẻ của dự án. Trong Unity Editor và trên Android, đường quét dùng Vuforia.
+- Khi mất dấu thẻ, ứng dụng ẩn dụng cụ, tạm dừng thời gian và hoạt ảnh của lượt. Khi nhận lại thẻ, người học tiếp tục tại bước đang làm.
+
+### Bước 4. Dựng bộ dụng cụ và chất lỏng
+
+[LabGeometry.cs](Assets/Lab/LabGeometry.cs) tạo hình bình và cốc bằng cách xoay đường biên của từng vật quanh trục đứng. [LabBench.cs](Assets/Lab/LabBench.cs) đặt bình tam giác bên trái, cốc bên phải, thêm miệng bình, vạch chia, bóng tiếp xúc, gói bột và ca rót. Cả hai môi trường dùng chung bộ dụng cụ này.
+
+[LiquidController.cs](Assets/Lab/LiquidController.cs) điều khiển mực chất lỏng, độ nghiêng mặt thoáng khi rót và độ đục của nước vôi. [Glass.shader](Assets/Lab/Resources/Glass.shader) tạo phản sáng trên thủy tinh. [LiquidWobble.shader](Assets/Shader/LiquidWobble.shader) hiển thị phần chất lỏng bên dưới mặt thoáng.
+
+### Bước 5. Lập trình thao tác và điều kiện chuyển bước
+
+[DropZone.cs](Assets/Lab/DropZone.cs) xác định người dùng đang chạm vào thân bình, miệng bình hay cốc. [LabManager.cs](Assets/Lab/LabManager.cs) nhận lệnh chọn, chạm hoặc kéo thả rồi chuyển cho [LabRun.cs](Assets/Lab/LabRun.cs) xử lý.
+
+Ví dụ, khi chọn **Ống dẫn**, vị trí đích là miệng bình tam giác. Nếu người học thả đúng, nút và ống được gắn vào bình. Nếu thả sai trong chế độ Tự làm, ứng dụng chỉ ra vị trí cần sửa. Nút **Thử lại** khôi phục trạng thái trước thao tác và giữ số lỗi đã ghi nhận.
+
+### Bước 6. Mô phỏng phản ứng theo thời gian
+
+[ReactionSimulator trong LabTypes.cs](Assets/Lab/LabTypes.cs) theo dõi lượng khí còn lại, lượng đã thoát ra ngoài và lượng đi vào cốc. [ReactionEffects.cs](Assets/Lab/ReactionEffects.cs) dùng các giá trị này để điều khiển bọt khí trong bình, dọc ống và trong cốc.
+
+- Một lần rót kéo dài khoảng **2,2 giây**. Sau khi thả bột vào giấm, mô hình có độ trễ **1,5 giây** trước khi khí bắt đầu thoát.
+- Ở chế độ Hướng dẫn, khi khoảng một phần tư lượng khí đã thoát mà ống chưa gắn, mô hình tạm giữ phần khí còn lại để người học tìm đúng vị trí.
+- Ở chế độ Tự làm, nối ống muộn có thể làm thất thoát hơn nửa lượng khí. Cốc sẽ ít đục hơn. Phần quan sát kéo dài khoảng **6 giây**.
+
+### Bước 7. Thiết kế giao diện và ghi nhận kết quả
+
+Bộ điều khiển [StudioView.cs](Assets/Lab/StudioView.cs) xử lý góc nhìn, thao tác kéo để xoay và thu phóng. Giao diện đặt lựa chọn môi trường ở trên, dụng cụ ở dưới và gợi ý cạnh vật cần chạm. Câu hỏi xuất hiện sát mép dưới để người học vẫn nhìn thấy hiện tượng.
+
+[HUDController.cs](Assets/Lab/HUDController.cs), [HUDLab.cs](Assets/Lab/HUDLab.cs) và [HUDResults.cs](Assets/Lab/HUDResults.cs) phụ trách bố cục, tương tác và kết quả. [SessionLogger.cs](Assets/Lab/SessionLogger.cs) tạo nhật ký CSV cục bộ cho từng lượt, ghi lại thời gian, lỗi, câu trả lời và kết quả ôn tập.
+
+### Bước 8. Kiểm tra từng phần và chạy xuyên suốt
+
+Trước khi xuất ứng dụng, công cụ [LabBuilder.cs](Assets/Lab/Editor/LabBuilder.cs) kiểm tra liên kết giữa cảnh, camera, dữ liệu bài học và các mẫu đối tượng. [LabChecks.cs](Assets/Lab/Editor/LabChecks.cs) kiểm tra cả trình tự đúng, mất dấu thẻ, làm lại bước và sáu nhóm lỗi. Sau đó [LabPlayback.cs](Assets/Lab/LabPlayback.cs) chạy một lượt tự động trên Windows bằng thao tác bấm, kéo thả và trả lời câu hỏi. Kết quả cụ thể nằm ở [mục kiểm thử](#kiem-thu).
+
+<a id="cai-dat"></a>
+## 3. Cài môi trường phát triển trên Windows
+
+Phần này dành cho người muốn mở, chỉnh sửa hoặc biên dịch dự án. Các bước dưới đây thực hiện trên Windows 64 bit.
+
+### 3.1. Cài Git, Git LFS và lấy dự án
+
+1. Cài [Git cho Windows](https://git-scm.com/downloads/win) và [Git LFS](https://git-lfs.com/). Git LFS tải nội dung thật của các tệp lớn trong kho.
+2. Mở PowerShell tại thư mục muốn lưu dự án. Dùng các lệnh sau để lấy đúng nhánh phát hành.
 
 ```powershell
-git clone https://github.com/CUWNHAAJT/My-Unity-Project.git E:\LabProcedureGuide-AR
-Set-Location E:\LabProcedureGuide-AR
+git --version
+git lfs version
+git lfs install
+git clone --branch release-co2-studio-v2 --single-branch https://github.com/CUWNHAAJT/My-Unity-Project.git CO2Studio
+Set-Location .\CO2Studio
 git lfs pull
-git switch -c feature/lab-procedure-ar e86d9c3
+git branch --show-current
+(Get-Item .\Packages\com.ptc.vuforia.engine-11.4.4.tgz).Length
 ```
 
-Git LFS dùng để lấy đủ tệp Vuforia dung lượng lớn. Mã mới được lưu trên nhánh cục bộ **feature/lab-procedure-ar**. Nhánh `main` được giữ nguyên. Chưa đẩy nhánh mới lên GitHub. Để lấy **bản đã làm xong**, mở thư mục trên ổ E hoặc giải nén `Lab26110_Unity.zip`. Không cần chạy lại các lệnh trên.
+Kết quả của hai lệnh cuối cần là `release-co2-studio-v2` và `138293552` byte. Nếu gói Vuforia chỉ có vài trăm byte, máy đang giữ tệp trỏ Git LFS. Đóng Unity nếu đã mở, chạy lại `git lfs pull` rồi kiểm tra dung lượng.
 
-### Bước 3. Kiểm tra phần có sẵn và bổ sung bộ xuất Android
+Khi lấy mã nguồn qua GitHub, ưu tiên lệnh clone ở trên. Tùy [cấu hình lưu trữ Git LFS của kho](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-git-lfs-objects-in-archives-of-your-repository), nút **Code → Download ZIP** có thể chỉ tải tệp trỏ.
 
-Máy đã có Unity Hub, Unity Editor và bộ xuất Windows. Dự án gốc ghi Unity `6000.6.0f1`. Bản đã làm dùng bản vá `6000.6.4f1` có sẵn tại `E:\Unity\Editors\Editor\Unity.exe`. Dự án dùng URP 17.6.0 để dựng hình, Input System 1.20.0 để nhận chuột và cảm ứng, uGUI 2.6.0 để vẽ giao diện. Vuforia Engine 11.4.4 được lấy từ gói `Packages/com.ptc.vuforia.engine-11.4.4.tgz` trong dự án.
+Nếu nhận **gói đầy đủ đã giải nén** và thư mục đã có `Assets`, `Packages`, `ProjectSettings` cùng gói Vuforia đúng dung lượng, có thể chuyển sang bước 3.2.
 
-Unity thiếu **Android Build Support**. Sau khi bạn đồng ý điều khoản SDK và NDK của Google, mình đã thực hiện các bước sau.
+### 3.2. Cài Unity Editor và các gói trong dự án
 
-1. Đọc danh sách mô-đun của bản Unity đang cài trong `E:\Unity\Editors\modules.json`, tải gói Android tương ứng và kiểm tra kích thước, mã kiểm tra của gói.
-2. Trình cài đặt thông thường dừng giữa chừng. Mình đã giải nén mô-đun chính thức vào `E:\Unity\Editors\Editor\Data\PlaybackEngines\AndroidPlayer` và bổ sung các công cụ bên dưới đúng thư mục của Unity.
-3. Chạy thử quá trình xuất APK. Khi Unity báo thiếu CMake, bổ sung CMake 3.22.1. Dùng thư mục tạm và bộ nhớ đệm Gradle trên ổ E trong các lần biên dịch.
-4. Cho Unity và Gradle lấy các thư viện cần thiết ở lần chạy đầu. Kiểm tra lại bằng cách xuất APK thật.
+1. Cài [Unity Hub cho Windows](https://docs.unity.com/en-us/hub/install-hub-win-mac), đăng nhập và kích hoạt giấy phép Unity phù hợp.
+2. Mở trang [Unity 6000.6.4f1](https://unity.com/releases/editor/whats-new/6000.6.4f1), chọn cài qua Hub. Đối chiếu phiên bản với [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt).
+3. Trong [cửa sổ Projects của Unity Hub](https://docs.unity.com/en-us/hub/project-manage), chọn **Add → Add project from disk**. Chọn thư mục chứa đồng thời `Assets`, `Packages` và `ProjectSettings`.
+4. Mở dự án bằng đúng Editor. Giữ kết nối mạng trong lần đầu để Unity tải các gói phụ thuộc. Chờ Unity hoàn tất nhập tài nguyên và biên dịch C#.
+5. Mở **Window → Package Management → Package Manager**, chọn **In Project** và đối chiếu bảng sau. Nếu Vuforia chưa hiện, kiểm tra tệp `.tgz` ở bước 3.1 trước khi cài thêm bất kỳ gói nào.
 
-| Thành phần trong bộ Android | Phiên bản | Công dụng |
+| Gói | Phiên bản | Vai trò |
 | --- | --- | --- |
-| OpenJDK | 17.0.18 | Chạy công cụ Java và Gradle. |
-| SDK Command-line Tools | 16.0 | Quản lý thành phần Android SDK. |
-| SDK Platform Tools | 37.0.1 | Có công cụ ADB để kết nối điện thoại. |
-| SDK Platforms | API 34 và 36 | Thư viện Android. Bản APK dùng API đích 36. |
-| SDK Build Tools | 36.0.0 | Đóng gói, đọc thông tin và kiểm tra chữ ký APK. |
-| NDK | r27c, 27.2.12479018 | Biên dịch phần mã gốc ARM64 do Unity tạo. |
-| CMake | 3.22.1 | Hỗ trợ biên dịch thư viện Android. |
-| Gradle đi kèm Unity | 9.3.1 | Kết hợp mã, tài nguyên và thư viện để tạo APK. |
+| Universal Render Pipeline | `17.6.0` | Hiển thị bàn, thủy tinh, chất lỏng và hiệu ứng |
+| Input System | `1.20.0` | Nhận chuột, phím và cảm ứng |
+| Unity UI (uGUI) | `2.6.0` | Vẽ các nút, câu hỏi và màn hình kết quả |
+| Vuforia Engine | `11.4.4` | Nhận diện ảnh trong Unity Editor và trên Android |
 
-Các công cụ trên phục vụ việc xuất bản. Để thử trên Windows, chỉ cần làm mục 1.
+### 3.3. Cấu hình Vuforia để tự chạy AR
 
-### Bước 4. Tạo cảnh chính cho ứng dụng
+Bàn 3D có thể chạy trước khi cấu hình khóa. Để quét bằng Vuforia trong Editor hoặc xuất bản Android của riêng bạn, thực hiện các bước sau.
 
-1. Giữ lại `Assets/Scenes/SampleScene.unity` và các mô hình cũ để nhóm có thể đối chiếu.
-2. Tạo `Assets/Scenes/LabProcedure.unity` từ cảnh gốc. Giữ camera Vuforia, ảnh nhận diện, ánh sáng và hệ thống nhận thao tác. Bỏ giao diện thử ba nút khỏi cảnh mới. Chỉ đưa cảnh mới vào danh sách xuất bản.
-3. Dùng lại bộ dữ liệu `BinhTamGiac_Ar.xml` và `.dat` trong `Assets/StreamingAssets/Vuforia`. Vuforia tìm ảnh tên `tamgiac`, rộng 0,2 mét. Từ đúng ảnh này, tạo thẻ A4 để in.
-4. Thêm một camera riêng cho **Bàn 3D**. Chế độ này dựng sẵn hai dụng cụ trước mặt người học nên vẫn luyện được bài khi chưa có Android.
-5. Chuyển Vuforia sang khởi động khi người dùng chọn **Camera AR**. Ứng dụng yêu cầu quyền camera khi cần. Khi nhận được thẻ, bàn hiện theo vị trí thẻ. Khi mất dấu, ứng dụng ẩn bàn và dừng đồng hồ, hoạt ảnh cùng phản ứng. Khi nhận lại thẻ, ứng dụng tiếp tục bước đang làm.
+1. Chuẩn bị **App License Key** hợp lệ của nhóm theo [hướng dẫn Vuforia cho Unity](https://developer.vuforia.com/library/vuforia-engine/getting-started/development-environments/getting-started-vuforia-engine-unity/).
+2. Trong cửa sổ **Project**, chọn `Assets/Resources/VuforiaConfiguration.asset`. Điền khóa vào **App License Key** trong **Inspector** và lưu cấu hình cục bộ. Mã nguồn phát hành để trống khóa. Sau khi cấu hình, chỉ giữ giá trị này trên máy phát triển.
+3. Mở cảnh chính, chọn **ImageTarget** và kiểm tra bộ dữ liệu `BinhTamGiac_Ar`, mục tiêu `tamgiac` và chiều rộng `0.2`. Để ứng dụng tự kích hoạt camera và thẻ khi chuyển sang Quét AR.
+4. Trước khi đưa thay đổi lên Git, kiểm tra `git status` và loại cấu hình có khóa cá nhân khỏi phần chuẩn bị commit. Giữ khóa và tệp ký ứng dụng trên máy của người phụ trách bản dựng.
 
-### Bước 5. Làm giao diện và dựng dụng cụ
+### 3.4. Bổ sung công cụ khi cần xuất Android
 
-- Tạo các màn thư viện, mục tiêu bài học, dụng cụ, chọn chế độ, quét thẻ, thực hành, kết quả, ôn tập và lịch sử. Màn thực hành có tiến độ ở trên, dụng cụ ở dưới và vùng giữa để quan sát.
-- Vẽ bộ biểu tượng và hình minh họa riêng. Dùng phông Be Vietnam Pro để chữ Việt và công thức hóa học hiện đúng, bổ sung ba ký tự mũi tên. Bố cục tính theo kích thước màn hình và vùng hiển thị an toàn.
-- Dựng bình tam giác, cốc, khay, vạch chia, ca rót, gói bột, nút và ống cong. Dùng cùng biên dạng cho thành bình và khối chất lỏng bên trong để mực nước khớp với hình dáng bình.
-- Đặt vùng chạm riêng cho thân bình, miệng bình và cốc. Khi bấm hoặc thả chuột, chương trình chiếu từ vị trí con trỏ vào mô hình 3D để biết người dùng đang chọn vật nào.
-- Dùng lại shader `LiquidWobble` của nhóm để nước dâng và dao động khi rót. Điều chỉnh cách vẽ lớp nước để thấy bọt khí và phần ống ngập trong cốc. Tạo hiệu ứng bọt trong bình, khí chạy dọc ống và nước vôi chuyển dần sang trắng đục.
+Có thể bỏ qua mục này nếu chỉ dùng Bàn 3D trong Editor hoặc chạy dự án trên Windows.
 
-### Bước 6. Xử lý thứ tự thao tác, phản ứng và các lỗi
+1. Trong Unity Hub, vào **Installs**, mở menu quản lý của Editor `6000.6.4f1` rồi chọn **Add modules**.
+2. Chọn **Android Build Support** và hai thành phần con **Android SDK & NDK Tools**, **OpenJDK**. Hoàn thành các bước cài đặt của Hub. Xem [hướng dẫn cài bộ Android cho Unity 6.6](https://docs.unity.com/en-us/engine/6000.6/manual/platform-specific/android/getting-started/sdksetup/install-dependencies).
+3. Trong Unity, mở **Edit → Preferences → External Tools → Android**, kiểm tra các đường dẫn JDK, SDK, NDK và Gradle. Ưu tiên công cụ đi cùng Editor.
+4. Kiểm tra **CMake 3.22.1**, **SDK Platform 36** và **Build Tools 36.0.0** trong SDK mà Unity đang sử dụng. Nếu thiếu, dùng SDK Manager để bổ sung vào chính thư mục SDK đó.
 
-Trong **Hướng dẫn**, chương trình mở đúng ô cần dùng và đánh dấu đích bằng vòng sáng cùng mũi tên. Bước 1 và 3 tự chuyển khi hoạt ảnh xong. Bước 2, 4 và 5 có câu hỏi. Nếu chọn sai, ứng dụng giải thích và cho chọn lại.
+<details>
+<summary>Cấu hình đã dùng để tạo phiên bản 2.0.0</summary>
 
-Trong **Tự làm**, các ô đều mở và có thêm **Nước cất** để thử đối chứng. Ứng dụng ghi nhận sáu nhóm lỗi.
+| Thành phần | Phiên bản đã dùng |
+| --- | --- |
+| OpenJDK | 17.0.18 |
+| SDK Command-line Tools / Platform Tools | 16.0 / 37.0.1 |
+| Android SDK Platforms | API 34 và 36, bản dựng nhắm API 36 |
+| Android Build Tools | 36.0.0 |
+| Android NDK | r27c · 27.2.12479018 |
+| CMake | 3.22.1 |
+| Gradle | 9.3.1 |
 
-| Mã | Tình huống | Cách sửa |
+Khi chuẩn bị bản dựng, bộ Android được bổ sung vào `Editor\Data\PlaybackEngines\AndroidPlayer`. Lần kiểm tra đầu tiên báo thiếu CMake. Sau khi bổ sung bản 3.22.1, Unity nhận đủ công cụ để biên dịch ARM64. Các phiên bản trong bảng giúp đối chiếu khi gặp lỗi trên máy khác.
+
+</details>
+
+<a id="chay-unity"></a>
+## 4. Chạy trực tiếp từ mã nguồn
+
+1. Trong cửa sổ **Project**, mở **Assets → Scenes → LabProcedure.unity**.
+2. Chọn **Lab 26110 → Configure project** trên thanh menu Unity. Lệnh này kiểm tra dữ liệu, thiết lập cảnh và chạy bài kiểm tra logic. Mở **Console** để tìm dòng `[LabTest] Scene setup complete, checks passed 49`.
+3. Chọn thẻ **Game** rồi nhấn **Play ▶**. Màn hình đúng sẽ có bình tam giác bên trái, cốc bên phải, nút **Bàn 3D** đang sáng và đồng hồ **00:00**.
+4. Thử bấm vào gợi ý **Rót giấm vào bình**. Nếu ca nghiêng, mực chất lỏng dâng và vòng sáng chuyển sang cốc, thao tác đầu tiên đã hoạt động.
+5. Muốn thử giao diện dọc, đặt kích thước thẻ Game thành `414 × 828`. Với bố cục ngang, dùng `1280 × 760`. Nhấn lại **Play** để dừng.
+
+Để thử AR trong Editor, chuẩn bị webcam và [thẻ in](TeachingKit/01_The_quet_AR.pdf), hoàn tất mục 3.3 rồi chọn **Quét AR** trong thẻ Game. Đưa cả bốn góc thẻ vào khung hình. Có thể chọn lại **Bàn 3D** bất kỳ lúc nào khi đang thực hành.
+
+<a id="thao-tac"></a>
+## 5. Thực hiện một lượt thí nghiệm
+
+Ở **Hướng dẫn**, có thể bấm trực tiếp vào gợi ý hoặc dụng cụ đang có vòng sáng. Để tự thao tác, chọn một ô ở thanh dưới rồi chạm vật đích, hoặc kéo ô đó và thả lên đúng vị trí. Chờ hoạt ảnh kết thúc trước khi thực hiện bước kế tiếp.
+
+| Bước | Thao tác trên bàn | Dấu hiệu để đi tiếp |
 | --- | --- | --- |
-| L1 | Đổ nhầm dụng cụ hoặc lặp thao tác đã làm. | Kiểm tra lại chất và vị trí nhận. |
-| L2 | Thả bột khi bình còn khô. | Rót giấm trước khi thả bột. |
-| L3 | Thả bột trước khi có nước vôi để hứng khí. | Chuẩn bị cốc nước vôi trước. |
-| L4 | Nối ống quá muộn, thất thoát nhiều khí. | Thực hiện lại từ lúc thả bột và nối ống sớm. |
-| L5 | Đậy nút khi chưa thả bột. | Thả bột rồi mới đậy nút. |
-| L6 | Dùng nước cất thay giấm. Bột tan nhưng không tạo CO₂. | Đổi về giấm ở bình phản ứng. |
+| 1 · Rót giấm | Chọn **Giấm** rồi chạm vào bình tam giác bên trái. | Giấm dâng trong bình. Vòng sáng chuyển sang cốc. |
+| 2 · Chuẩn bị cốc | Chọn **Nước vôi** rồi chạm vào cốc bên phải. | Khi rót xong, xác nhận nước vôi dùng để **Nhận biết CO₂**. |
+| 3 · Thả bột | Đưa **Baking soda** vào bình bên trái. | Gói bột rơi xuống. Chuẩn bị nối ống ngay khi ô **Ống dẫn** sáng. |
+| 4 · Nối ống | Chọn **Ống dẫn** rồi chạm đúng **miệng bình** bên trái. | Nút và ống tự gắn. Xác nhận đầu ống bên cốc cần **Ngập trong dung dịch**. |
+| 5 · Quan sát | Theo dõi đường đi của bọt khí và màu nước vôi. | Chọn **Nước vôi vẩn đục trắng** để xem kết quả. |
 
-Nút **Làm lại bước này** khôi phục trạng thái cần thiết để sửa lỗi. Một số tình huống còn có **Tiếp tục quan sát hậu quả** để xem ảnh hưởng của việc làm sai.
+| Bắt đầu lượt | Câu hỏi tại bước 2 | Kết quả của một lượt |
+| :---: | :---: | :---: |
+| ![Bàn 3D và thanh hóa chất](Docs/Images/ban-3d.png) | ![Câu hỏi về tác dụng của nước vôi](Docs/Images/cau-hoi.png) | ![Thời gian, số lỗi và phần trăm khí trong cốc](Docs/Images/ket-qua.png) |
 
-Mô phỏng dùng 10 đơn vị khí quy ước. Gói giấy làm chậm phản ứng khoảng 1,5 giây. Sau đó khí sinh ra nhanh lúc đầu và chậm dần, với hằng số thời gian 6 giây. Khí sinh ra trước khi nối ống được tính là thất thoát. Khí dẫn vào cốc quyết định độ đục, đạt mức tối đa theo mô hình ở 6 đơn vị. Chế độ Hướng dẫn tạm giữ phản ứng khi đã mất khoảng 25% khí để người mới kịp lắp ống. Chế độ Tự làm cảnh báo khi mất quá 50%.
+*Ba ảnh trên được chụp từ ứng dụng Windows ở kích thước dọc 414 × 828.*
 
-Các giá trị này dùng để minh họa bài học. Màu và hạt giúp theo dõi đường đi của khí. CO₂ thực tế không màu. Bọt chỉ cho biết có khí sinh ra. Trong bài này, kết tủa trắng CaCO₃ làm nước vôi vẩn đục là dấu hiệu để nhận biết CO₂.
+### Điều khiển và luyện tập
 
-### Bước 7. Làm phần kết quả, lưu nhật ký và chuẩn bị tệp dùng trên lớp
+- **Đổi góc nhìn** bằng cách kéo vùng trống trên Bàn 3D. Lăn bánh xe chuột, chụm hoặc tách hai ngón tay, hoặc dùng **− / +** để thu phóng. Nút hình tâm ngắm đưa camera về góc ban đầu.
+- **Thử một lỗi** bằng cách đổi sang **Tự làm**, chọn **Giấm** rồi chạm vào cốc bên phải. Chọn **Thử lại** để sửa thao tác. Số lỗi của lượt vẫn được giữ. Nút mũi tên tròn ở phía trên sẽ hỏi xác nhận trước khi bắt đầu lại toàn bộ.
+- **Ôn tập** bằng cách chọn **Ôn tập 3 câu** tại màn hình kết quả. Mỗi câu có phản hồi sau khi chọn. Nhấn **Câu tiếp theo** hoặc **Xem điểm** ở câu cuối.
 
-1. Thêm đồng hồ, bộ đếm lỗi, câu hỏi giữa bài, bài ôn tập và giải thích từng đáp án.
-2. Mỗi lượt ghi một tệp CSV có mã phiên riêng. Tệp lưu bước, thao tác, thời điểm, đáp án, số lỗi và lượng khí mô phỏng. Không cần nhập tên người học.
-3. Tạo thẻ in, hướng dẫn giấy cùng quy trình, phiếu đánh giá và `04_Tong_hop.html` để xử lý dữ liệu khi nhóm tổ chức thử nghiệm. Bảng có thể mở bằng trình duyệt khi ngoại tuyến. Bảng chỉ nhập tự động những lượt **Guided-AR** đã hoàn tất để so sánh với hướng dẫn giấy. Dữ liệu luyện trên Bàn 3D vẫn đọc được bằng Excel.
-4. Dùng thêm công cụ hỗ trợ khi tạo tài nguyên và kiểm tra tệp. Đã bổ sung fontTools để xử lý phông chữ và jsdom để thử bảng tổng hợp trong thư mục tạm của dự án. Dùng Sharp để xuất biểu tượng, ReportLab và pypdf để tạo và kiểm tra bản in. Các công cụ này không cần cài trên máy người dùng.
+<details>
+<summary>Sáu nhóm lỗi trong chế độ Tự làm</summary>
 
-### Bước 8. Xuất sản phẩm và chạy kiểm tra
+| Mã trong nhật ký | Tình huống | Cách xử lý trong mô phỏng |
+| --- | --- | --- |
+| L1 | Chọn sai vật đích, lặp thao tác hoặc rót nước vôi khi bình còn trống | Kiểm tra lại bình, cốc và miệng bình trước khi thả. |
+| L2 | Thả bột vào bình khô | Chuẩn bị giấm trong bình trước. |
+| L3 | Phản ứng bắt đầu khi cốc chưa sẵn sàng | Rót nước vôi trước khi thả bột. |
+| L4 | Nối ống muộn, khí thoát nhiều | Thử lại từ bước thả bột và gắn ống sớm hơn. |
+| L5 | Đậy nút trước khi thả bột | Thả gói bột rồi mới gắn ống. |
+| L6 | Dùng nước cất thay giấm | Quan sát trường hợp không sinh khí, sau đó thử lại bằng giấm. |
 
-- Cấu hình tên **Lab Procedure Guide**, phiên bản **1.0.0**, mã gói Android `vn.lab26110.co2`. Xuất APK màn hình dọc dùng ARM64, IL2CPP và OpenGL ES 3. Đây là bản cài thử ký bằng khóa phát triển.
-- Xuất thêm bản Windows 64 bit từ cùng mã nguồn để người học dùng chuột. Bản Windows mặc định chọn Bàn 3D. Khởi động lần đầu ở cửa sổ dọc 424 × 800, có thể kéo để đổi kích thước.
-- Chạy bộ kiểm tra trước khi xuất, thử trực tiếp tệp chạy Windows bằng kịch bản tự động và xem ảnh chụp từng màn hình. Sửa kịch bản thử để chờ nút mới hiển thị trước khi bấm, xử lý lỗi khi đóng ứng dụng giữa bài và kiểm tra lại khả năng nhìn thấy bọt khí.
-- Kiểm tra chữ ký, thông tin phiên bản, quyền camera, cấu trúc APK, thư viện Vuforia và so sánh bộ dữ liệu thẻ trong APK với bản gốc. Đóng gói riêng bản chạy Windows, mã nguồn và bộ tệp dùng trên lớp.
+</details>
 
-## 4. Cài và dùng AR khi có điện thoại Android
+### Xem lịch sử và lấy dữ liệu
 
-1. Chuyển `LabProcedureGuide.apk` sang điện thoại. Mở tệp để cài. Nếu Android yêu cầu, chỉ cho phép ứng dụng quản lý tệp đang dùng cài gói này và tắt quyền đó sau khi cài xong.
-2. In `01_The_quet_AR.pdf` trên A4 ngang ở **100% / Actual size**. Đo cạnh ngang của ảnh phải được **20 cm**, vạch kiểm tra dưới ảnh dài **5 cm**. Tránh chọn chế độ tự co để vừa trang.
-3. Đặt thẻ trên mặt bàn phẳng, đủ sáng, tránh lóa. Mở **Lab Procedure Guide**, vào bài như mục 1, chọn **Hướng dẫn → Camera AR → Quét thẻ AR**. Cấp quyền camera khi được hỏi.
-4. Giữ máy dọc, hướng vào đủ bốn góc của ảnh. Khi thấy bình và cốc trên thẻ, thao tác như mục 1 bằng ngón tay. Chỉ cần một thẻ cho cả bài.
-5. Nếu hiện **Đã tạm dừng**, đưa thẻ trở lại trong khung. Nếu đã từ chối quyền camera, mở cài đặt quyền của ứng dụng, cho phép camera rồi chọn **Thử lại camera**. Có thể chọn **Dùng bàn 3D** để mở lượt mới khi chưa quét được.
+Chọn biểu tượng danh sách ở phía trên hoặc **Xem dữ liệu** sau khi hoàn thành. Màn hình **Lịch sử** hiển thị tối đa năm lượt gần nhất. Chọn **CSV** ở dòng cần lấy. Muốn có cả điểm ôn tập, hãy hoàn thành ba câu trước khi xuất.
 
-## 5. Mở lại kết quả
+- Trên Windows, ứng dụng mở thư mục nhật ký. Có thể dán `%USERPROFILE%\AppData\LocalLow\Lab26110\CO2 Studio\Lab26110` vào thanh địa chỉ của File Explorer.
+- Trên Android, ứng dụng xuất bản sao vào `Download/Lab26110`.
+- Mỗi dòng CSV là một sự kiện. Cột `session` nhận diện lượt, `event` ghi thao tác, `active_s` ghi thời gian đã tính trong lượt, `mistakes` đếm lỗi thao tác và `wrong_checks` đếm lần trả lời sai ở các câu giữa bài. Dòng `score` chứa điểm ôn tập. Khi đổi môi trường trong lúc làm, tìm sự kiện `space`.
 
-- Ở thư viện, bấm biểu tượng **đồng hồ** góc trên bên phải để xem nhật ký. Mỗi lần mở bàn tạo một tệp, kể cả lượt rời giữa chừng. Lượt hoàn tất có dòng `complete`.
-- Trên Windows, bấm **Xuất nhật ký CSV** để mở thư mục chứa tệp. Có thể dán đường dẫn sau vào thanh địa chỉ File Explorer.
+<a id="tai-ve"></a>
+## 6. Chạy bản đã đóng gói trên máy tính và điện thoại
 
-```text
-%USERPROFILE%\AppData\LocalLow\Lab26110\Lab Procedure Guide\Lab26110
-```
+Để mọi người thử ngay mà không cần cài Unity, phiên bản 2.0.0 đã được đóng gói cho **Windows 64 bit** và **Android ARM64**. Nếu đang đọc trên GitHub, dùng liên kết tải trực tiếp ở cột giữa. Nếu đã nhận bộ đầy đủ, mở tệp ở cột cuối.
 
-- Trên Android, chức năng xuất được lập trình để lưu bản sao vào `Download/Lab26110`. Nếu cần cả điểm cuối bài, xuất sau khi đã bấm **Xem điểm**.
-- Mở CSV bằng Excel. Nếu chữ Việt bị lỗi hoặc tất cả dữ liệu dồn vào một cột, dùng **Data → From Text/CSV**, chọn UTF-8 và dấu phẩy.
+| Cần dùng | Tải từ GitHub | Vị trí trong bộ đầy đủ |
+| --- | --- | --- |
+| Máy tính Windows | [Tải bộ Windows · 49,1 MiB](https://github.com/CUWNHAAJT/My-Unity-Project/raw/refs/heads/release-co2-studio-v2/Downloads/CO2Studio-Windows.zip) | [Downloads/CO2Studio-Windows.zip](Downloads/CO2Studio-Windows.zip) |
+| Điện thoại Android | [Tải APK · 73,9 MiB](https://github.com/CUWNHAAJT/My-Unity-Project/raw/refs/heads/release-co2-studio-v2/Downloads/CO2Studio.apk) | [Downloads/CO2Studio.apk](Downloads/CO2Studio.apk) |
+| Thẻ AR để in | [Tải thẻ A4](https://github.com/CUWNHAAJT/My-Unity-Project/raw/refs/heads/release-co2-studio-v2/TeachingKit/01_The_quet_AR.pdf) | [TeachingKit/01_The_quet_AR.pdf](TeachingKit/01_The_quet_AR.pdf) |
 
-| Cột hoặc sự kiện | Ý nghĩa |
+### 6.1. Windows
+
+1. Tải `CO2Studio-Windows.zip`, bấm chuột phải và chọn **Extract All / Giải nén tất cả**.
+2. Mở thư mục **CO2 Studio**, bấm đúp **CO2Studio.exe**. Giữ nguyên `CO2Studio_Data`, `MonoBleedingEdge`, `D3D12` và các tệp DLL bên cạnh.
+3. Vào **Bàn 3D** và thực hiện [năm bước ở mục 5](#thao-tac). Khi dùng webcam, chọn **Quét AR** và đưa thẻ trước camera.
+
+### 6.2. Android
+
+1. Chuẩn bị điện thoại Android **10 trở lên**, bộ xử lý **ARM64**, hỗ trợ **OpenGL ES 3** và có camera nếu dùng AR.
+2. Tải hoặc chuyển `CO2Studio.apk` sang điện thoại. Mở tệp bằng ứng dụng quản lý tệp rồi chọn **Cài đặt**. Nếu Android hỏi quyền cài từ nguồn này, chỉ cho phép ứng dụng đang mở tệp sau khi đã kiểm tra nguồn tải. Có thể tắt lại quyền sau khi cài.
+3. Mở **CO2 Studio**. Chọn **Bàn 3D** để thao tác ngay, hoặc **Quét AR** để dùng camera. Cấp quyền camera khi hệ thống hỏi.
+4. Giữ điện thoại dọc. Hướng camera vào thẻ cho đến khi bình và cốc xuất hiện. Tiếp tục theo [mục 5](#thao-tac).
+
+### 6.3. Chuẩn bị thẻ quét
+
+In [PDF thẻ AR](TeachingKit/01_The_quet_AR.pdf) trên **A4 ngang**, chọn **Actual size / 100%**. Dùng thước kiểm tra cạnh ngang ảnh dài **20 cm**, vạch chuẩn bên dưới dài **5 cm**. Đặt giấy trên mặt phẳng đủ sáng, tránh lóa và giữ trọn bốn góc thẻ trong hình. Dùng [ảnh mẫu](Assets/Lab/Resources/Art/target.jpg) để đối chiếu đúng hình bình tam giác trên nền vàng.
+
+<a id="dong-goi"></a>
+## 7. Tự tạo lại bản chạy từ Unity
+
+Sau khi dự án đã chạy được ở mục 4, thoát Play Mode và lưu cảnh. Nếu ứng dụng đang mở từ chính thư mục đầu ra, hãy đóng ứng dụng trước khi ghi bản dựng mới.
+
+| Thao tác | Windows | Android |
+| --- | --- | --- |
+| Mở **File → Build Profiles** | Chọn Windows, kiến trúc x86-64 | Chọn Android, kiểm tra công cụ ở mục 3.4 và khóa ở mục 3.3 |
+| Kích hoạt nền tảng | Chọn **Switch Profile** nếu cần và chờ Unity hoàn tất | Chọn **Switch Profile** nếu cần và chờ Unity hoàn tất |
+| Chạy lệnh của dự án | **Lab 26110 → Build Windows** | **Lab 26110 → Build Android** |
+| Tìm kết quả trong thư mục gốc | `Builds/Windows/CO2Studio.exe` cùng thư mục dữ liệu | `Builds/CO2Studio.apk` |
+
+Công cụ tự chọn cảnh chính, chạy kiểm tra rồi gọi quy trình dựng ứng dụng của Unity. Bản Android dùng IL2CPP, ARM64, OpenGL ES 3, API tối thiểu 29 và API đích 36. Mã gói là `vn.lab26110.co2.studio`, phiên bản `2.0.0`, mã phiên bản `2`.
+
+**Khi gửi bản Windows**, nén cả thư mục chạy cùng các thư viện. Loại thư mục ảnh và dữ liệu thử `QA` cùng thư mục sao lưu có tên chứa `BackUpThisFolder`. **Khi gửi bản Android**, gửi APK và PDF thẻ quét. Thư mục `Builds` chứa kết quả mới trên máy. Thư mục `Downloads` chứa những tệp đã kiểm tra và chọn để phân phối.
+
+<a id="kiem-thu"></a>
+## 8. Kiểm thử và phạm vi xác nhận
+
+| Hạng mục | Kết quả của phiên bản 2.0.0 |
 | --- | --- |
-| `session`, `utc`, `mode` | Mã lượt, thời điểm theo giờ UTC và chế độ. Ví dụ `Guided-3D` là Hướng dẫn trên bàn 3D. |
-| `active_s` | Số giây thực hành từ lúc có bàn, gồm thời gian trả lời câu hỏi giữa bài. Loại trừ lúc mất thẻ, mở bảng phụ hoặc đưa ứng dụng xuống nền. |
-| `step_s` ở dòng `step_end` | Số giây của bước vừa hoàn thành. |
-| `mistakes`, `wrong_checks` | Số lỗi thao tác và số lần trả lời sai giữa bài. |
-| `escaped`, `absorbed` | Lượng khí đã thoát và đã đi vào cốc, theo đơn vị mô phỏng. |
-| `quiz`, `score` | Đáp án ôn tập và điểm cuối bài ở cột `detail`. |
+| Quy trình thí nghiệm và xử lý lỗi | 49 kiểm tra logic đạt khi cấu hình cảnh. |
+| Windows | 102 kiểm tra tự động đạt ở từng bố cục 1280 × 760 và 414 × 828. Có kiểm tra kéo thả, chuyển môi trường, mất dấu, ôn tập, lưu CSV và thử lại. |
+| Gói Windows sau giải nén | Đối chiếu đủ 192 tệp với thư mục chạy. Chạy lại từ EXE đã giải nén và đạt 102 kiểm tra. |
+| Nhận diện ảnh trên Windows | Nhận được ảnh thẻ gốc và ảnh thu nhỏ lệch tâm. Loại được ảnh vàng trơn. |
+| APK | Unity tạo APK thành công. Đã kiểm tra chữ ký, căn chỉnh dữ liệu, kiến trúc ARM64, quyền camera, cảnh chính và hai tệp dữ liệu Vuforia. |
 
-## 6. Mở mã nguồn, sửa bài và xuất lại
+**Phần cần thử trên thiết bị thật** gồm cài và chạy APK, cấp quyền camera, quét thẻ in, làm mất dấu rồi đưa thẻ trở lại, thao tác cảm ứng và xuất CSV trên Android. Webcam thật trên Windows cũng cần kiểm tra riêng. Các lượt tự động dùng ảnh mẫu và tín hiệu nhận diện mô phỏng.
 
-### Mở đúng dự án
+<details>
+<summary>Chạy lại bài kiểm tra Windows và đối chiếu mã SHA-256</summary>
 
-1. Trên máy này mở **Unity Hub → Projects → Add → Add project from disk** và chọn `E:\LabProcedureGuide-AR`. Nếu dự án đã có trong danh sách, mở trực tiếp. Khi dùng gói nguồn trên máy khác, giải nén rồi chọn thư mục `Lab26110` có đủ `Assets`, `Packages` và `ProjectSettings`.
-2. Chọn Unity **6000.6.4f1**. Lần mở đầu Unity cần thời gian nhập tài nguyên và có thể cần mạng để tải các gói còn thiếu.
-3. Mở **Assets → Scenes → LabProcedure.unity** rồi bấm **Play**. Chọn **Bàn 3D** để thử bằng chuột trong Editor. Giao diện và phần lớn mô hình được dựng lúc chạy nên khi chưa bấm Play sẽ chưa thấy đủ dụng cụ.
-4. Muốn sửa nội dung, thoát Play, tìm **Assets → Lab → StepContent.asset**. Chọn tệp rồi sửa hướng dẫn, câu hỏi, đáp án hoặc thông số trong Inspector. Đáp án đúng dùng số 0, 1, 2 tương ứng A, B, C. Nếu đổi đáp án hoặc thời lượng, chỉnh lại kịch bản kiểm thử tương ứng.
-
-### Mã nằm ở đâu
-
-Tất cả các tệp sau nằm trong `Assets/Lab`.
-
-| Tệp | Việc phụ trách |
-| --- | --- |
-| `LabManager.cs` | Chuyển màn hình, mở lượt, tạm dừng và tính điểm ôn tập. |
-| `LabRun.cs`, `LabTypes.cs` | Quy trình 5 bước, kiểm tra đáp án, xử lý lỗi và tính lượng khí. |
-| `TargetStatusRelay.cs` | Mở Vuforia, xin quyền camera và nhận tín hiệu nhận diện thẻ. |
-| `TouchSurface.cs`, `DropZone.cs` | Nhận thao tác chạm, kéo thả và xác định vị trí trên dụng cụ. |
-| `LabBench.cs`, `LabGeometry.cs`, `Apparatus.cs`, `Prefabs/` | Vị trí, kích thước, hình học và hoạt ảnh của dụng cụ. |
-| `LiquidController.cs`, `ReactionEffects.cs` | Mực chất lỏng, độ đục, bọt khí và đường đi của khí. |
-| `HUDController.cs`, `HUDLab.cs`, `HUDResults.cs` | Màn hình bài học, bảng hướng dẫn khi thực hành, kết quả và lịch sử. |
-| `SessionLogger.cs` | Ghi và xuất nhật ký CSV. |
-| `Editor/LabBuilder.cs`, `Editor/LabChecks.cs`, `LabPlayback.cs` | Cấu hình bản xuất, kiểm tra logic và chạy thử giao diện Windows. |
-
-### Xuất lại bằng Unity
-
-1. Thoát Play và lưu thay đổi. Mở **File → Build Profiles**, chọn Windows hoặc Android rồi chuyển sang nền tảng đó. Chờ Unity chuyển xong.
-2. Với Windows, chọn **Lab 26110 → Build Windows**. Kết quả nằm ở `Builds/Windows/LabProcedureGuide.exe`. Khi chuyển máy, chép cả thư mục Windows, bỏ thư mục có chữ `BackUpThisFolder_ButDontShipItWithYourGame`.
-3. Với Android, chọn **Lab 26110 → Build Android**. Kết quả nằm ở `Builds/LabProcedureGuide.apk`. Nếu xuất trên máy khác, cần bộ Android Build Support đúng bản Unity và các thành phần ở mục 3. Kiểm tra **Edit → Preferences → External Tools** nếu Unity không tìm thấy JDK, SDK hoặc NDK.
-4. Hai lệnh xuất bản tự kiểm tra quy trình trước khi biên dịch. Có thể chạy riêng phần cấu hình và kiểm tra bằng **Lab 26110 → Configure project**. Lệnh này cũng đặt lại cấu hình xuất của dự án.
-
-Nếu Unity báo thiếu Vuforia, kiểm tra `Packages/com.ptc.vuforia.engine-11.4.4.tgz`. Tệp đầy đủ có 138.293.552 byte. Nếu lấy từ Git mà chỉ thấy tệp văn bản rất nhỏ, chạy `git lfs pull` trong thư mục dự án. Gói nguồn đã kèm tệp đầy đủ.
-
-Dự án dùng cấu hình Vuforia có sẵn của nhóm. Khi đổi tài khoản hoặc phát hành cho bên khác, kiểm tra giấy phép trong Vuforia Configuration. Giữ riêng khóa và các tệp giấy phép tạm Unity tạo ra. Tránh công khai gói mã nguồn có cấu hình giấy phép.
-
-## 7. Phần đã kiểm tra và phần còn chờ thiết bị
-
-- **Logic** — 49 kiểm tra tự động đạt, gồm thứ tự, khóa thao tác, sáu nhóm lỗi, làm lại, tạm dừng khi mất thẻ và tính lượng khí.
-- **Windows** — Đã giải nén gói Windows và chạy 88 kiểm tra tự động ở từng kích thước cửa sổ 424 × 800, 390 × 844 và 1280 × 720. Đã thử chọn và bấm, kéo thả, trả lời sai rồi sửa, hoàn thành 5 bước, kiểm tra bọt khí ở hai dụng cụ, làm quiz, đọc lại CSV, báo lỗi L1, làm lại và rời bàn. Tín hiệu mất thẻ được giả lập trong bài kiểm tra.
-- **APK** — Unity xuất thành công. Đã kiểm tra chữ ký, cấu trúc, thư viện ARM64, khai báo quyền camera và dữ liệu nhận diện thẻ trong gói.
-- **Chưa kiểm tra trên điện thoại thật** — Chưa có máy Android để cài APK, xác nhận Vuforia khởi động, đo độ ổn định khi quét thẻ, thử cảm ứng và xuất CSV vào thư mục tải xuống. Chưa tổ chức thử nghiệm với người học. Các phiếu đi kèm để trống.
-
-Để tự chạy lại kiểm tra Windows, mở PowerShell trong thư mục chứa tệp EXE và chạy lệnh sau. Thư mục này cần cho phép ghi tệp.
+Mở PowerShell trong thư mục có `CO2Studio.exe` và có quyền ghi tệp. Đóng phiên đang chạy trước khi bắt đầu.
 
 ```powershell
-.\LabProcedureGuide.exe -labTest -screen-width 424 -screen-height 800 -screen-fullscreen 0 -force-d3d11
+.\CO2Studio.exe -labTest -screen-width 1280 -screen-height 760 -screen-fullscreen 0 -force-d3d11
 ```
 
-Ứng dụng tự thao tác rồi thoát. Xem `QA/pass.txt` của lần chạy mới nhất, ảnh chụp và CSV thử trong thư mục `QA` cạnh EXE. Khi học bình thường chỉ cần bấm đúp tệp EXE.
+Ứng dụng tự thao tác và thoát khi hoàn tất. Mở `QA/pass.txt` cạnh EXE để xem kết quả của lần chạy mới. Cùng thư mục có ảnh chụp từng bước và nhật ký thử. Thay chiều rộng, chiều cao lần lượt bằng `414` và `828` để kiểm tra cửa sổ dọc.
 
-## 8. Nguồn tham khảo và phông chữ
+Để đối chiếu hai tệp phát hành, mở PowerShell ở thư mục gốc dự án và so sánh kết quả với [Downloads/SHA256SUMS.txt](Downloads/SHA256SUMS.txt).
 
-- [Dự án nền của nhóm](https://github.com/CUWNHAAJT/My-Unity-Project) và [video tham khảo giao diện](https://www.youtube.com/watch?v=WzikXYOd0E8).
-- [Yale–New Haven Teachers Institute, Unit 00.06.04](https://teachersinstitute.yale.edu/curriculum/units/2000/6/00.06.04/3) về thí nghiệm tạo và nhận biết khí.
-- [Vuforia Engine trong Unity](https://developer.vuforia.com/library/vuforia-engine/getting-started/vuforia-engine-api/vuforia-engine-api-unity/) và [các nền tảng được hỗ trợ](https://developer.vuforia.com/library/vuforia-engine/platform-support/supported-versions/).
-- Be Vietnam Pro, phiên bản chỉnh sửa đặt tên nội bộ Lab Viet. Giấy phép SIL OFL tại `Assets/Lab/Resources/Art/OFL.txt`.
-- Phiếu trải nghiệm tham khảo John Brooke (1996), *SUS – A quick and dirty usability scale*. Bản tiếng Việt dùng trong lớp, chưa thẩm định bản dịch.
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Downloads\CO2Studio-Windows.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Downloads\CO2Studio.apk
+```
+
+</details>
+
+<a id="xu-ly-loi"></a>
+## 9. Khắc phục lỗi thường gặp
+
+| Dấu hiệu | Việc nên kiểm tra |
+| --- | --- |
+| Unity báo thiếu `com.ptc.vuforia.engine` | Chạy `git lfs pull` tại thư mục gốc, kiểm tra lại dung lượng gói ở mục 3.1 rồi mở lại Editor. |
+| Nhấn Play nhưng không thấy bàn | Kiểm tra tên cảnh đang mở là `LabProcedure.unity`, chuyển sang thẻ **Game** và xem lỗi đầu tiên trong **Console**. |
+| Unity báo thiếu CMake hoặc SDK | Kiểm tra thư mục SDK ở **External Tools**. Bổ sung CMake 3.22.1 và Platform 36 vào cùng SDK. |
+| EXE báo thiếu DLL hoặc thư mục dữ liệu | Giải nén lại toàn bộ ZIP rồi chạy EXE bên trong thư mục đã giải nén. |
+| APK hay ZIP tải về chỉ có vài trăm byte | Dùng liên kết tải trực tiếp ở mục 6. Nếu đang dùng Git, chạy `git lfs pull`. |
+| Không mở được camera | Kiểm tra quyền camera, đóng ứng dụng khác đang dùng webcam và bấm nút thử lại bên cạnh ảnh thẻ. Nếu tự dựng bản AR, kiểm tra mục 3.3. |
+| Camera mở nhưng chưa thấy dụng cụ | Kiểm tra đúng ảnh, kích thước in, ánh sáng và bốn góc thẻ. Chuyển sang **Bàn 3D** để tiếp tục lượt đang làm. |
+| Không gắn được ống | Chờ gói bột rơi xong rồi chạm **miệng bình bên trái**. Chạm thân bình sẽ không gắn được nút. |
+
+## 10. Tài liệu đi kèm và nguồn tham khảo
+
+- [Bắt đầu với bộ thực hành](TeachingKit/00_Bat_dau.txt) · [Hướng dẫn giấy](TeachingKit/02_Huong_dan_giay.pdf) · [Phiếu đánh giá](TeachingKit/03_Phieu_danh_gia.pdf) · [Ghi chú sư phạm](TeachingKit/05_Ghi_chu_su_pham.pdf).
+- Tải [bảng tổng hợp](TeachingKit/04_Tong_hop.html) về máy rồi mở bằng trình duyệt để nhập kết quả. Tệp này dành cho người tổ chức buổi đánh giá.
+- Giao diện tham khảo cách bố trí dụng cụ trong [video AR Chemistry Lab](https://www.youtube.com/watch?v=WzikXYOd0E8). Hình nền phòng thí nghiệm và bộ biểu tượng nằm trong [thư mục Art](Assets/Lab/Resources/Art/).
+- Dự án dùng phông Be Vietnam Pro có bổ sung ký tự phục vụ hiển thị công thức. Xem [giấy phép SIL Open Font License](Assets/Lab/Resources/Art/OFL.txt).
