@@ -15,6 +15,13 @@ public sealed class LabGeometry {
         ColorUtility.TryParseHtmlString("#"+color,out var c); c.a=alpha;
         mat.SetColor("_BaseColor",c);mat.SetFloat("_Shine",shine);mat.renderQueue=order;objects.Add(mat);return mat;
     }
+    public void Shadow(Transform parent,float diameter){
+        var shadow = new Material(Resources.Load<Shader>("Contact"));
+        shadow.SetColor("_Tint",new Color(.001f,.009f,.012f,.77f));
+        objects.Add(shadow);
+        var disk = Solid(parent,PrimitiveType.Quad,P(0,0,-2),P(diameter,diameter,1),shadow);
+        disk.localRotation=Quaternion.Euler(90,0,0);
+    }
     public Material Liquid(Shader shader){
         var mat=new Material(shader);mat.renderQueue=2990;objects.Add(mat);return mat;
     }
@@ -46,7 +53,7 @@ public sealed class LabGeometry {
         mesh.RecalculateNormals(); mesh.RecalculateBounds();objects.Add(mesh);return mesh;
     }
     public Mesh Spin(params float[] profile){
-        const int n=56;
+        const int n=96;
         var points=new Vector3[profile.Length/2*n];
         for(int row=0;row<profile.Length/2;row++)for(int i=0;i<n;i++){
             float a=2*Mathf.PI*i/n,r=profile[row*2];
@@ -60,7 +67,7 @@ public sealed class LabGeometry {
         return Shape(root,"Rim",Spin(p),mat,Vector3.zero);
     }
     public Transform Hose(Transform root,List<Vector3> path,float radius,Material mat){
-        const int n=16;
+        const int n=24;
         var pts=new Vector3[path.Count*n];
         for(int j=0;j<path.Count;j++){
             Vector3 tangent=(path[Mathf.Min(j+1,path.Count-1)]-path[Mathf.Max(0,j-1)]).normalized;

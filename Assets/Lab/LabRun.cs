@@ -6,8 +6,8 @@ namespace Lab26110 {
 public sealed class LabRun {
     public readonly StepContent D;
     public readonly LabMode Mode;
-    public readonly SessionLogger Log;
-    public readonly bool Ar;
+    public SessionLogger Log {get; private set;}
+    public bool Ar {get; private set;}
     public LabStep Step {get; private set;}
     public ToolType Selected {get; private set;}
     public ToolType Motion {get; private set;}
@@ -33,6 +33,20 @@ public sealed class LabRun {
         D=content; Mode=mode; Ar=ar; Log=log;
         V.gas=ReactionSimulator.New(D); Log?.Write(this,"start");
         if(!Ar) Track(true);
+    }
+    public void BeginLog(string folder){
+        if(Log!=null)return;
+        Log = new SessionLogger(Mode,Ar,folder);
+        Log.Write(this,"start");
+        if(Tracked)Log.Write(this,"found");
+        Log.Write(this,"step_start");
+    }
+    public void SetSpace(bool ar){
+        Ar=ar;
+        Selected=ToolType.None;
+        Log?.Write(this,"space",ar?"AR":"3D");
+        Track(!ar);
+        Revision++;
     }
     public void Track(bool seen){
         if(Tracked==seen || Step==LabStep.Result)return;
@@ -82,7 +96,7 @@ public sealed class LabRun {
         Log?.Write(this,"apply",t+"_"+z);
         if(!match){
             if(Guided){Miss("zone_"+z);Shake=.32f; Revision++;return;}
-            Error("L1",t==ToolType.Limewater?"Rót nước vôi vào cốc bên phải.":t==ToolType.Tube?"Gắn nút vào miệng bình tam giác.":"Cho "+D.tools[(int)t-1].ToLower()+" vào bình tam giác.");return;
+            Error("L1",t==ToolType.Limewater?"Rót nước vôi vào cốc.":t==ToolType.Tube?"Gắn nút vào miệng bình tam giác.":"Cho "+D.tools[(int)t-1].ToLower()+" vào bình tam giác.");return;
         }
         if((t==ToolType.Soda && V.soda)||(t==ToolType.Limewater && V.lime)||
            ((t==ToolType.Vinegar||t==ToolType.Water)&&(V.acid||V.water))){

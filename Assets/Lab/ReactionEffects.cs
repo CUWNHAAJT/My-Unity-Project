@@ -11,8 +11,8 @@ public sealed class ReactionEffects {
     public ReactionEffects(LabGeometry g,Transform left,Transform right,Transform bridge){
         tube=bridge;
         var white=g.Surface("F6FFFF",.94f,.7f,2998);
-        var clear=g.Surface("76CCE4",.63f,.92f,3010);
-        var cork=g.Surface("FF9253",1,.14f,2993);
+        var clear=g.Surface("71C9D5",.42f,1f,3010);
+        var cork=g.Surface("BB6E47",1,.18f,2993);
         g.Shape(bridge,"Nút",g.Spin(0,75,9,75,11.5f,87,11.5f,90,0,90),cork,P(-46,0));
         g.Ring(Node(bridge,"Đai nút",P(-46,0)),11.7f,86,1.2f,g.Surface("703D39",1,.1f,3013));
         path.Add(P(-46,70));path.Add(P(-46,102));
@@ -30,7 +30,7 @@ public sealed class ReactionEffects {
         for(int i=1;i<path.Count;i++)length+=Vector3.Distance(path[i],path[i-1]);
         for(int i=0;i<beads.Length;i++)beads[i]=g.Ball(tube,Vector3.zero,3.5f,white);
         flask=Emitter(left,P(0,4),.012f,.85f,.043f,.00345f,white);
-        cup=Emitter(right,P(0,14),.0055f,.86f,.038f,.0042f,g.Surface("58B5D0",.93f,1,3012));
+        cup=Emitter(right,P(0,14),.0055f,.86f,.038f,.0042f,g.Surface("3798B1",.93f,1,3012));
         escape=Emitter(left,P(0,84),.0045f,.83f,.064f,.005f,g.Surface("C1E9FC",.31f,.45f,3020));
     }
     static ParticleSystem Emitter(Transform parent,Vector3 pos,float radius,float life,float speed,float size,Material mat){

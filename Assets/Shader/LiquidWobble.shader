@@ -12,6 +12,7 @@ Shader "Custom/LiquidWobble"
         _WobbleX ("Nghiêng 1", Float) = 0.0
         [Toggle] _DepthWrite ("Write depth", Float) = 1
         _WobbleZ ("Nghiêng 2", Float) = 0.0
+        [HideInInspector] _Studio ("Studio", Float) = 0
     }
 
     SubShader
@@ -59,6 +60,7 @@ Shader "Custom/LiquidWobble"
                 float4 _WobbleAxis2;
                 float _WobbleX;
                 float _WobbleZ;
+                float _Studio;
             CBUFFER_END
 
             Varyings vert(Attributes input)
@@ -89,7 +91,26 @@ Shader "Custom/LiquidWobble"
                 half4 bodyCol = lerp(_BaseColor, _RimColor, fresnel * 0.45);
 
                 bool isFront = IS_FRONT_VFACE(frontFace, true, false);
-                return isFront ? bodyCol : _TopColor;
+                if (_Studio < .5) return isFront ? bodyCol : _TopColor;
+
+                float3 n = normalize(input.normalWS);
+                float3 vn = TransformWorldToViewDir(n);
+                float level = saturate(input.fillEdge / max(_FillAmount, .00001));
+                float sky = saturate(.55 + .42 * vn.x + .12 * vn.y);
+                float edge = smoothstep(.964,1,level);
+                float low = 1 - smoothstep(.04,.21,level);
+                float caustic = (1 - smoothstep(.01,.16,abs(level-.2))) * (1 - abs(vn.x));
+                float sheen = pow(saturate(1 - abs(vn.x+.42)),12);
+                float strip = pow(saturate(1 - abs(vn.x-.68)),45);
+                if (!isFront) {
+                    float band = .65 + .35 * pow(saturate(1-abs(vn.x+.12)),2);
+                    half3 top = lerp(_TopColor.rgb*band, half3(.94,1,.98), .28*edge+.12*sheen);
+                    return half4(top,_TopColor.a);
+                }
+                float3 light = _BaseColor.rgb * (.47+.41*sky+.18*level+.14*caustic-.22*low);
+                light += _BaseColor.rgb * .16 * pow(saturate(1-abs(vn.x+.35)),3);
+                light = lerp(light,_RimColor.rgb,saturate(.48*edge+.38*fresnel+.22*strip+.07*sheen));
+                return half4(light, saturate(_BaseColor.a+.28*fresnel+.29*edge+.09*low));
             }
             ENDHLSL
         }

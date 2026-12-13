@@ -17,35 +17,31 @@ public sealed class LabBench {
         }
         Left=Part(0,P(-46,0)); Right=Part(1,P(46,0)); bridge=Part(2,Vector3.zero);
         var glass=geo.Surface("BFE9FD",.16f,1,3010);
-        var edge=geo.Surface("DDF8FF",.78f,.7f,3018);
+        glass.SetFloat("_Wall",1);
+        var edge=geo.Surface("CBF2F6",.52f,.88f,3018);
         edge.SetColor("_BaseColor",Left.GetComponent<Apparatus>().edge);
         var ticks=geo.Surface("FAFFFF",.98f,.1f,3020);
-        var tray=geo.Surface("142F46",.89f,.03f,2950);
-        var strip=geo.Surface("69DAD3",.84f,.3f,2955);
-        geo.Box(Root,P(0,-3,0),P(184,5,85),tray);
-        geo.Box(Root,P(0,-.4f,-41),P(182,.6f,1.3f),strip);
-        for(int i=-8;i<=8;i++)geo.Box(Root,P(i*10,-.4f,-37),P(.65f,.6f,i%2==0?4:2),strip);
-        var pad=geo.Surface("35596E",1,.15f,2960);
-        foreach(var t in new[]{Left,Right}){
-            geo.Solid(t,PrimitiveType.Cylinder,Vector3.zero,P(73,.6f,73),pad);
-            geo.Ring(t,35,1,.48f,strip);
-        }
+        geo.Shadow(Left,134);
+        geo.Shadow(Right,112);
+        var foot=geo.Surface("477884",.55f,.84f,3008);
+        geo.Ring(Left,30.5f,2.4f,1.6f,foot);
+        geo.Ring(Right,24.8f,2.4f,1.6f,foot);
         geo.Shape(Left,"Bình tam giác",geo.Spin(0,1,29,1,31,2,32,4,32,7,30,12,12,53,10,59,10,80,11,82,10,84,9,83,8,81,8,59),glass,Vector3.zero);
-        geo.Ring(Left,10,82,1.4f,edge);geo.Ring(Left,31,4,.95f,edge);
+        geo.Ring(Left,10,82,1.18f,edge);geo.Ring(Left,31,4,.66f,edge);
         geo.Shape(Right,"Cốc nhận khí",geo.Spin(0,1,23,1,26,3,26,56,27,58,25,58,24,56,24,4),glass,Vector3.zero);
-        geo.Ring(Right,26,58,1.23f,edge);geo.Ring(Right,25,3,1,edge);
+        geo.Ring(Right,26,58,.93f,edge);geo.Ring(Right,25,3,.78f,edge);
         for(int i=0;i<8;i++){
             float h=10+i*5.8f, len=i%2==0?9:5;
-            geo.Box(Right,P(7+len*.5f,h,-23.8f),P(len,.86f,1.1f),ticks).localRotation=Quaternion.Euler(0,-24,0);
+            geo.Box(Right,P(5+len*.5f,h,-24.05f),P(len,.56f,.52f),ticks).localRotation=Quaternion.Euler(0,-24,0);
             float z=-(30-(h-10)*.435f);
-            geo.Box(Left,P(0,h,z-.6f),P(len,.88f,1),ticks);
+            geo.Box(Left,P(-4,h,z-.16f),P(len,.56f,.55f),ticks);
         }
         flask=new LiquidController(geo,Left,liquid,geo.Spin(0,2,28,2,30,4,30,7,28,12,10,53,8,59,8,79,0,79),false);
         cup=new LiquidController(geo,Right,liquid,geo.Spin(0,3,24,3,24.6f,5,24.6f,56,0,56),true);
-        glow=geo.Surface("64FFCA",1,0,3030);
-        rings[0]=geo.Ring(Left,36,2,1.92f,glow);
-        rings[1]=geo.Ring(Right,36,2,1.92f,glow);
-        rings[2]=geo.Ring(Left,15,82,2,glow);
+        glow=geo.Surface("C8FF7B",1,0,3030);
+        rings[0]=geo.Ring(Left,35,1,.67f,glow);
+        rings[1]=geo.Ring(Right,35,1,.67f,glow);
+        rings[2]=geo.Ring(Left,14,82,.82f,glow);
         DropZone.Create(Left,ZoneType.Flask,P(0,29),P(74,58,62));
         DropZone.Create(Right,ZoneType.Cup,P(0,31),P(72,65,62));
         Mouth=DropZone.Create(Left,ZoneType.FlaskMouth,P(0,79),P(49,42,47)).transform;
@@ -94,8 +90,8 @@ public sealed class LabBench {
         bridge.gameObject.SetActive(v.tube||r.Motion==ToolType.Tube);
         bridge.localPosition=P(0,r.Motion==ToolType.Tube?64*Mathf.Pow(1-u,2):0);
         var which=r.Expected==ToolType.Tube?2:r.Expected==ToolType.Limewater?1:0;
-        for(int i=0;i<rings.Length;i++)rings[i].gameObject.SetActive(r.Accepts&&r.Guided&&i==which);
-        glow.SetColor("_BaseColor",Color.Lerp(new Color(.1f,1,.72f),Color.white,.4f+.35f*Mathf.Sin(r.Elapsed*5)));
+        for(int i=0;i<rings.Length;i++)rings[i].gameObject.SetActive(r.Accepts && i==which && r.Guided);
+        glow.SetColor("_BaseColor",Color.Lerp(new Color(.55f,1,.12f,.63f),new Color(.78f,1,.45f,1),.5f+.5f*Mathf.Sin(Time.unscaledTime*3)));
         fx.Draw(r,paused||r.Check>=0||!r.Tracked);
     }
 }

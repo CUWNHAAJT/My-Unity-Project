@@ -1,83 +1,128 @@
 using System;
 using System.IO;
 using UnityEngine;
+
 namespace Lab26110 {
 public sealed partial class HUDController {
-    void Export(string path){
-        if(!SessionLogger.Export(path)){m.Toast("Không thể xuất tệp. Hãy kiểm tra dung lượng.");return;}
-        m.Toast(Application.platform==RuntimePlatform.Android?"Đã lưu trong Download/Lab26110.":"Đã mở thư mục nhật ký CSV.");
+    void SaveLog(string file){
+        if(!SessionLogger.Export(file)){m.Toast("Chưa lưu được tệp");return;}
+#if UNITY_ANDROID && !UNITY_EDITOR
+        m.Toast("Đã lưu vào Download/Lab26110");
+#endif
     }
-    void Results(){
-        Header("Kết quả   /   "+(r.Ar?"AR":"3D"),"Đã hoàn thành 5 bước");
-        Box(20,128,360,126,Navy,21);
-        string[] a={TimeLabel(r.Seconds),r.Errors.ToString(),r.WrongChecks.ToString()};
-        string[] b={"Thời gian","Lỗi thao tác","Trả lời sai"};
-        for(int i=0;i<3;i++){
-            float x=24+118*i;Label(a[i],x,148,116,48,27,Mint,true,C);
-            Label(b[i],x,197,116,32,14,Card,false,C);
-            if(i<2)Box(x+116,156,1,70,"45667D");
-        }
-        float y=275+(h-732)*.18f;
-        Label("Khí đi vào cốc",22,y,250,36,18,Ink,true);
-        float fraction=r.V.gas.absorbed/D.total;
-        Label(Mathf.RoundToInt(fraction*100)+"%",258,y,121,36,19,Teal,true,R);
-        Box(21,y+47,358,9,Rule,4);Box(21,y+47,358*fraction,9,Teal,4);
-        Label("Tỉ lệ mô phỏng tại thời điểm kết thúc quan sát.",22,y+62,355,30,13,Muted);
-        Box(20,y+102,360,121,Card,18);
-        Label("Vì sao nước vôi vẩn đục?",36,y+112,327,30,17,Ink,true);
-        Label("CO₂ theo ống vào cốc và tạo kết tủa trắng CaCO₃. Bọt khí trong bình chỉ cho biết có khí sinh ra.",36,y+143,327,73,15,Muted);
-        if(r.Log!=null&&!r.Log.Failed)Link("Xuất nhật ký CSV",24,y+233,352,()=>Export(r.Log.PathName));
-        else Label("Không ghi được nhật ký.",25,y+233,350,44,14,Red,true,C);
-        ActionButton("Ôn tập 3 câu",h-131,m.Quiz,"book");
-        Link("Thực hành lại",26,h-71,348,()=>m.Go(ScreenId.Mode));
+    void Summary(){
+        if(m.Page==ScreenId.Quiz){QuizCard();return;}
+        bool score=m.Page==ScreenId.Score;
+        float width=Mathf.Min(w-24,652),x=(w-width)/2,height=small?211:164,y=h-height-(small?12:24);
+        Plate(x,y,width,height,28,Deep,true);
+        string title=score?"Đúng "+m.Score+" / "+D.quiz.Length+" câu":"Đã hoàn thành";
+        Label(title,x+16,y+12,width-32,36,23,Mint,true,C);
+        string summary=TimeText(r.Seconds)+"    •    "+r.Errors+" lỗi    •    "+Mathf.RoundToInt(100*r.V.gas.absorbed/D.total)+"% khí vào cốc";
+        Label(summary,x+10,y+49,width-20,30,15,Muted,false,C);
+        int n=small?2:3;
+        float span=(width-32-(n-1)*8)/n;
+        ButtonAt("Làm lại",x+16,y+95,span,48,m.Begin,false,"Khởi động lại");
+        ButtonAt(score?"Làm lại câu hỏi":"Ôn tập 3 câu",x+24+span,y+95,span,48,m.Quiz);
+        ButtonAt("Xem dữ liệu",small?x+16:x+32+span*2,small?y+151:y+95,small?width-32:span,small?43:48,()=>m.SetSheet(Overlay.History),false);
     }
-    void Test(){
-        Header("Ôn tập   /   "+(m.QuizIndex+1)+" trên "+D.quiz.Length,"Kiểm tra cuối bài");
+    (float x,float y,float width) Panel(string title,float height,Action close){
+        float width=Mathf.Min(w-30,476);
+        float x=(w-width)/2,y=(h-height)/2;
+        Click(Box(-ox,-oy,Screen.width/scale,Screen.height/scale,"04101396"),close,"Ngoài bảng");
+        Plate(x,y,width,height,30,Deep,true);
+        Label(title,x+24,y+17,width-86,40,22,White,true);
+        Icon("cancel",x+width-57,y+17,close,"Đóng",38);
+        return (x,y,width);
+    }
+    void QuizCard(){
+        var (x,y,width)=Panel("Câu "+(m.QuizIndex+1)+" / "+D.quiz.Length,462,m.Back);
         var q=D.quiz[m.QuizIndex];
-        for(int i=0;i<D.quiz.Length;i++)Box(20+122*i,129,116,6,i<=m.QuizIndex?Teal:Rule,3);
-        Label(q.prompt,20,151,360,90,21,Ink,true);
-        bool done=m.Chosen>=0;
-        for(int i=0;i<q.choices.Length;i++){
-            int n=i;float line=258+i*79;
-            bool ok=done&&q.correct==i,bad=done&&!ok&&i==m.Chosen;
-            Click(Box(20,line,360,67,ok?Soft:bad?"FFE8E3":Card,15),()=>m.Pick(n),"Quiz "+n);
-            Label(((char)('A'+i)).ToString(),30,line,39,67,17,ok?Teal:bad?Red:Muted,true,C);
-            Label(q.choices[i],75,line+3,292,61,16,ok?Teal:bad?Red:Ink,true);
+        Label(q.prompt,x+24,y+65,width-48,64,19,White,true);
+        for(int i=0;i<3;i++){
+            int n=i;
+            float ty=y+140+n*57;
+            bool ok=m.Chosen>=0 && n==q.correct;
+            bool bad=m.Chosen==n && !ok;
+            Click(Box(x+20,ty,width-40,50,ok?"254837":bad?"502F2C":"203138",15),()=>m.Pick(n),"Quiz "+n);
+            Label(q.choices[n],x+36,ty,width-90,50,16,ok?Mint:bad?Red:White,true);
+            if(ok || bad)Pic(ok?"done":"cancel",x+width-55,ty+15,20,20,ok?Mint:Red);
         }
-        if(done){
-            bool right=m.Chosen==q.correct;
-            Label(right?"Chính xác":"Xem lại đáp án màu xanh",22,505,356,34,17,right?Teal:Red,true);
-            Label(q.why,22,540,356,82,16,Muted);
-            ActionButton(m.QuizIndex==D.quiz.Length-1?"Xem điểm":"Câu tiếp theo",h-78,m.NextQuestion);
-        }else Label("Chạm để chọn một đáp án.",20,513,360,44,15,Muted,false,C);
-    }
-    void Score(){
-        Header("Tổng kết","Kết quả ôn tập");
-        Box(20,135,360,201,Navy,25);
-        Pic("check",171,151,58,58,Mint);
-        Label(m.Score+" / "+D.quiz.Length,25,210,350,69,48,Card,true,C);
-        Label("câu trả lời đúng",25,281,350,37,17,Mint,true,C);
-        Label(m.Score==D.quiz.Length?"Bạn đã nắm được quy trình.":"Ôn lại hai phản ứng",20,360,360,52,20,Ink,true,C);
-        Label("Chuẩn bị sẵn nước vôi trước khi thả bột. Nối ống ngay để khí sục qua dung dịch và làm xuất hiện kết tủa.",29,424,342,99,16,Muted,false,C);
-        Link("Xuất CSV kèm điểm",25,535,350,()=>Export(r.Log.PathName));
-        ActionButton("Thử chế độ Tự làm",h-133,()=>{m.Choose(LabMode.Practice);m.Go(ScreenId.Mode);},"bolt");
-        Link("Về thư viện",25,h-72,350,()=>m.Go(ScreenId.Library));
-    }
-    int historyPage;
-    void History(){
-        Header("Dữ liệu trên thiết bị","Nhật ký thực hành");
-        Label("Mỗi lượt có một tệp CSV. Tên tệp dùng giờ UTC và mã ngẫu nhiên.",21,126,354,60,15,Muted);
-        string[] files=Directory.Exists(SessionLogger.Folder)?Directory.GetFiles(SessionLogger.Folder,"*.csv"):Array.Empty<string>();
-        Array.Sort(files,StringComparer.Ordinal);Array.Reverse(files);
-        if(files.Length==0){Label("Chưa có lượt thực hành.",20,h*.42f,360,50,18,Muted,true,C);return;}
-        historyPage=Mathf.Clamp(historyPage,0,(files.Length-1)/6);
-        for(int i=0;i<6&&i+historyPage*6<files.Length;i++){
-            string path=files[historyPage*6+i];float y=200+i*71;
-            Click(Box(20,y,360,62,Card,15),()=>Export(path),"Xuất CSV "+i);
-            Label(Path.GetFileName(path),33,y,289,62,14,Ink,true);Pic("download",333,y+17,27,27,Teal);
+        if(m.Chosen>=0){
+            Label(q.why,x+24,y+311,width-48,68,15,Muted);
+            ButtonAt(m.QuizIndex==D.quiz.Length-1?"Xem điểm":"Câu tiếp theo",x+20,y+390,width-40,50,m.NextQuestion);
         }
-        if(historyPage>0)Link("Mới hơn",20,h-90,152,()=>{historyPage--;Render();});
-        if(files.Length>6*(historyPage+1))Link("Cũ hơn",223,h-90,152,()=>{historyPage++;Render();});
+    }
+    void Sheet(){
+        switch(m.Sheet){
+            case Overlay.Mode:{
+                var (x,y,width)=Panel("Chế độ",m.HasStarted?286:244,m.Back);
+                for(int i=0;i<2;i++){
+                    LabMode option=(LabMode)i;
+                    bool on=m.Mode==option;
+                    float ty=y+74+77*i;
+                    string title=i==0?"Hướng dẫn":"Tự làm";
+                    Click(Box(x+16,ty,width-32,70,on?"254634":"1C3035",17),()=>m.Choose(option),title);
+                    Label(title,x+34,ty+6,width-85,30,17,on?Mint:White,true);
+                    Label(i==0?"Gợi ý ngay trên dụng cụ":"Tự chọn trình tự và hóa chất",x+34,ty+34,width-85,26,14,Muted);
+                    Pic(on?"done":"chevron",x+width-55,ty+23,22,22,on?Mint:Muted);
+                }
+                if(m.HasStarted)Label("Đổi chế độ sẽ bắt đầu lượt mới.",x+22,y+232,width-44,34,14,Muted,false,C);
+                break;
+            }
+            case Overlay.Theory:
+            case Overlay.Phenomena:{
+                var (x,y,width)=Panel("Điều chế CO₂",350,m.Back);
+                string[] title={"Trong bình tam giác","Trong cốc nước vôi"};
+                string[] note={"Giấm và baking soda tạo bọt khí CO₂.","Kết tủa trắng làm nước vôi vẩn đục."};
+                for(int i=0;i<2;i++){
+                    float ty=y+77+132*i;
+                    Box(x+16,ty,width-32,122,Soft,20);
+                    Label(title[i],x+31,ty+8,width-62,32,17,Mint,true);
+                    Label(note[i],x+31,ty+39,width-62,35,15,White);
+                    Label(D.equations[i],x+31,ty+74,width-62,37,14,Muted);
+                }
+                break;
+            }
+            case Overlay.History:{
+                var (x,y,width)=Panel("Lịch sử",430,m.Back);
+                string folder=m.TestFolder??SessionLogger.Folder;
+                string[] files=Array.Empty<string>();
+                try {
+                    if(Directory.Exists(folder)){
+                        files=Directory.GetFiles(folder,"*.csv");
+                        Array.Sort(files,StringComparer.Ordinal);
+                        Array.Reverse(files);
+                    }
+                }catch(Exception e){Debug.LogWarning(e.Message);}
+                if(files.Length==0){
+                    Pic("clock2",x+width/2-22,y+164,44,44,Muted);
+                    Label("Chưa có lượt thực hành",x+20,y+215,width-40,43,17,Muted,true,C);
+                }
+                for(int i=0;i<Mathf.Min(5,files.Length);i++){
+                    string file=files[i];
+                    float ty=y+71+i*68;
+                    bool current=r.Log!=null && file==r.Log.PathName;
+                    Box(x+16,ty,width-32,62,Soft,17);
+                    Label(current?"Lượt hiện tại":"Thực hành CO₂",x+32,ty+6,width-134,26,15,current?Mint:White,true);
+                    Label(File.GetLastWriteTime(file).ToString("HH:mm   dd/MM/yyyy"),x+32,ty+29,width-134,26,14,Muted);
+                    ButtonAt("CSV",x+width-100,ty+11,72,40,()=>SaveLog(file),false,"CSV "+i);
+                }
+                break;
+            }
+            default:{
+                bool leave=m.Sheet==Overlay.Leave;
+                var (x,y,width)=Panel(leave?"Thoát Studio?":"Bắt đầu lại?",202,m.Back);
+                Label("Tiến trình hiện tại sẽ kết thúc.",x+24,y+66,width-48,40,16,Muted);
+                float size=(width-50)/2;
+                ButtonAt("Quay lại",x+20,y+126,size,50,m.Back,false);
+                ButtonAt(leave?"Thoát":"Bắt đầu lại",x+30+size,y+126,size,50,()=>{
+                    if(!leave){m.Begin();return;}
+                    r.Log?.Write(r,"exit");
+                    Application.Quit();
+                });
+                break;
+            }
+        }
     }
 }
 }
