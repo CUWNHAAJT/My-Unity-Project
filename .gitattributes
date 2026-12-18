@@ -1,7 +1,8 @@
 *.tgz filter=lfs diff=lfs merge=lfs -text
 /TeachingKit/*.pdf binary
 
-# Distribute the two tested players through Git LFS.
+# Distribute the players and the complete offline package through Git LFS.
+/Downloads/CO2Studio-3.0.0.zip filter=lfs diff=lfs merge=lfs -text
 /Downloads/CO2Studio-Windows.zip filter=lfs diff=lfs merge=lfs -text
 /Downloads/CO2Studio.apk filter=lfs diff=lfs merge=lfs -text
 /Docs/Images/*.png binary

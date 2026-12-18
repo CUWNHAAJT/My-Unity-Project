@@ -1,61 +1,56 @@
-CO₂ STUDIO 2.0.0
-Lab Procedure Guide · Đề tài 26110
-Điều chế và nhận biết CO₂
+CO₂ STUDIO 3.0.0
+Đề tài 26110 · Điều chế và nhận biết CO₂
 
-1. Chuẩn bị thiết bị
+1. Mở ứng dụng
 
-   Windows 64 bit
-   • Giải nén Downloads/CO2Studio-Windows.zip.
-   • Mở thư mục CO2 Studio rồi bấm đúp CO2Studio.exe.
-   • Giữ nguyên các thư mục và tệp DLL đi kèm.
+   Nếu bạn đã giải nén bộ CO2Studio-3.0.0
+   • Windows 64 bit · Mở Windows rồi bấm đúp CO2Studio.exe.
+   • Android 10 trở lên, ARM64 · Chép CO2Studio.apk sang điện thoại,
+     mở tệp, chọn Cài đặt rồi mở CO2 Studio.
+   • Muốn sửa dự án · Mở thư mục Unity bằng Unity Hub với Editor 6000.6.4f1.
+     Xem README để cài các công cụ và thiết lập Vuforia.
 
-   Android 10 trở lên, ARM64
-   • Chuyển Downloads/CO2Studio.apk vào điện thoại và cài đặt.
-   • Mở CO2 Studio. Chọn Bàn 3D để thao tác ngay.
+   Nếu bạn đang mở mã nguồn trên GitHub
+   • Mở README ở đầu nhánh release-co2-studio-v3 và chọn tệp cần tải.
+   • Giải nén trọn bộ CO2Studio-Windows.zip rồi chạy CO2 Studio/CO2Studio.exe.
+     APK và ZIP Windows cũng nằm trong thư mục Downloads của nhánh.
 
-   Dùng thẻ ảnh
-   • In 01_The_quet_AR.pdf trên A4 ngang ở tỉ lệ 100%.
-     Cạnh ngang của ảnh cần dài 20 cm, vạch chuẩn dài 5 cm.
-   • Đặt thẻ nằm phẳng, đủ sáng. Chọn Quét AR ở phía trên.
-     Cấp quyền camera khi có yêu cầu và đưa đủ bốn góc thẻ vào hình.
-   • Nếu mất dấu, căn lại thẻ để tiếp tục. Có thể chuyển về Bàn 3D
-     mà vẫn giữ bước đang làm. Bản Windows dùng webcam khi quét.
+2. Chọn nơi đặt bộ dụng cụ
 
-2. Thực hành
+   • Bàn 3D hiện sẵn dụng cụ. Kéo khoảng trống để xoay, cuộn chuột
+     hoặc dùng hai ngón để chỉnh khoảng cách.
+   • Quét AR dùng thẻ 01_The_quet_AR.pdf. In A4 ngang ở 100%.
+     Kiểm tra ảnh rộng 20 cm, vạch chuẩn dài 5 cm. Đặt giấy phẳng,
+     cấp quyền camera rồi đưa đủ bốn góc thẻ vào hình.
+   • Khi mất dấu, đưa camera về thẻ. Có thể chuyển về Bàn 3D
+     và tiếp tục bước đang làm.
 
-   • Ở Hướng dẫn, chạm vào gợi ý hoặc dụng cụ có vòng sáng.
-     Bạn cũng có thể chọn ô hóa chất rồi chạm vào vật đích hoặc kéo thả.
-   • Rót giấm vào bình bên trái. Rót nước vôi vào cốc bên phải.
-     Thả baking soda vào bình rồi gắn ống ngay vào miệng bình.
-     Quan sát khí đi qua ống và nước vôi đục dần.
-   • Trả lời câu hỏi tại các bước 2, 4 và 5. Nút thông tin (i) mở
-     hai phương trình. Nút mũi tên tròn cho phép bắt đầu lại.
-   • Để luyện tập độc lập, bấm Hướng dẫn ở góc dưới bên trái và
-     chọn Tự làm. Đổi chế độ bắt đầu một lượt mới.
-   • Dùng Thử lại để sửa bước sai và giữ số lỗi đã ghi nhận.
-     Các màu và hạt khí là hình ảnh minh họa.
+3. Thực hành
 
-3. Xem kết quả và nhật ký
+   1) Kéo chai GIẤM đến bình tam giác, giữ cho giấm chảy.
+   2) Rót NƯỚC VÔI vào cốc. Kéo lên để rót nhanh hơn.
+   3) Thả gói BAKING SODA vào bình tam giác.
+   4) Kéo ống dẫn đến miệng bình ngay khi gói bột rơi xong.
+   5) Quan sát bọt khí đi qua ống và nước vôi vẩn đục.
 
-   • Chọn Ôn tập 3 câu nếu muốn lưu thêm điểm ôn tập.
-   • Tại màn hình kết quả, chọn Xem dữ liệu. Có thể mở lại Lịch sử
-     bằng biểu tượng danh sách phía trên bàn thí nghiệm.
-   • Chọn CSV cùng dòng với lượt cần lấy. Trên Windows, ứng dụng mở
-     thư mục nhật ký. Trên Android, tìm bản xuất trong Download/Lab26110.
+   Nhả tay giữa dòng để dừng. Kéo lại đúng chai để rót tiếp.
+   Muốn rót nhanh một lần, chạm vào chai rồi chạm vào vật nhận.
+   Muốn thử độc lập, bấm Hướng dẫn ở góc dưới trái và chọn Tự làm.
 
-4. Tổ chức buổi so sánh với hướng dẫn giấy
+4. Sau khi hoàn thành
 
-   • Người điều phối đọc trang 1 của 03_Phieu_danh_gia.pdf trước.
-     Trang này có đáp án, hãy giữ riêng. Điền liên hệ và thời hạn lưu
-     dữ liệu trước khi phát phiếu đồng ý.
-   • Nhóm A đọc 02_Huong_dan_giay.pdf. Nhóm B chọn Quét AR và
-     Hướng dẫn trước khi thao tác đầu tiên, giữ AR suốt lượt đo.
-     Cả hai nhóm làm hai bài 6 câu ngoài ứng dụng. Để phần ôn tập
-     trong ứng dụng sau khi hoàn tất phần đánh giá chung.
-   • Mở 04_Tong_hop.html bằng trình duyệt. Nhập điểm, thời gian học,
-     số lỗi bài chuyển giao và 10 mức đánh giá SUS của nhóm B.
-     Nạp CSV của lượt Guided-AR hoàn tất vào đúng dòng B01 đến B05.
-   • Dùng Lưu bản sao để giữ tệp JSON và Xuất CSV để xem trong Excel.
-     Chỉ nhập dữ liệu đã thu được với sự đồng ý của người tham gia.
+   • Mở Xem bài học để đọc hai phản ứng. Chọn Ôn tập 6 câu
+     để nhận giải thích và làm lại những câu sai.
+   • Mở Lịch sử rồi chọn CSV. Windows mở thư mục nhật ký.
+     Android lưu bản xuất trong Download/Lab26110.
 
-Mở README.md ở thư mục gốc để xem hướng dẫn cho Unity và cách đóng gói.
+5. Nếu tổ chức buổi so sánh giấy và AR
+
+   • Nhóm A đọc 02_Huong_dan_giay.pdf. Nhóm B chọn Quét AR
+     và Hướng dẫn suốt lượt đo, hoàn thành 5 bước rồi xem bài học.
+   • Người điều phối đọc trang 1 của 03_Phieu_danh_gia.pdf.
+     Trang này có đáp án. Chỉ dùng dữ liệu khi người tham gia đồng ý.
+   • Hai nhóm làm bài đo chung trên phiếu. Để dành 6 câu trong ứng dụng
+     sau khi hoàn tất bài đo chung.
+   • Mở 04_Tong_hop.html trên trình duyệt để nhập và lưu số liệu.
+     Đọc thêm 05_Ghi_chu_su_pham.pdf khi chuẩn bị trình bày.

@@ -84,7 +84,7 @@ public static class LabBuilder {
                 lab.prefabs.Take(3).All(x=>x.GetComponent<Apparatus>()),"Broken scene or prefab link");
         EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Scene,true)};
         PlayerSettings.companyName="Lab26110";PlayerSettings.productName="CO2 Studio";
-        PlayerSettings.bundleVersion="2.0.0"; PlayerSettings.Android.bundleVersionCode=2;
+        PlayerSettings.bundleVersion="3.0.0"; PlayerSettings.Android.bundleVersionCode=3;
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android,"vn.lab26110.co2.studio");
         PlayerSettings.Android.minSdkVersion=(AndroidSdkVersions)29;PlayerSettings.Android.targetSdkVersion=(AndroidSdkVersions)36;
         PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;
