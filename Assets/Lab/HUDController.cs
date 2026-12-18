@@ -12,7 +12,7 @@ public sealed partial class HUDController:MonoBehaviour {
     LabRun r=>m.Run;
     Font bold,regular;
     Canvas canvas;
-    RectTransform root,hintTag,toast,ghost;
+    RectTransform root,hintTag,toast;
     float h,w,scale,ox,oy;
     bool small=>w<885;
     float pad=>small?16:32;
@@ -142,10 +142,18 @@ public sealed partial class HUDController:MonoBehaviour {
         float size=small?38:44;
         float x=w-pad-size;
         float row=top+(48-size)/2;
-        Icon("about",x,row,()=>m.SetSheet(Overlay.Theory),"Thông tin",size);
-        Icon("clock2",x-=size+8,row,()=>m.SetSheet(Overlay.History),"Lịch sử",size);
+
+        var sound=Click(Plate(x,row,size,size,(int)size/2),()=>{m.Sounds.Toggle();Render();},"Âm thanh");
+        var glyph=RectNode(root,"Sóng âm",x,row,size,size);
+        for(int i=0;i<5;i++){
+            float height=m.Sounds.Muted?3:i==1?20:i==3?15:i==2?11:7;
+            Box(size/2-10+4.5f*i,(size-height)/2,2.5f,height,m.Sounds.Muted?Muted:White,1,glyph);
+        }
+        sound.gameObject.AddComponent<StudioHover>().Bind(this,glyph,m.Sounds.Muted?"Bật âm thanh":"Tắt âm thanh",1.5f);
+        x-=size+8;
+        Icon("clock2",x,row,()=>m.SetSheet(Overlay.History),"Lịch sử",size);
         Icon("reset2",x-=size+8,row,()=>m.SetSheet(Overlay.Reset),"Làm lại",size);
-        if(small)x=pad+159;
+        if(small)x=pad+157;
         else x-=100;
         if(!small)Pic("sand",x,top+15,18,18,Muted);
         timer=Label("00:00",x+(small?0:22),top,small?64:68,48,small?14:16,White,true,C);
@@ -153,14 +161,15 @@ public sealed partial class HUDController:MonoBehaviour {
     public void Render(){
         if(root){root.gameObject.SetActive(false);Destroy(root.gameObject);}
         root=RectNode(transform,"Studio",ox,oy,w,h);
-        timer=notice=reading=null;
-        progress=hintTag=ghost=toast=tip=null;
+        timer=notice=reading=prompt=hoverName=null;
+        progress=hintTag=toast=tip=null;
         hot=null;
         lastSecond=-1;
+        Surface();
         if(m.Page==ScreenId.Lab){
-            if(r.Tracked && r.Check<0 && r.Fault=="")Surface();
+
             if(!r.Tracked)Scanner();
-            else if(r.Check>=0)Checkpoint();
+
             else if(r.Fault!="")Fault();
             else Bench();
         }
@@ -174,7 +183,7 @@ public sealed partial class HUDController:MonoBehaviour {
         if(toast){toast.gameObject.SetActive(false);Destroy(toast.gameObject);toast=null;}
         if(message.Length==0)return;
         float width=Mathf.Min(w-24,Mathf.Max(178,34+message.Length*8));
-        toast=RectNode(root,"Message",(w-width)/2,m.Sheet==Overlay.None?h-(small?222:187):h-82,width,44);
+        toast=RectNode(root,"Message",(w-width)/2,m.Sheet==Overlay.None?h-(small?206:158):h-82,width,44);
         Box(0,0,width,44,Deep,22,toast);
         Label(message,10,0,width-20,44,14,White,true,C,toast);
     }
@@ -192,21 +201,7 @@ public sealed partial class HUDController:MonoBehaviour {
             string state=m.ScanNote;
             notice.text=string.IsNullOrEmpty(state)?"Đưa thẻ vào khung hình":state;
         }
-        if(hintTag){
-            Transform anchor=(r.Step==LabStep.AddLimewater || r.Step==LabStep.Observe)?m.Bench.Right:m.Bench.Mouth;
-            Vector3 point=anchor==m.Bench.Right?anchor.TransformPoint(0,.058f,0):anchor.position;
-            var screen=m.View.WorldToScreenPoint(point);
-            float width=hintTag.sizeDelta.x;
-            float left=Mathf.Clamp(screen.x/scale-ox-width/2,10,w-width-10);
-            float high=Mathf.Clamp((Screen.height-screen.y)/scale-oy-84,small?138:98,h-246);
-            hintTag.anchoredPosition=new Vector2(left,-high+Mathf.Sin(Time.unscaledTime*2.6f)*2);
-            hintTag.gameObject.SetActive(screen.z>0 && !ghost);
-        }
-        if(progress){
-            float frac=r.HasMotion?r.Progress:r.Step==LabStep.Observe?r.V.observed/6f:r.V.gas.remaining/D.total;
-            progress.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,Mathf.Clamp01(frac)*132);
-            if(reading)reading.text=r.Step==LabStep.ConnectTube && !r.HasMotion?"Khí còn "+Mathf.RoundToInt(frac*100)+"%":r.HasMotion?(r.Motion==ToolType.Water?"Rót nước cất":D.titles[(int)r.Motion-1]):"5 / 5   •   Quan sát";
-        }
+        if(m.Page==ScreenId.Lab && r.Tracked && r.Fault.Length==0)LiveBench();
     }
 }
 }

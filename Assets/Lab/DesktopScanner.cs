@@ -62,7 +62,11 @@ internal sealed class DesktopScanner {
             }
             Note="Đưa thẻ vào khung hình";
             feed.GetPixels32(frame);
-            if(!matcher.Find(frame,width,height,flip))return;
+            TrackFrame(frame,width,height,flip,now);
+        }catch(Exception e){Failed(e);}
+    }
+    internal void TrackFrame(Color32[] source,int width,int height,bool flip,float now){
+            if(!matcher.Find(source,width,height,flip))return;
             Vector3 ViewPoint(Vector2 p){
                 float crop=camera.aspect*height/width;
                 return camera.ViewportToWorldPoint(new Vector3((p.x-.5f)/Mathf.Min(1,crop)+.5f,
@@ -72,15 +76,16 @@ internal sealed class DesktopScanner {
             Vector3 dx=(br-bl+tr-tl)*.5f;
             Vector3 dy=(tl-bl+tr-br)*.5f;
             float depth=Mathf.Clamp(.20f/Mathf.Max(dx.magnitude,.035f),.18f,2.5f);
-            Vector3 pos=((bl+br)*.5f+dy*.24f)*depth;
+            Vector3 pos=((bl+br)*.5f+dy*.5f)*depth;
             if(Mathf.Abs(camera.WorldToViewportPoint(pos).x-.5f)>.56f)return;
             float tilt=Mathf.Asin(Mathf.Clamp(dy.magnitude/(dx.magnitude*.746f),.2f,.78f))*Mathf.Rad2Deg;
             Quaternion pose=Quaternion.AngleAxis(Mathf.Atan2(dx.y,dx.x)*Mathf.Rad2Deg,Vector3.forward)*Quaternion.Euler(-tilt,0,0);
+            pos+=pose*Vector3.forward*LabBench.CardOffset;
+            bench.localScale=Vector3.one*LabBench.CardScale;
             float weight=visible?Mathf.Clamp01(1-Mathf.Exp(-12*(now-lastSeen))):1;
             bench.SetPositionAndRotation(Vector3.Lerp(bench.position,pos,weight),Quaternion.Slerp(bench.rotation,pose,weight));
             lastSeen=now;
             if(!visible){visible=true;changed(true);}
-        }catch(Exception e){Failed(e);}
     }
 }
 // A coarse connected component identifies candidate quadrilaterals. Correlation of

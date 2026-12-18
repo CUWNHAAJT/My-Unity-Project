@@ -22,6 +22,31 @@ public sealed class LabGeometry {
         var disk = Solid(parent,PrimitiveType.Quad,P(0,0,-2),P(diameter,diameter,1),shadow);
         disk.localRotation=Quaternion.Euler(90,0,0);
     }
+    public Material Opaque(string color,float shine=.12f){
+        var mat=new Material(Resources.Load<Shader>("StudioSolid"));
+        ColorUtility.TryParseHtmlString("#"+color,out var c);
+        mat.SetColor("_BaseColor",c);mat.SetFloat("_Shine",shine);objects.Add(mat);
+        return mat;
+    }
+    public void Print(Transform parent,string words,Vector3 pos,float width,string hex,float radius=0){
+        var t=Node(parent,words,pos);
+        var label=t.gameObject.AddComponent<TextMesh>();
+        label.font=Resources.Load<Font>("Art/BeVietnamPro-Bold");
+        label.fontSize=72;label.characterSize=.00065f;label.anchor=TextAnchor.MiddleCenter;
+        label.alignment=TextAlignment.Center;
+        label.text=words;
+        ColorUtility.TryParseHtmlString("#"+hex,out var color);label.color=color;
+        var renderer=t.GetComponent<MeshRenderer>();
+        var ink=new Material(Resources.Load<Shader>("StudioInk"));
+        ink.mainTexture=label.font.material.mainTexture;
+        objects.Add(ink);
+        renderer.sharedMaterial=ink;
+        renderer.shadowCastingMode=ShadowCastingMode.Off;
+        renderer.receiveShadows=false;
+        float size=renderer.localBounds.size.x;
+        if(size>.000001f)t.localScale=Vector3.one*(width*.001f/size);
+        ink.SetFloat("_Radius",radius*.001f/t.localScale.x);
+    }
     public Material Liquid(Shader shader){
         var mat=new Material(shader);mat.renderQueue=2990;objects.Add(mat);return mat;
     }
@@ -51,6 +76,18 @@ public sealed class LabGeometry {
         }
         var mesh=new Mesh{name=name,vertices=points,triangles=indices};
         mesh.RecalculateNormals(); mesh.RecalculateBounds();objects.Add(mesh);return mesh;
+    }
+    public Mesh Pouch(params float[] profile){
+        const int n=48;
+        var points=new Vector3[profile.Length/3*n];
+        for(int row=0;row<profile.Length/3;row++)for(int i=0;i<n;i++){
+            float a=2*Mathf.PI*i/n;
+            float x=Mathf.Cos(a),z=Mathf.Sin(a);
+            float halfWidth=profile[row*3],h=profile[row*3+1],thickness=profile[row*3+2];
+            points[row*n+i]=P(halfWidth*Mathf.Sign(x)*Mathf.Pow(Mathf.Abs(x),.45f),h,
+                thickness*Mathf.Sign(z)*Mathf.Pow(Mathf.Abs(z),.64f));
+        }
+        return Grid("Gói bột",points,n);
     }
     public Mesh Spin(params float[] profile){
         const int n=96;

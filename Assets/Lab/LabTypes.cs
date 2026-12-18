@@ -5,8 +5,8 @@ public enum LabStep { Scanning, AddVinegar, AddLimewater, AddSoda, ConnectTube, 
 public enum ToolType { None, Vinegar, Limewater, Soda, Tube, Water }
 public enum ZoneType { Flask, Cup, FlaskMouth }
 public enum LabMode { Guided, Practice }
-public enum ScreenId { Lab, Results, Quiz, Score }
-public enum Overlay { None, Theory, Reset, Mode, Phenomena, History, Leave }
+public enum ScreenId { Lab, Results, Lesson, Quiz, Score }
+public enum Overlay { None, Reset, Mode, History, Leave }
 public struct VesselState {
     public bool acid, lime, soda, tube, water;
     public ReactionSimulator gas;

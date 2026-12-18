@@ -16,6 +16,7 @@ namespace Lab26110
         public LabRun Run {get; private set;}
         public HUDController Ui {get; private set;}
         public StudioView Studio {get; private set;}
+        public BenchAudio Sounds {get; private set;}
         public ScreenId Page {get; private set;}
         public Overlay Sheet {get; private set;}
         public LabMode Mode {get; private set;}
@@ -26,7 +27,7 @@ namespace Lab26110
         public bool Testing {get; private set;}
         public bool HasStarted => Run != null && Run.Log != null;
         public bool Paused => Sheet!=Overlay.None || background || Page!=ScreenId.Lab;
-        public Camera View => Ar && !UsesWebcam ? relay.engine.GetComponent<Camera>() : preview;
+        public Camera View => Ar && Page==ScreenId.Lab && !UsesWebcam ? relay.engine.GetComponent<Camera>() : preview;
         bool background;
         int revision=-1;
         float toastUntil;
@@ -51,6 +52,7 @@ namespace Lab26110
             Testing = Array.IndexOf(Environment.GetCommandLineArgs(),"-labTest")>=0;
             if (Testing) gameObject.AddComponent<LabPlayback>().Init(this);
 #endif
+            Sounds=new BenchAudio(gameObject,Testing);
             Begin();
         }
 
@@ -63,6 +65,7 @@ namespace Lab26110
 
         public void Go(ScreenId to)
         {
+            if(to!=ScreenId.Lab && Run.Step!=LabStep.Result)return;
             Page=to;
             Sheet=Overlay.None;
             Feedback="";
@@ -73,11 +76,18 @@ namespace Lab26110
         {
             if (mode==Mode && Page==ScreenId.Lab) { SetSheet(Overlay.None); return; }
             Mode=mode;
-            Begin();
+            if(Page==ScreenId.Lab && Run.CanChangeMode){
+                Bench.Props.Release();
+                Run.ChangeMode(mode);
+                Sheet=Overlay.None;
+                Refresh();
+            }else Begin();
         }
 
         public void Begin()
         {
+            Ui.CancelInput();
+            Answers=Round=null;Score=0;Chosen=-1;
             if (Run != null && Run.Step!=LabStep.Result) Run.Log?.Write(Run,"restart");
             if (Ar) CloseCamera();
             Bench?.Dispose();
@@ -96,11 +106,13 @@ namespace Lab26110
 
         public void Device(bool ar)
         {
-            if (Ar==ar) return;
+            if (Ar==ar || Page!=ScreenId.Lab) return;
+            Ui.CancelInput();
             if (Ar) CloseCamera();
             Ar=ar;
             Sheet=Overlay.None;
             Feedback="";
+            Bench.Props.Release();
             Run.SetSpace(ar);
             Bench.Root.SetParent(Ar && !UsesWebcam ? relay.marker.transform : null,false);
             Bench.Root.localPosition=Vector3.zero;
@@ -120,6 +132,7 @@ namespace Lab26110
             scanner = new DesktopScanner(Studio,preview,Bench.Root,targetImage,OnTrack);
             scanner.Open();
 #else
+            Bench.FitCard();
             relay.Open();
             preview.gameObject.SetActive(!relay.engine.isActiveAndEnabled);
 #endif
@@ -147,6 +160,7 @@ namespace Lab26110
         {
             if (Run==null || Bench==null || !Ar || Run.Step==LabStep.Result) return;
             if (Run.Tracked==found) return;
+            if(!found){Ui.CancelInput();Bench.Props.Release();}
             Run.Track(found);
             Bench.Root.gameObject.SetActive(found);
             Refresh();
@@ -154,112 +168,91 @@ namespace Lab26110
 
         public void SetSheet(Overlay next)
         {
+            if(next!=Overlay.None)Ui.CancelInput();
             Sheet=next;
             Feedback="";
             Ui.Render();
         }
 
-        public void Select(ToolType tool, bool drag=false)
+        public void Apply(ZoneType target)
         {
-            if (Paused || !Run.Accepts) return;
-            if (!HasStarted) Run.BeginLog(TestFolder);
-            Run.Select(tool);
-            if (drag) revision=Run.Revision;
-            else Refresh();
-        }
-
-        public void GuidedAction()
-        {
-            if (Paused || !Run.Guided || !Run.Accepts) return;
-            var target=Run.Expected==ToolType.Tube?ZoneType.FlaskMouth:
-                Run.Expected==ToolType.Limewater?ZoneType.Cup:ZoneType.Flask;
-            Select(Run.Expected,true);
+            if(Paused || !Run.Accepts || Run.Selected==ToolType.None)return;
+            int errors=Run.Errors;
+            ToolType tool=Run.Selected;
+            bool allowed=Run.MayUse(tool);
             Run.Apply(target);
             Feedback="";
             Refresh();
-        }
-
-        public void Hit(Vector2 position)
-        {
-            if (Paused || !Run.Accepts || Studio.Pinching) return;
-            DropZone zone = DropZone.At(View,position);
-            if (!zone)
-            {
-                if (Run.Selected!=ToolType.None) {
-                    Run.Miss("outside");
-                    Toast("Chạm vào bình hoặc cốc");
-                }
-                return;
+            if(Run.Errors>errors && Run.Fault==""){
+                var expected=Run.Partial!=ToolType.None?Run.Partial:Run.Expected;
+                Toast(!allowed?"Dùng "+content.tools[(int)expected-1].ToLower()+" trước":
+                    tool==ToolType.Tube?"Lắp nút vào miệng bình tam giác":
+                    tool==ToolType.Limewater?"Rót nước vôi vào cốc":"Đưa dụng cụ đến bình tam giác");
             }
-            if (Run.Selected==ToolType.None)
-            {
-                if (!Run.Guided) { Toast("Chọn một dụng cụ"); return; }
-                Select(Run.Expected,true);
-            }
-            int errors=Run.Errors;
-            Run.Apply(zone.zone);
-            Feedback="";
-            Refresh();
-            if (Run.Guided && Run.Errors>errors)
-                Toast(Run.Expected==ToolType.Tube ? "Gắn ống ở miệng bình" : "Chạm vào vòng sáng");
-        }
-
-        public void Reply(int index)
-        {
-            if (Paused) return;
-            Run.Answer(index);
-            Refresh();
         }
 
         public void Again() { Run.Retry(); Refresh(); }
         public void Proceed() { Run.Continue(); Refresh(); }
 
-        public void Quiz()
+        public int Total=>content.checks.Length+content.quiz.Length;
+        public Question QuestionAt(int index)=>index<content.checks.Length?content.checks[index]:content.quiz[index-content.checks.Length];
+        public int[] Answers {get;private set;}
+        public int[] Round {get;private set;}
+        public Question Current=>QuestionAt(Round[QuizIndex]);
+        public void Quiz()=>StartQuiz(false);
+        public void RetryWrong()=>StartQuiz(true);
+        void StartQuiz(bool missedOnly)
         {
+            if(Run.Step!=LabStep.Result)return;
+            var indices=new System.Collections.Generic.List<int>();
+            if(!missedOnly || Answers==null){
+                Answers=new int[Total];Array.Fill(Answers,-1);
+            }
+            for(int i=0;i<Total;i++)if(Answers[i]!=QuestionAt(i).correct)indices.Add(i);
+            if(indices.Count==0)return;
+            Round=indices.ToArray();
             QuizIndex=0;
-            Score=0;
+            Score=Total-Round.Length;
             Chosen=-1;
             Go(ScreenId.Quiz);
         }
-
         public void Pick(int n)
         {
-            if (Chosen>=0 || Page!=ScreenId.Quiz) return;
+            if(Chosen>=0 || Page!=ScreenId.Quiz || n<0 || n>=Current.choices.Length)return;
             Chosen=n;
-            bool ok=content.quiz[QuizIndex].correct==n;
-            if (ok) Score++;
-            Run.Log?.Write(Run,"quiz",(QuizIndex+1)+"_"+(n+1)+"_"+ok);
+            Answers[Round[QuizIndex]]=n;
+            bool ok=Current.correct==n;
+            if(ok)Score++;else Run.WrongChecks++;
+            Run.Log?.Write(Run,"quiz",(Round[QuizIndex]+1)+"_"+(n+1)+"_"+ok);
             Ui.Render();
         }
-
         public void NextQuestion()
         {
-            if (Chosen<0) return;
-            if (++QuizIndex>=content.quiz.Length)
+            if(Chosen<0 || Page!=ScreenId.Quiz)return;
+            if(++QuizIndex>=Round.Length)
             {
-                Run.Log?.Write(Run,"score",Score+"/"+content.quiz.Length);
+                Run.Log?.Write(Run,"score",Score+"/"+Total);
                 Go(ScreenId.Score);
             }
             else { Chosen=-1; Ui.Render(); }
         }
-
         void Update()
         {
             if (!Ui) return;
             if (Keyboard.current!=null && Keyboard.current.escapeKey.wasPressedThisFrame) Back();
-            if (Feedback.Length>0 && Time.unscaledTime>=toastUntil)
+            if (Feedback.Length>0 && (Run.Selected!=ToolType.None || Time.unscaledTime>=toastUntil))
             {
                 Feedback="";
                 Ui.Message("");
             }
-            if (Ui.Reflow()) { Studio.Frame(); Ui.Render(); }
+            if (Ui.Reflow()) { Ui.CancelInput(); Studio.Frame(); Ui.Render(); }
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if (Ar && !background) scanner?.Tick();
 #else
             if (Ar && Page==ScreenId.Lab && !Testing && preview.gameObject.activeSelf==relay.engine.isActiveAndEnabled)
                 preview.gameObject.SetActive(!relay.engine.isActiveAndEnabled);
 #endif
-            if (!Ar) Studio.Tick(!Paused && Run.Check<0 && Run.Fault.Length==0);
+            if (!Ar) Studio.Tick(!Paused && Run.Fault.Length==0);
             if (Page!=ScreenId.Lab) return;
             if (!Paused && HasStarted) Run.Tick(Time.unscaledDeltaTime);
             Refresh();
@@ -269,6 +262,7 @@ namespace Lab26110
         {
             if (Bench==null || Run==null) return;
             if (Run.Tracked) Bench.Draw(Run,Paused);
+            Sounds.Tick(Run,Paused);
             Ui.Sync();
         }
 
@@ -296,7 +290,7 @@ namespace Lab26110
         public void Back()
         {
             if (Sheet!=Overlay.None) { SetSheet(Overlay.None); return; }
-            if (Page==ScreenId.Quiz || Page==ScreenId.Score) { Go(ScreenId.Results); return; }
+            if (Page==ScreenId.Quiz || Page==ScreenId.Score || Page==ScreenId.Lesson) { Go(ScreenId.Results); return; }
             if (Page==ScreenId.Results) { Begin(); return; }
             if (Ar && !Run.Tracked) { Device(false); return; }
             SetSheet(Overlay.Leave);
@@ -304,6 +298,7 @@ namespace Lab26110
 
         void OnApplicationPause(bool paused)
         {
+            if(paused && Ui)Ui.CancelInput();
             background=paused;
             if (Run==null || Page!=ScreenId.Lab) return;
             Run.Log?.Write(Run,paused?"background":"resume");
@@ -317,6 +312,7 @@ namespace Lab26110
         {
             if (Ar) CloseCamera();
             Bench?.Dispose();
+            Sounds?.Dispose();
             Studio?.Dispose();
         }
     }

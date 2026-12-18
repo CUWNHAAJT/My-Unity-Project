@@ -65,8 +65,8 @@ namespace Lab26110
 
         public void Reset(bool immediate = false)
         {
-            desiredYaw = -7f;
-            desiredElevation = 16f;
+            desiredYaw = -3f;
+            desiredElevation = Screen.width<Screen.height*1.32f ? 30f : 16f;
             desiredZoom = 1;
             if (!immediate) return;
             yaw = desiredYaw;
@@ -134,11 +134,11 @@ namespace Lab26110
             const float distance = .355f;
             if (!InCamera)
             {
-                float height = Mathf.Max(.221f,.196f/aspect);
+                float height = aspect<1.32f ? Mathf.Max(.32f,.299f/aspect) : Mathf.Max(.238f,.399f/aspect);
                 float zoom = Mathf.Min(magnification,aspect<.83f ? 1.19f : 1.38f);
                 float fov = 2*Mathf.Atan(height/(2*distance*zoom));
                 camera.fieldOfView = Mathf.Rad2Deg*fov;
-                Vector3 focus = new Vector3(0, .040f, 0);
+                Vector3 focus = new Vector3(0,aspect<1.32f?.026f:.046f,0);
                 var orientation = Quaternion.Euler(elevation,yaw,0);
                 camera.transform.SetPositionAndRotation(focus-orientation*Vector3.forward*distance,orientation);
             }

@@ -3,10 +3,13 @@ using static Lab26110.LabGeometry;
 namespace Lab26110 {
 public sealed class LabBench {
     readonly LabGeometry geo=new LabGeometry();
+    // The printed target is 200 x 149.3 mm. Keep the foreground row inside its lower edge.
+    public const float CardScale=.88f, CardOffset=.032f;
     public readonly Transform Root,Left,Right,Mouth;
-    readonly Transform bridge,package,pourer,stream;
+    readonly Transform bridge;
+    public readonly BenchProps Props;
     readonly Transform[] rings=new Transform[3];
-    readonly Material streamMat,band,glow;
+    readonly Material glow;
     readonly ReactionEffects fx;
     readonly LiquidController flask,cup;
     public void Dispose(){geo.Release();if(Root)Object.Destroy(Root.gameObject);}
@@ -44,55 +47,60 @@ public sealed class LabBench {
         rings[2]=geo.Ring(Left,14,82,.82f,glow);
         DropZone.Create(Left,ZoneType.Flask,P(0,29),P(74,58,62));
         DropZone.Create(Right,ZoneType.Cup,P(0,31),P(72,65,62));
-        Mouth=DropZone.Create(Left,ZoneType.FlaskMouth,P(0,79),P(49,42,47)).transform;
+        Mouth=DropZone.Create(Left,ZoneType.FlaskMouth,P(0,79),P(38,42,38)).transform;
         fx=new ReactionEffects(geo,Left,Right,bridge);
-        package=geo.Box(Left,P(0,122),P(12,16,7),geo.Surface("F1E8FF",1,.05f,2994));
-        geo.Box(package,Vector3.zero,new Vector3(1.04f,.34f,1.05f),geo.Surface("9166E9",1,0,2995));
-        pourer=Node(Root,"Ca rót",Vector3.zero);
-        var jug=Node(pourer,"Thân ca",P(-13,-32));
-        geo.Shape(jug,"Ca",geo.Spin(0,0,13,0,13,32,12,32,12,1),glass,Vector3.zero);
-        geo.Ring(jug,13,32,1,edge);
-        band=geo.Surface("FFB94F",.92f,.35f,3014);
-        geo.Solid(jug,PrimitiveType.Cylinder,P(0,14),P(26.5f,6,26.5f),band);
-        streamMat=geo.Surface("FFF5BD",.73f,.74f,3011);
-        stream=geo.Solid(Root,PrimitiveType.Cylinder,Vector3.zero,Vector3.one,streamMat);
+        Props=new BenchProps(geo,this,bridge,liquid,glow);
+    }
+    public void FitCard(){
+        Root.localPosition=Vector3.forward*CardOffset;
+        Root.localScale=Vector3.one*CardScale;
+    }
+    public ZoneType? Destination(Camera view,Vector2 pos,ToolType tool){
+        var zone=DropZone.At(view,pos);
+        if(zone){
+            if(tool==ToolType.Tube && zone.zone==ZoneType.Flask)return ZoneType.FlaskMouth;
+            return zone.zone;
+        }
+        // A little tolerance above a lip makes it possible to pour without covering it with a finger.
+        for(int i=0;i<2;i++){
+            var vessel=i==0?Left:Right;
+            var rim=vessel.TransformPoint(P(0,vessel==Left?83:58));
+            Vector3 px=view.WorldToScreenPoint(rim);
+            float r=Vector2.Distance(px,view.WorldToScreenPoint(rim+view.transform.right*.029f*Root.lossyScale.x));
+            if(px.z>0 && Vector2.Distance(pos,px)<Mathf.Max(r,.034f*Mathf.Min(Screen.width,Screen.height)))
+                return vessel==Left?ZoneType.FlaskMouth:ZoneType.Cup;
+        }
+        return null;
+    }
+    public void Place(Transform target,Vector3 position,bool compact){
+        var left=target==Left;
+        var other=left?Right:Left;
+        float x=Mathf.Clamp(left?-position.x:position.x,.028f,compact?.069f:.053f);
+        x=Mathf.Max(x,.069f-Mathf.Abs(other.localPosition.x));
+        var next=new Vector3(left?-x:x,0,Mathf.Clamp(position.z,compact?-.026f:-.051f,.044f));
+        (left?flask:cup).Nudge(next-target.localPosition);
+        target.localPosition=next;
     }
     public void Draw(LabRun r,bool paused){
-        var v=r.V;float u=r.Progress;
-        float poured=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.20f,.85f,u));
+        var v=r.V;
         bool acid=r.Motion==ToolType.Vinegar||r.Motion==ToolType.Water;
         bool lime=r.Motion==ToolType.Limewater;
-        bool water=v.water||r.Motion==ToolType.Water;
-        float jolt=r.Shake*6*Mathf.Sin(r.Shake*58);
-        Left.localPosition=P(-46+(r.Shaken==ZoneType.Cup?0:jolt),0);
-        Right.localPosition=P(46+(r.Shaken==ZoneType.Cup?jolt:0),0);
-        flask.Display(v.acid||v.water?1:acid?poured:0,0,r.Elapsed,acid,water);
-        cup.Display(v.lime?1:lime?poured:0,v.gas.Cloud(r.D),r.Elapsed,lime,false);
-        pourer.gameObject.SetActive(acid||lime);
-        stream.gameObject.SetActive((acid||lime)&&u>.19f&&u<.85f);
-        if(acid||lime){
-            float x=acid?-46:46,y=acid?114:98, start=acid?81:55;
-            var c=water?new Color(.37f,.70f,1):acid?new Color(1,.74f,.28f):new Color(.35f,1,.87f);
-            band.SetColor("_BaseColor",c);c.a=.72f;streamMat.SetColor("_BaseColor",c);
-            float lift=Mathf.Clamp01(Mathf.Min(u*5,(1-u)*6));
-            pourer.localPosition=P(x,y+25*(1-lift));
-            pourer.localScale=Vector3.one*lift;
-            pourer.localRotation=Quaternion.Euler(0,0,-65*lift);
-            float h=start*(1-Mathf.Clamp01((u-.19f)*12))+poured*38;
-            stream.localPosition=P(x,(y+h)*.5f);
-            stream.localScale=P(3.3f,(y-h)*.5f,3.3f);
+        bool water=v.water||r.Motion==ToolType.Water||r.Partial==ToolType.Water;
+        float flaskFill=v.acid||v.water?1:acid?r.Dispensed:r.Partial==ToolType.Vinegar||r.Partial==ToolType.Water?r.Portion:0;
+        float cupFill=v.lime?1:lime?r.Dispensed:r.Partial==ToolType.Limewater?r.Portion:0;
+        flask.Display(flaskFill,0,r.Elapsed,acid,water);
+        cup.Display(cupFill,v.gas.Cloud(r.D),r.Elapsed,lime,false);
+        Props.Draw(r);
+        bool holding=r.Selected!=ToolType.None;
+        int which=r.Selected==ToolType.Tube?2:r.Selected==ToolType.Limewater?1:0;
+        for(int i=0;i<rings.Length;i++)rings[i].gameObject.SetActive(r.Accepts && i==which && holding);
+        Color light=Color.Lerp(new Color(.55f,1,.12f,.69f),new Color(.78f,1,.45f,1),.5f+.5f*Mathf.Sin(Time.unscaledTime*3));
+        if(Props.Hover.HasValue){
+            bool ok=r.MayUse(r.Selected) && (r.Selected==ToolType.Limewater)==(Props.Hover.Value==ZoneType.Cup);
+            light=ok?new Color(.56f,1,.93f):new Color(1,.4f,.25f);
         }
-        bool falling=r.Motion==ToolType.Soda;
-        bool dry=v.soda&&!v.acid&&!v.water;
-        package.gameObject.SetActive(falling||dry||(v.soda&&v.acid&&v.gas.delay>0));
-        package.localPosition=P(0,falling?Mathf.Lerp(125,11,u*u):11);
-        package.localRotation=Quaternion.Euler(14,22,falling?14+10*u:26);
-        bridge.gameObject.SetActive(v.tube||r.Motion==ToolType.Tube);
-        bridge.localPosition=P(0,r.Motion==ToolType.Tube?64*Mathf.Pow(1-u,2):0);
-        var which=r.Expected==ToolType.Tube?2:r.Expected==ToolType.Limewater?1:0;
-        for(int i=0;i<rings.Length;i++)rings[i].gameObject.SetActive(r.Accepts && i==which && r.Guided);
-        glow.SetColor("_BaseColor",Color.Lerp(new Color(.55f,1,.12f,.63f),new Color(.78f,1,.45f,1),.5f+.5f*Mathf.Sin(Time.unscaledTime*3)));
-        fx.Draw(r,paused||r.Check>=0||!r.Tracked);
+        glow.SetColor("_BaseColor",r.Shake>0?new Color(1,.46f,.29f):light);
+        fx.Draw(r,paused||!r.Tracked);
     }
 }
 }

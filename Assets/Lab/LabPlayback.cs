@@ -69,19 +69,24 @@ public sealed class LabPlayback : MonoBehaviour {
         var t=zone==ZoneType.Cup?m.Bench.Right:zone==ZoneType.FlaskMouth?m.Bench.Mouth:m.Bench.Left;
         return m.View.WorldToScreenPoint(t.TransformPoint(Vector3.up*(zone==ZoneType.FlaskMouth?0:.022f)));
     }
-    void Apply(ZoneType z){
-        var pt=Point(z);var hit=Ray(pt);
-        Assert(hit.name=="Chạm dụng cụ","touch layer "+z);
-        Assert(DropZone.At(m.View,pt)?.zone==z,"3D ray "+z);
-        ExecuteEvents.ExecuteHierarchy(hit,Data(pt),ExecuteEvents.pointerClickHandler);
+    Vector2 Tool(ToolType kind)=>m.View.WorldToScreenPoint(m.Bench.Props.Handle(kind));
+    GameObject gesture;
+    PointerEventData pointer;
+    void Down(Vector2 pt){
+        gesture=Ray(pt);pointer=Data(pt);
+        Assert(gesture.name=="Chạm dụng cụ","touch surface "+pt);
+        ExecuteEvents.Execute(gesture,pointer,ExecuteEvents.pointerDownHandler);
     }
+    void Move(Vector2 pt){
+        pointer.position=pt;pointer.dragging=true;
+        ExecuteEvents.Execute(gesture,pointer,ExecuteEvents.dragHandler);
+    }
+    void Up(){
+        ExecuteEvents.Execute(gesture,pointer,ExecuteEvents.pointerUpHandler);
+    }
+    void Touch(Vector2 pt){Down(pt);Up();}
     void Drag(ToolType tool,ZoneType zone){
-        var start=Center("Tool "+tool);var g=Ray(start);
-        var data=Data(start);data.dragging=true;
-        ExecuteEvents.Execute(g,data,ExecuteEvents.beginDragHandler);
-        data.position=Point(zone);
-        ExecuteEvents.Execute(g,data,ExecuteEvents.dragHandler);
-        ExecuteEvents.Execute(g,data,ExecuteEvents.endDragHandler);
+        Down(Tool(tool));Move(Point(zone));Up();
     }
     // Clicks may arrive at the end of a frame, after the old canvas was drawn.
     // Wait for the new controls to have a render depth before asking the raycaster to hit them.
@@ -115,47 +120,108 @@ public sealed class LabPlayback : MonoBehaviour {
         Assert(!matcher.Find(frame,800,600,false),"reject blank yellow");
 #endif
         Assert(m.Run.Seconds==0 && m.Run.Log==null,"idle until first interaction");
+        Tap("Âm thanh");yield return Ready();Assert(m.Sounds.Muted,"mute");
+        Tap("Âm thanh");yield return Ready();Assert(!m.Sounds.Muted,"unmute");
         Tap("Phóng to");yield return new WaitForSeconds(.25f);
         Assert(m.Studio.Zoom>1,"zoom");
         Tap("Đặt lại góc nhìn");yield return Ready();
         Assert(m.Studio.Zoom==1,"zoom reset");
         Tap("Quét AR");yield return Shot("02-scan");
         Assert(m.Ar && !m.Run.Tracked && !m.Bench.Root.gameObject.activeSelf,"scan mode hides props");
-        Tap("Bàn 3D");yield return Ready();
-        Apply(ZoneType.Flask);
-        yield return new WaitForSeconds(1.0f);yield return Shot("03-pour");
-        yield return new WaitForSeconds(1.6f);Assert(m.Run.Step==LabStep.AddLimewater,"pour complete");
-        yield return Ready();Tap("Quét AR");yield return Ready();float t=m.Run.Seconds;
+        Tap("Bàn 3D");yield return new WaitForSeconds(.4f);yield return Ready();
+        Assert(m.Run.Step==LabStep.AddVinegar && m.Run.Accepts,"3D ready");
+        m.Go(ScreenId.Lesson);m.Quiz();Assert(m.Page==ScreenId.Lab,"no early lesson or quiz");
+        Touch(Point(ZoneType.Flask));yield return Ready();
+        Assert(!m.Run.HasMotion && m.Run.Selected==ToolType.None,"no auto-solve");
+        var home=m.Bench.Right.localPosition;
+        Down(Point(ZoneType.Cup));Move(Point(ZoneType.Cup)+new Vector2(-Screen.width*.024f,Screen.height*.012f));Up();yield return Ready();
+        Assert(Vector3.Distance(home,m.Bench.Right.localPosition)>.001f,"move beaker");
+        Down(Tool(ToolType.Vinegar));
+        Move(Vector2.Lerp(Tool(ToolType.Vinegar),Point(ZoneType.FlaskMouth),.42f));
+        yield return new WaitForSeconds(.19f);yield return Shot("02-grab");
+        Assert(m.Bench.Props.Held==ToolType.Vinegar,"grip model");
+        Move(Point(ZoneType.FlaskMouth));yield return new WaitForSeconds(1.14f);
+        yield return Shot("03-pour");
+        Assert(m.Run.Motion==ToolType.Vinegar && m.Run.Dispensed>.06f,"hold to pour");
+        Up();yield return new WaitForSeconds(.32f);
+        Assert(m.Run.Partial==ToolType.Vinegar && m.Run.Portion>0 && m.Run.Portion<1,"release pauses");
+        Drag(ToolType.Vinegar,ZoneType.Flask);
+        yield return new WaitForSeconds(2.45f);Assert(m.Run.Step==LabStep.AddLimewater,"resume and finish");
+        yield return Shot("04-second");yield return Ready();
+        Tap("Chế độ");yield return Ready();Tap("Tự làm");yield return Ready();
+        Assert(!m.Run.Guided && m.Run.V.acid,"hide guide mid-run");
+        Tap("Chế độ");yield return Ready();Tap("Hướng dẫn");yield return Ready();
+        Assert(m.Run.Guided && m.Run.V.acid,"restore guide mid-run");
+        Tap("Quét AR");yield return Ready();float t=m.Run.Seconds;
         yield return new WaitForSeconds(.2f);Assert(m.Run.Seconds==t,"lost pauses timer");
-        m.OnTrack(true);yield return Ready();Assert(m.Bench.Root.gameObject.activeSelf,"acquired");
-        m.OnTrack(false);yield return Ready();Tap("Bàn 3D");yield return Ready();
-        Assert(m.Run.V.acid && m.Run.Step==LabStep.AddLimewater,"switch without losing progress");
-        Drag(ToolType.Limewater,ZoneType.Cup);yield return new WaitForSeconds(2.5f);yield return Ready();
-        Assert(m.Run.Check==0,"drag checkpoint");Tap("Check 0");yield return Shot("04-check");
-        Tap("Check 1");yield return Ready();Tap("Tool Soda");yield return Ready();Apply(ZoneType.Flask);
-        yield return new WaitForSeconds(.85f);yield return Shot("05-tube");
-        Tap("Tool Tube");yield return Ready();Apply(ZoneType.FlaskMouth);
-        yield return new WaitForSeconds(.9f);yield return Ready();Assert(m.Run.Check==1,"tube attached");Tap("Check 0");
-        yield return new WaitForSeconds(3.7f);yield return Shot("06-observe");
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // Feed a known card through the same matcher, pose and rendering path as the webcam.
+        int width=Screen.width,height=Screen.height;
+        int cardW=Mathf.RoundToInt(Mathf.Min(width*.68f,height*.72f)),cardH=Mathf.RoundToInt(cardW*.62f);
+        var desk=new Color32[width*height];
+        Array.Fill(desk,new Color32(43,60,61,255));
+        for(int y=0;y<cardH;y++)for(int x=0;x<cardW;x++)
+            desk[((height-cardH)/2+y)*width+(width-cardW)/2+x]=pixels[(y*target.height/cardH)*target.width+x*target.width/cardW];
+        var feed=new Texture2D(width,height,TextureFormat.RGBA32,false);feed.SetPixels32(desk);feed.Apply();
+        var simulated=new DesktopScanner(m.Studio,m.preview,m.Bench.Root,m.targetImage,m.OnTrack);
+        m.Studio.ShowCamera(feed,false);
+        simulated.TrackFrame(desk,width,height,false,Time.realtimeSinceStartup);
+#else
+        m.OnTrack(true);
+#endif
+        yield return new WaitForSeconds(.4f);yield return Ready();yield return Shot("04-tracked");
+        Assert(m.Bench.Root.gameObject.activeSelf,"acquired");
+        foreach(var k in new[]{ToolType.Vinegar,ToolType.Limewater,ToolType.Soda,ToolType.Tube}){
+            var pt=Tool(k);
+            Assert(pt.x>0 && pt.x<Screen.width && pt.y>0 && pt.y<Screen.height && m.Bench.Props.Pick(m.View,pt)==k,"AR pick "+k);
+        }
+        Down(Tool(ToolType.Limewater));Move(Point(ZoneType.Cup));
+        m.OnTrack(false);yield return Ready();
+        Assert(m.Bench.Props.Held==ToolType.None && !m.Run.Tracked && !m.Run.V.lime,"loss cancels grab");
+        m.OnTrack(true);yield return new WaitForSeconds(.3f);yield return Ready();
+        Drag(ToolType.Limewater,ZoneType.Cup);yield return new WaitForSeconds(1.02f);
+        Assert(m.Run.Motion==ToolType.Limewater,"direct drag while tracked");
+        m.OnTrack(false);t=m.Run.Progress;yield return new WaitForSeconds(.22f);
+        Assert(t==m.Run.Progress,"lost marker freezes auto pour");
+        Tap("Bàn 3D");yield return new WaitForSeconds(1.55f);yield return Ready();
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        Destroy(feed);
+#endif
+        Assert(m.Run.V.acid && m.Run.V.lime && m.Run.Step==LabStep.AddSoda && m.Run.Accepts,"continue without quiz");
+        Touch(Tool(ToolType.Soda));yield return Ready();
+        Assert(m.Run.Selected==ToolType.Soda,"tap alternative");
+        Touch(Point(ZoneType.Flask));yield return new WaitForSeconds(1.1f);yield return Shot("05-tube");
+        Assert(m.Run.Step==LabStep.ConnectTube,"packet added");
+        Drag(ToolType.Tube,ZoneType.FlaskMouth);
+        yield return new WaitForSeconds(1);Assert(m.Run.Step==LabStep.Observe && m.Run.V.tube,"tube attached without quiz");
+        yield return new WaitForSeconds(3.1f);yield return Shot("06-observe");
         int bubbling=0;
         foreach(var ps in m.Bench.Root.GetComponentsInChildren<ParticleSystem>())if(ps.particleCount>0)bubbling++;
         Assert(bubbling>=2,"gas bubbles in flask and beaker");
-        yield return new WaitForSeconds(2.8f);yield return Ready();Assert(m.Run.Check==2,"observation checkpoint");Tap("Check 2");
-        yield return Shot("07-results");Tap("Ôn tập 3 câu");yield return Ready();
-        foreach(int i in new[]{1,0,2}){Tap("Quiz "+i);yield return Shot("08-quiz"+i);Tap(i==2?"Xem điểm":"Câu tiếp theo");yield return Ready();}
-        Assert(m.Page==ScreenId.Score&&m.Score==3,"all quiz");yield return Shot("09-score");
+        yield return new WaitForSeconds(3);yield return Ready();
+        Assert(m.Page==ScreenId.Results,"completion after observation");
+        yield return Shot("07-results");Tap("Xem bài học");yield return Shot("08-lesson");
+        Tap("Ôn tập");yield return Ready();
+        Assert(m.Total==6 && m.Page==ScreenId.Quiz,"review bank at the end");
+        for(int i=0;i<m.Total;i++){
+            Tap("Quiz "+((m.Current.correct+(i==0?1:0))%3));
+            if(i==0||i==4)yield return Shot("08-quiz"+i);
+            yield return Ready();Tap(i==m.Total-1?"Xem kết quả":"Câu tiếp theo");yield return Ready();
+        }
+        Assert(m.Page==ScreenId.Score&&m.Score==5,"score mixed answers");yield return Shot("09-score");
+        Tap("Xem câu 2");yield return Ready();Tap("Ôn câu sai");yield return Ready();
+        Assert(m.Round.Length==1 && m.Round[0]==0,"retry only mistakes");
+        Tap("Quiz "+m.Current.correct);yield return Ready();Tap("Xem kết quả");yield return Ready();
+        Assert(m.Score==6 && m.Page==ScreenId.Score,"corrected review");
         string csv=File.ReadAllText(m.Run.Log.PathName);
-        Assert(csv.Contains(",complete,Result")&&csv.Contains("3/3")&&csv.Contains("lost")&&csv.Contains("False"),"CSV");
+        Assert(csv.Contains(",complete,Result")&&csv.Contains("6/6")&&csv.Contains("lost")&&csv.Contains("False"),"CSV");
         Tap("Khởi động lại");yield return Ready();Tap("Chế độ");yield return Shot("10-mode");Tap("Tự làm");yield return Shot("11-practice");
-        Tap("Tool Vinegar");yield return Ready();Apply(ZoneType.Cup);yield return Shot("12-error");
+        Drag(ToolType.Vinegar,ZoneType.Cup);yield return Shot("12-error");
         Assert(m.Run.Fault=="L1","invalid destination");Tap("Thử lại");yield return Ready();
-        Tap("Thông tin");yield return Shot("13-theory");Tap("Đóng");yield return Ready();
         Assert(m.Run.Accepts&&m.Run.Errors==1,"retry");
         Tap("Làm lại");yield return Ready();Tap("Bắt đầu lại");yield return Ready();
         Assert(m.Run.Errors==0&&m.Run.Step==LabStep.AddVinegar,"new trial");
         Tap("Chế độ");yield return Ready();Tap("Hướng dẫn");yield return Ready();
-        Tap("Gợi ý");yield return Ready();
-        Assert(m.Run.Motion==ToolType.Vinegar,"direct prompt action");
         Tap("Lịch sử");yield return Shot("14-history");Tap("Đóng");yield return Ready();
         Assert(m.Sheet==Overlay.None,"return to lab");
         m.Studio.BeginDrag(new Vector2(220,270));m.Studio.Drag(new Vector2(360,210));m.Studio.EndDrag();

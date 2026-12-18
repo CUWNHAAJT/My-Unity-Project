@@ -12,9 +12,9 @@ public sealed class ReactionEffects {
         tube=bridge;
         var white=g.Surface("F6FFFF",.94f,.7f,2998);
         var clear=g.Surface("71C9D5",.42f,1f,3010);
-        var cork=g.Surface("BB6E47",1,.18f,2993);
+        var cork=g.Opaque("B36C46",.16f);
         g.Shape(bridge,"Nút",g.Spin(0,75,9,75,11.5f,87,11.5f,90,0,90),cork,P(-46,0));
-        g.Ring(Node(bridge,"Đai nút",P(-46,0)),11.7f,86,1.2f,g.Surface("703D39",1,.1f,3013));
+        g.Ring(Node(bridge,"Đai nút",P(-46,0)),11.7f,86,1.2f,g.Opaque("703D39",.09f));
         path.Add(P(-46,70));path.Add(P(-46,102));
         for(int i=1;i<=12;i++){
             float a=i*Mathf.PI/24;

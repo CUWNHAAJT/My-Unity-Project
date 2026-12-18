@@ -3,20 +3,26 @@ using UnityEngine.UI;
 
 namespace Lab26110 {
 public sealed partial class HUDController {
-    static readonly string[] actions={"Rót giấm vào bình","Rót nước vôi vào cốc","Thả gói bột vào bình","Gắn ống vào miệng bình","Quan sát nước vôi"};
-    static readonly string[] destinations={"Chạm vào bình","Chạm vào cốc","Chạm vào bình","Chạm miệng bình"};
+    static readonly string[] actions={
+        "Kéo chai giấm vào bình tam giác","Kéo chai nước vôi vào cốc","Thả gói bột vào bình tam giác",
+        "Kéo ống dẫn đến miệng bình","Quan sát cốc nước vôi"};
+    TouchSurface surface;
+    Text hoverName;
+    float trackWidth;
+    int lastFocus=-1;
+    public void CancelInput(){if(surface)surface.Cancel();}
     void Surface(){
-        var bg=Box(-ox,-oy,Screen.width/scale,Screen.height/scale,"00000001",0,null,true);
-        bg.name="Chạm dụng cụ";
-        var surface=bg.gameObject.AddComponent<TouchSurface>();
-        surface.tap=m.Hit;
-        if(m.Ar)return;
-        surface.begin=m.Studio.BeginDrag;
-        surface.move=m.Studio.Drag;
-        surface.end=_=>m.Studio.EndDrag();
+        if(!surface){
+            var bg=Box(0,0,Screen.width/scale,Screen.height/scale,"00000001",0,transform,true);
+            bg.name="Chạm dụng cụ";bg.transform.SetAsFirstSibling();
+            surface=bg.gameObject.AddComponent<TouchSurface>();surface.Bind(m);
+        }
+        var area=(RectTransform)surface.transform;
+        area.sizeDelta=new Vector2(Screen.width/scale,Screen.height/scale);
+        surface.gameObject.SetActive(m.Page==ScreenId.Lab && r.Tracked && r.Fault=="" && m.Sheet==Overlay.None);
     }
     void Bench(){
-        float y=small?h-164:h-98;
+        float y=h-(small?65:82);
         Click(Plate(pad,y,158,46,23),()=>m.SetSheet(Overlay.Mode),"Chế độ");
         Pic("controls",pad+15,y+13,20,20,Mint);
         Label(r.Guided?"Hướng dẫn":"Tự làm",pad+41,y,86,46,14,White,true,C);
@@ -31,92 +37,69 @@ public sealed partial class HUDController {
             Pic("add",x+64,y+13,20,20);
             Icon("aim",x+105,y,()=>m.Studio.Reset(),"Đặt lại góc nhìn",46);
         }
-        if(r.Guided && !r.HasMotion && r.Step!=LabStep.Observe){
-            int index=(int)r.Step-1;
-            string prompt=r.Selected==ToolType.None?actions[index]:destinations[index];
-            float width=84+prompt.Length*7.4f;
-            hintTag=RectNode(root,"Vị trí thao tác",0,0,width,54);
-            Box(0,2,width,44,"00000025",22,hintTag);
-            Click(Box(0,0,width,44,Deep,22,hintTag),m.GuidedAction,"Gợi ý");
-            Box(6,6,48,32,Mint,16,hintTag);
-            Label((index+1)+" / 5",7,6,46,32,13,Ink,true,C,hintTag);
-            Label(prompt,58,0,width-69,44,15,White,true,C,hintTag);
-            Pic("arrow",width/2-8,38,16,16,"0A171BFA",hintTag);
+        if(r.Accepts && m.Sheet==Overlay.None){
+            hintTag=RectNode(root,"Tên dụng cụ",0,0,128,35);
+            Box(0,0,128,35,Deep,17,hintTag);
+            hoverName=Label("",4,0,120,35,14,White,true,C,hintTag);
+            lastFocus=-1;
         }
-        if(r.HasMotion || r.Step==LabStep.Observe || r.Step==LabStep.ConnectTube){
-            float lineY=h-(small?221:194);
-            float lineX=(w-172)/2;
-            Plate(lineX,lineY,172,49,17);
-            reading=Label("",lineX+4,lineY+2,164,32,14,White,true,C);
-            Box(lineX+20,lineY+34,132,4,Line,2);
-            progress=Box(lineX+20,lineY+34,132,4,Mint,2).rectTransform;
+        bool observing=r.Step==LabStep.Observe;
+        bool countdown=r.Step==LabStep.ConnectTube && !r.HasMotion;
+        if(!r.Guided && !r.HasMotion && !observing && !countdown && r.Selected==ToolType.None && r.Partial==ToolType.None)return;
+        float width=Mathf.Min(small?w-2*pad:412,418),x0=(w-width)/2;
+        float row=small?y-86:y-15;
+        Plate(x0,row,width,72,25,Deep);
+        float start=x0+23;
+        int index=(int)r.Step-1;
+        Label((index+1).ToString("00")+" / 05",start,row+9,65,23,13,Mint,true);
+        for(int i=0;i<5;i++)Box(start+68+i*22,row+18,18,4,i<=index?Mint:Line,2);
+        if(r.HasMotion || observing || countdown || r.Partial!=ToolType.None){
+            trackWidth=width-282;
+            float right=x0+width-22;
+            Box(right-trackWidth-56,row+18,trackWidth,4,Line,2);
+            progress=Box(right-trackWidth-56,row+18,trackWidth,4,Mint,2).rectTransform;
+            reading=Label("",right-54,row+8,54,24,13,Muted,true,R);
         }
-        Dock();
+        prompt=Label("",start,row+29,width-45,34,small?16:18,White,true);
+        lastPrompt="";
     }
-    void Dock(){
-        int count=r.Guided?4:5;
-        float cell=Mathf.Min(small?95:112,(w-(small?32:400))/count);
-        float width=cell*count+16,height=small?96:110;
-        float start=(w-width)/2, y=h-height-(small?12:24);
-        Plate(start,y,width,height,29,Hud,true);
-        for(int i=0;i<count;i++){
-            ToolType tool=(ToolType)(i+1);
-            bool selected=r.Selected==tool;
-            bool suggested=r.Guided && tool==r.Expected;
-            bool active=suggested || selected;
-            float left=start+8+cell*i,sz=small?49:60;
-            float x=left+2;
-            if(active && !selected){
-                Box(x,y+8,cell-4,height-16,"C2FF836A",21);
-                Box(x+1,y+9,cell-6,height-18,"263C34",20);
+    Text prompt;
+    string lastPrompt;
+    void LiveBench(){
+        var props=m.Bench.Props;
+        if(hintTag){
+            var focus=props.Focus;
+            bool show=focus!=ToolType.None && props.Held==ToolType.None && r.Selected==ToolType.None && r.Accepts;
+            hintTag.gameObject.SetActive(show);
+            if(show){
+                if(lastFocus!=(int)focus){
+                    lastFocus=(int)focus;hoverName.text=D.tools[lastFocus-1];
+                }
+                var screen=m.View.WorldToScreenPoint(props.Handle(focus));
+                float left=Mathf.Clamp(screen.x/scale-ox-64,10,w-138);
+                float high=Mathf.Clamp((Screen.height-screen.y)/scale-oy-(small?92:168),small?136:96,h-210);
+                hintTag.anchoredPosition=new Vector2(left,-high);
             }
-            var button=Box(x,y+8,cell-4,height-16,selected?Mint:active?"FFFFFF01":"FFFFFF03",21,null,r.Accepts);
-            button.name="Tool "+tool;
-            var art=Pic("tool"+(i+1),left+(cell-sz)/2,y+10,sz,sz);
-            if(r.Accepts)button.gameObject.AddComponent<StudioHover>().Bind(this,art.rectTransform,null,5);
-            Label(D.tools[i],left+2,y+height-39,cell-4,28,small?13:14,selected?Ink:active?Mint:White,true,C);
-            if(active && !selected)Box(left+cell/2-9,y+height-14,18,3,Mint,1);
-            if(!r.Accepts)continue;
-            var surface=button.gameObject.AddComponent<TouchSurface>();
-            bool Locked(){
-                if(!r.Guided || tool==r.Expected)return false;
-                r.Miss("locked_"+tool);
-                m.Toast("Chọn "+D.tools[(int)r.Expected-1].ToLower()+" trước");
-                return true;
-            }
-            surface.tap=_=>{if(!Locked())m.Select(tool);};
-            surface.begin=position=>{
-                if(ghost || Locked())return;
-                m.Select(tool,true);
-                ghost=Pic("tool"+(int)tool,0,0,82,82).rectTransform;
-                MoveGhost(position);
-            };
-            surface.move=position=>{ if(r.Selected==tool)MoveGhost(position); };
-            surface.end=position=>{
-                if(!ghost || r.Selected!=tool)return;
-                Destroy(ghost.gameObject);ghost=null;
-                m.Hit(position);
-                if(r.Selected!=ToolType.None)Render();
-            };
         }
-    }
-    void MoveGhost(Vector2 p){
-        if(ghost)ghost.anchoredPosition=new Vector2(p.x/scale-ox-41,(p.y-Screen.height)/scale+oy+71);
-    }
-    void Checkpoint(){
-        var question=D.checks[r.Check];
-        float width=Mathf.Min(w-24,764),x=(w-width)/2,height=small?202:124,y=h-height-(small?12:24);
-        Plate(x,y,width,height,26,Deep,true);
-        Label(question.prompt,x+16,y+7,width-32,42,small?17:19,White,true,C);
-        float span=(width-44)/3;
-        for(int i=0;i<3;i++){
-            int n=i;
-            float px=small?x+14:x+14+(span+8)*n,py=small?y+50+i*48:y+56;
-            float cw=small?width-28:span,ch=small?42:52;
-            bool mistake=r.WrongChoice==i;
-            Click(Box(px,py,cw,ch,mistake?"553A37":"23373C",15),()=>m.Reply(n),"Check "+n);
-            Label(question.choices[n],px+7,py,cw-14,ch,15,mistake?Red:White,true,C);
-            if(mistake)Pic("cancel",px+cw-27,py+ch/2-8,16,16,Red);
+        if(prompt){
+            string text=actions[(int)r.Step-1];
+            if(r.HasMotion && props.Held==r.Motion && LabRun.IsBottle(r.Motion))text="Kéo lên để rót nhanh hơn";
+            else if(r.HasMotion)text=r.Motion==ToolType.Water?"Đang rót nước cất":D.titles[(int)r.Motion-1];
+            else if(r.Selected!=ToolType.None){
+                if(!r.MayUse(r.Selected))text=actions[(int)r.Step-1];
+                else if(props.Held!=ToolType.None){
+                    if(LabRun.IsBottle(r.Selected))text=props.Hover.HasValue?"Giữ để rót, nhả tay để dừng":r.Selected==ToolType.Limewater?"Đưa chai đến cốc rồi giữ":"Đưa chai đến bình rồi giữ";
+                    else text=r.Selected==ToolType.Tube?"Thả nút vào miệng bình":"Thả gói bột vào bình";
+                }
+                else text=r.Selected==ToolType.Limewater?"Chạm vào cốc để rót":r.Selected==ToolType.Tube?"Chạm miệng bình để lắp ống":r.Selected==ToolType.Soda?"Chạm vào bình để thả bột":"Chạm vào bình để rót";
+            }else if(r.Partial!=ToolType.None)text="Kéo chai để rót tiếp";
+            else if(!r.Guided && r.Step==LabStep.ConnectTube)text="Khí còn lại trong bình";
+            if(text!=lastPrompt){lastPrompt=text;prompt.text=text;}
+        }
+        if(progress){
+            float frac=r.HasMotion?(LabRun.IsBottle(r.Motion)?r.Dispensed:r.Progress):r.Step==LabStep.Observe?r.V.observed/6f:r.Partial!=ToolType.None?r.Portion:r.V.gas.remaining/D.total;
+            progress.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,Mathf.Clamp01(frac)*trackWidth);
+            if(reading)reading.text=Mathf.RoundToInt(Mathf.Clamp01(frac)*100)+"%";
         }
     }
     void Fault(){
