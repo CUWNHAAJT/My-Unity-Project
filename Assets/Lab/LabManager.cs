@@ -19,6 +19,7 @@ namespace Lab26110
         public BenchAudio Sounds {get; private set;}
         public ScreenId Page {get; private set;}
         public Overlay Sheet {get; private set;}
+        public bool VesselCup {get; private set;}
         public LabMode Mode {get; private set;}
         public bool Ar {get; private set;}
         public int QuizIndex, Score, Chosen=-1;
@@ -66,6 +67,7 @@ namespace Lab26110
         public void Go(ScreenId to)
         {
             if(to!=ScreenId.Lab && Run.Step!=LabStep.Result)return;
+            if(to==ScreenId.Lesson)Ui.ResetLesson();
             Page=to;
             Sheet=Overlay.None;
             Feedback="";
@@ -82,6 +84,8 @@ namespace Lab26110
                 Sheet=Overlay.None;
                 Refresh();
             }else Begin();
+            if(mode==LabMode.Practice && Run.Tracked)
+                Toast("Chạm bình hoặc cốc để đổ bỏ, tráng hay tháo nút");
         }
 
         public void Begin()
@@ -160,7 +164,11 @@ namespace Lab26110
         {
             if (Run==null || Bench==null || !Ar || Run.Step==LabStep.Result) return;
             if (Run.Tracked==found) return;
-            if(!found){Ui.CancelInput();Bench.Props.Release();}
+            if(!found){
+                Ui.CancelInput();
+                Bench.Props.Release();
+                if(Sheet==Overlay.Vessel)Sheet=Overlay.None;
+            }
             Run.Track(found);
             Bench.Root.gameObject.SetActive(found);
             Refresh();
@@ -180,22 +188,68 @@ namespace Lab26110
             int errors=Run.Errors;
             ToolType tool=Run.Selected;
             bool allowed=Run.MayUse(tool);
+            ToolType expected=Run.Expected;
+            bool closed=Run.Chem.Tube && target!=ZoneType.Cup && tool!=ToolType.Tube;
             Run.Apply(target);
             Feedback="";
             Refresh();
-            if(Run.Errors>errors && Run.Fault==""){
-                var expected=Run.Partial!=ToolType.None?Run.Partial:Run.Expected;
-                Toast(!allowed?"Dùng "+content.tools[(int)expected-1].ToLower()+" trước":
+            if(Run.Errors>errors){
+                Toast(!allowed && expected!=ToolType.None?"Dùng "+content.tools[(int)expected-1].ToLower()+" trước":
+                    closed?"Tháo nút trước · Chạm vào bình":
                     tool==ToolType.Tube?"Lắp nút vào miệng bình tam giác":
                     tool==ToolType.Limewater?"Rót nước vôi vào cốc":"Đưa dụng cụ đến bình tam giác");
             }
         }
 
-        public void Again() { Run.Retry(); Refresh(); }
-        public void Proceed() { Run.Continue(); Refresh(); }
+        public void FinishPractice()
+        {
+            if(Paused || Run.Guided || !Run.Tracked || !HasStarted)return;
+            Ui.CancelInput();
+            if(Run.HasMotion){Toast("Chờ thao tác đang thực hiện");return;}
+            Run.Finish();
+            Refresh();
+        }
 
-        public int Total=>content.checks.Length+content.quiz.Length;
-        public Question QuestionAt(int index)=>index<content.checks.Length?content.checks[index]:content.quiz[index-content.checks.Length];
+        public void OpenVessel(bool cup)
+        {
+            if(Paused || Run.Guided || !Run.Accepts)return;
+            if(!HasStarted)Run.BeginLog(TestFolder);
+            VesselCup=cup;
+            SetSheet(Overlay.Vessel);
+        }
+
+        public void EmptyVessel()
+        {
+            if(Sheet!=Overlay.Vessel || Run.Guided || !Run.Accepts)return;
+            Run.EmptyVessel(VesselCup);
+            SetSheet(Overlay.None);
+            Toast("Đã đổ bỏ");
+        }
+
+        public void RinseVessel()
+        {
+            if(Sheet!=Overlay.Vessel || Run.Guided || !Run.Accepts)return;
+            Run.RinseVessel(VesselCup);
+            SetSheet(Overlay.None);
+            Toast("Đã tráng bằng nước cất");
+        }
+
+        public void DetachTube()
+        {
+            if(Sheet!=Overlay.Vessel || Run.Guided || VesselCup || !Run.Accepts)return;
+            Run.Detach();
+            SetSheet(Overlay.None);
+            Toast("Đã tháo nút");
+        }
+
+        public int Total=>content.checks.Length+content.quiz.Length+(Run!=null && !Run.Guided?content.practiceQuiz.Length:0);
+        public Question QuestionAt(int index)
+        {
+            if(index<content.checks.Length)return content.checks[index];
+            index-=content.checks.Length;
+            if(index<content.quiz.Length)return content.quiz[index];
+            return content.practiceQuiz[index-content.quiz.Length];
+        }
         public int[] Answers {get;private set;}
         public int[] Round {get;private set;}
         public Question Current=>QuestionAt(Round[QuizIndex]);
@@ -252,7 +306,7 @@ namespace Lab26110
             if (Ar && Page==ScreenId.Lab && !Testing && preview.gameObject.activeSelf==relay.engine.isActiveAndEnabled)
                 preview.gameObject.SetActive(!relay.engine.isActiveAndEnabled);
 #endif
-            if (!Ar) Studio.Tick(!Paused && Run.Fault.Length==0);
+            if (!Ar) Studio.Tick(!Paused);
             if (Page!=ScreenId.Lab) return;
             if (!Paused && HasStarted) Run.Tick(Time.unscaledDeltaTime);
             Refresh();

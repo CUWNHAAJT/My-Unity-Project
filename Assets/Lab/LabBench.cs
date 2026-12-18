@@ -12,6 +12,10 @@ public sealed class LabBench {
     readonly Material glow;
     readonly ReactionEffects fx;
     readonly LiquidController flask,cup;
+    readonly Transform flaskPowder,cupPowder;
+    static readonly Color VinegarTint=new Color(1,.74f,.26f,.48f);
+    static readonly Color WaterTint=new Color(.34f,.73f,.99f,.56f);
+    static readonly Color LimeTint=new Color(.35f,.90f,.89f,.14f);
     public void Dispose(){geo.Release();if(Root)Object.Destroy(Root.gameObject);}
     public LabBench(Transform anchor,Shader liquid,GameObject[] parts){
         Root=Node(anchor,"Bàn thí nghiệm",Vector3.zero);
@@ -41,6 +45,11 @@ public sealed class LabBench {
         }
         flask=new LiquidController(geo,Left,liquid,geo.Spin(0,2,28,2,30,4,30,7,28,12,10,53,8,59,8,79,0,79),false);
         cup=new LiquidController(geo,Right,liquid,geo.Spin(0,3,24,3,24.6f,5,24.6f,56,0,56),true);
+        var powder=geo.Surface("F7F4E9",.97f,.06f,2994);
+        flaskPowder=geo.Solid(Left,PrimitiveType.Cylinder,P(0,4),P(52,.5f,52),powder);
+        cupPowder=geo.Solid(Right,PrimitiveType.Cylinder,P(0,4),P(44,.5f,44),powder);
+        flaskPowder.name="Cặn baking soda trong bình";
+        cupPowder.name="Cặn baking soda trong cốc";
         glow=geo.Surface("C8FF7B",1,0,3030);
         rings[0]=geo.Ring(Left,35,1,.67f,glow);
         rings[1]=geo.Ring(Right,35,1,.67f,glow);
@@ -81,22 +90,37 @@ public sealed class LabBench {
         (left?flask:cup).Nudge(next-target.localPosition);
         target.localPosition=next;
     }
+    static Color Tint(Vessel v){
+        if(v.Volume<=0)return Color.clear;
+        return (VinegarTint*v.vinegar+WaterTint*v.water+LimeTint*v.lime)/v.Volume;
+    }
+    static void Powder(Transform disk,Vessel v,ChemConfig c){
+        float fraction=v.Undissolved(c)/c.packet;
+        disk.gameObject.SetActive(fraction>.001f);
+        if(fraction<=.001f)return;
+        var scale=disk.localScale;
+        scale.y=Mathf.Lerp(.0005f,.002f,Mathf.Clamp01(fraction));
+        disk.localScale=scale;
+        disk.localPosition=P(0,3)+Vector3.up*scale.y;
+    }
     public void Draw(LabRun r,bool paused){
-        var v=r.V;
-        bool acid=r.Motion==ToolType.Vinegar||r.Motion==ToolType.Water;
-        bool lime=r.Motion==ToolType.Limewater;
-        bool water=v.water||r.Motion==ToolType.Water||r.Partial==ToolType.Water;
-        float flaskFill=v.acid||v.water?1:acid?r.Dispensed:r.Partial==ToolType.Vinegar||r.Partial==ToolType.Water?r.Portion:0;
-        float cupFill=v.lime?1:lime?r.Dispensed:r.Partial==ToolType.Limewater?r.Portion:0;
-        flask.Display(flaskFill,0,r.Elapsed,acid,water);
-        cup.Display(cupFill,v.gas.Cloud(r.D),r.Elapsed,lime,false);
+        var chem=r.Chem;
+        var f=chem.Flask;var c=chem.Cup;
+        bool pouring=LabRun.IsBottle(r.Motion);
+        bool toCup=r.Target==ZoneType.Cup;
+        flask.Display(f.Volume/chem.C.vinegarDose,Tint(f),f.Cloud(chem.C),r.Elapsed,pouring&&!toCup);
+        cup.Display(c.Volume/chem.C.limeDose,Tint(c),c.Cloud(chem.C),r.Elapsed,pouring&&toCup);
+        Powder(flaskPowder,f,chem.C);
+        Powder(cupPowder,c,chem.C);
         Props.Draw(r);
         bool holding=r.Selected!=ToolType.None;
         int which=r.Selected==ToolType.Tube?2:r.Selected==ToolType.Limewater?1:0;
-        for(int i=0;i<rings.Length;i++)rings[i].gameObject.SetActive(r.Accepts && i==which && holding);
+        if(Props.Hover.HasValue)which=Props.Hover==ZoneType.Cup?1:r.Selected==ToolType.Tube?2:0;
+        for(int i=0;i<rings.Length;i++)
+            rings[i].gameObject.SetActive(r.Accepts && i==which && holding && (r.Guided||Props.Hover.HasValue));
         Color light=Color.Lerp(new Color(.55f,1,.12f,.69f),new Color(.78f,1,.45f,1),.5f+.5f*Mathf.Sin(Time.unscaledTime*3));
         if(Props.Hover.HasValue){
-            bool ok=r.MayUse(r.Selected) && (r.Selected==ToolType.Limewater)==(Props.Hover.Value==ZoneType.Cup);
+            bool ok=r.MayApply(r.Selected,Props.Hover.Value);
             light=ok?new Color(.56f,1,.93f):new Color(1,.4f,.25f);
         }
         glow.SetColor("_BaseColor",r.Shake>0?new Color(1,.46f,.29f):light);

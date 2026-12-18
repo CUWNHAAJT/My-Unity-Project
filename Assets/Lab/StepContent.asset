@@ -19,7 +19,7 @@ MonoBehaviour:
   - "L\u1EAFp \u1ED1ng d\u1EABn"
   - "Quan s\xE1t"
   hints:
-  - "R\xF3t gi\u1EA5m \u0111\xE3 pha n\u01B0\u1EDBc v\xE0o b\xECnh tam gi\xE1c."
+  - "Rót khoảng 30 mL giấm vào bình tam giác."
   - "R\xF3t n\u01B0\u1EDBc v\xF4i trong \u0111\u1EBFn 3/4 c\u1ED1c."
   - "Th\u1EA3 g\xF3i baking soda v\xE0o b\xECnh tam gi\xE1c."
   - "G\u1EAFn ngay n\xFAt v\xE0o mi\u1EC7ng b\xECnh. \u0110\u1EC3 \u0111\u1EA7u \u1ED1ng ng\u1EADp trong n\u01B0\u1EDBc v\xF4i."
@@ -48,7 +48,7 @@ MonoBehaviour:
     - "T\u1EF1a tr\xEAn mi\u1EC7ng c\u1ED1c"
     correct: 0
     why: "\u0110\u1EA7u \u1ED1ng ph\u1EA3i ng\u1EADp \u0111\u1EC3 kh\xED s\u1EE5c qua dung d\u1ECBch."
-  - prompt: "B\u1EA1n th\u1EA5y g\xEC trong c\u1ED1c?"
+  - prompt: "Khi sục một ít CO₂ vào nước vôi trong, bạn thấy gì?"
     choices:
     - "Dung d\u1ECBch chuy\u1EC3n xanh"
     - "Dung d\u1ECBch v\u1EABn trong"
@@ -77,9 +77,45 @@ MonoBehaviour:
     - "CaCO\u2083 k\u1EBFt t\u1EE7a trong c\u1ED1c"
     correct: 2
     why: "CO\u2082 ph\u1EA3n \u1EE9ng v\u1EDBi Ca(OH)\u2082 t\u1EA1o CaCO\u2083 kh\xF4ng tan v\xE0 n\u01B0\u1EDBc."
-  delay: 1.5
-  tau: 6
-  total: 10
-  threshold: 6
-  lossLimit: 0.5
+  practiceQuiz:
+  - prompt: "Rót đủ giấm vào cốc nước vôi rồi dẫn CO₂ vào. Hiện tượng là gì?"
+    choices:
+    - "Nước vôi đục hơn"
+    - "Nước vôi vẫn trong"
+    - "Dung dịch chuyển xanh"
+    correct: 1
+    why: "Axit axetic trung hòa Ca(OH)₂. Khi hết Ca(OH)₂, cốc không tạo được kết tủa CaCO₃ khi dẫn khí."
+  - prompt: "Thả baking soda vào nước vôi thấy vẩn đục. Kết luận nào đúng?"
+    choices:
+    - "Đã nhận biết được CO₂"
+    - "Kết tủa do NaHCO₃ tác dụng với Ca(OH)₂"
+    - "Nước vôi bị hỏng"
+    correct: 1
+    why: "NaHCO₃ + Ca(OH)₂ → CaCO₃↓ + NaOH + H₂O. Vẩn đục này chưa chứng minh khí CO₂ đi qua cốc."
+  - prompt: "Dẫn rất nhiều CO₂ vào nước vôi trong. Hiện tượng là gì?"
+    choices:
+    - "Đục rồi trong dần"
+    - "Đục mãi không đổi"
+    - "Không có thay đổi"
+    correct: 0
+    why: "CO₂ dư hòa tan CaCO₃ thành Ca(HCO₃)₂ tan trong nước."
+  chem:
+    acidPerMl: 0.83
+    limePerMl: 0.021
+    packet: 17.9
+    sodaSolubility: 1.14
+    k: 0.2
+    eta: 0.1
+    packetDelay: 1.5
+    tipMl: 24
+    flaskCap: 60
+    cupCap: 90
+    residue: 0.03
+    rinseMl: 10
+    cloudConc: 0.016
+    vinegarDose: 30
+    waterDose: 30
+    limeDose: 70
+    vinegarDone: 25
+    limeDone: 60
   pourSeconds: 2.2

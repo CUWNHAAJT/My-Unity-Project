@@ -16,7 +16,7 @@ public sealed class BenchProps {
         public float startSize;
     }
     readonly Prop[] props=new Prop[6];
-    readonly Transform root,stand,stream,parcel;
+    readonly Transform root,stand,stream,parcel,cupParcel;
     readonly LabGeometry geo;
     readonly Material glow,flow;
     readonly Shader liquid;
@@ -46,9 +46,16 @@ public sealed class BenchProps {
         }
         flow=g.Surface("FFF4D3",.74f,.91f,3011);
         stream=geo.Solid(root,PrimitiveType.Cylinder,Vector3.zero,Vector3.one,flow);
-        parcel=geo.Box(bench.Left,P(0,11),P(11,14,6),geo.Surface("EDE4FF",1,.08f,2994));
-        geo.Box(parcel,Vector3.zero,new Vector3(1.04f,.29f,1.08f),geo.Surface("9166E9",1,0,2995));
-        parcel.localRotation=Quaternion.Euler(12,22,30);
+        var paper=geo.Surface("EDE4FF",1,.08f,2994);
+        var ink=geo.Surface("9166E9",1,0,2995);
+        Transform Parcel(Transform vessel){
+            var packet=geo.Box(vessel,P(0,11),P(11,14,6),paper);
+            geo.Box(packet,Vector3.zero,new Vector3(1.04f,.29f,1.08f),ink);
+            packet.localRotation=Quaternion.Euler(12,22,30);
+            return packet;
+        }
+        parcel=Parcel(bench.Left);
+        cupParcel=Parcel(bench.Right);
     }
     Prop Add(ToolType kind,Transform item,Vector3 handle,Vector3 box,float footprint){
         var p=new Prop{item=item,basePoint=Node(root,"Vị trí "+kind,Vector3.zero)};
@@ -163,13 +170,14 @@ public sealed class BenchProps {
         bool compact=Compact || r.Ar && r.Step!=LabStep.Result;
         float u=r.Progress;
         stream.gameObject.SetActive(false);
-        parcel.gameObject.SetActive(r.V.soda && (!r.V.acid&&!r.V.water || r.V.gas.delay>0));
+        parcel.gameObject.SetActive(r.Chem.Flask.pendingSoda>0);
+        cupParcel.gameObject.SetActive(r.Chem.Cup.pendingSoda>0);
         for(int i=1;i<props.Length;i++){
             var t=(ToolType)i;
             var p=props[i];
             bool moving=r.Motion==t;
-            bool connected=t==ToolType.Tube && r.V.tube;
-            bool used=t==ToolType.Soda && r.V.soda;
+            bool connected=t==ToolType.Tube && r.Chem.Tube;
+            bool used=t==ToolType.Soda && r.Guided && r.Chem.Flask.Packets>0 && !moving;
             bool visible=!(t==ToolType.Water && r.Guided) && !used;
             p.item.gameObject.SetActive(visible);
             p.basePoint.gameObject.SetActive(visible && (t==ToolType.Tube || !moving && Held!=t));
@@ -201,14 +209,14 @@ public sealed class BenchProps {
             }
             float tilt=0;
             if(LabRun.IsBottle(t)){
-                bool lime=t==ToolType.Limewater;
-                var dest=lime?bench.Right:bench.Left;
-                float top=lime?58:84;
-                bool aiming=held && Hover.HasValue && (Hover.Value==ZoneType.Cup)==lime && r.MayUse(t);
-                float amount=moving?r.Dispensed:r.Partial==t?r.Portion:(lime?r.V.lime:t==ToolType.Vinegar?r.V.acid:r.V.water)?1:0;
+                bool aiming=held && Hover.HasValue && r.MayApply(t,Hover.Value);
+                bool toCup=moving?r.Target==ZoneType.Cup:Hover==ZoneType.Cup;
+                var dest=toCup?bench.Right:bench.Left;
+                float top=toCup?58:84;
+                float amount=moving?r.Dispensed:0;
                 if(aiming || moving){
                     float reach=aiming?1:Mathf.SmoothStep(0,1,Mathf.Min(u/.21f,(1-u)/.15f));
-                    float sign=lime?1:-1;
+                    float sign=toCup?1:-1;
                     size=Mathf.Lerp(size,compact?.88f:1,reach);
                     float angle=aiming?70:Mathf.Lerp(70,Mathf.Lerp(92,109,(r.Flow-.4f)/.82f),Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.21f,u)))+7*amount;
                     var targetRot=Quaternion.Euler(0,0,sign*angle);
@@ -217,7 +225,9 @@ public sealed class BenchProps {
                     pos=Vector3.Lerp(pos,nozzle-tip,reach);
                     rot=Quaternion.Slerp(rot,targetRot,reach);
                     if(moving && u>.21f && u<.845f){
-                        float bottom=Mathf.Lerp(top,4+amount*(lime?41:38),Mathf.Clamp01((u-.21f)*12));
+                        var vessel=r.Chem.Of(toCup);
+                        float liquidHeight=toCup?3+41.5f*vessel.Volume/r.Chem.C.limeDose:2+38*vessel.Volume/r.Chem.C.vinegarDose;
+                        float bottom=Mathf.Lerp(top,Mathf.Min(top-2,liquidHeight),Mathf.Clamp01((u-.21f)*12));
                         stream.gameObject.SetActive(true);
                         stream.localPosition=dest.localPosition+P(0,(top+18+bottom)*.5f);
                         float w=3.1f*Mathf.Sqrt(r.Flow)+.2f*Mathf.Sin(r.Elapsed*24);
@@ -227,11 +237,13 @@ public sealed class BenchProps {
                 }
                 p.cap.gameObject.SetActive(!(held || moving));
                 tilt=amount;
-            }else if(t==ToolType.Soda && (moving || held && Hover.HasValue && Hover.Value!=ZoneType.Cup)){
+            }else if(t==ToolType.Soda && (moving || held && Hover.HasValue && r.MayApply(t,Hover.Value))){
                 float drop=moving?Mathf.SmoothStep(0,1,Mathf.InverseLerp(.36f,.94f,u)):0;
                 float approach=moving?Mathf.SmoothStep(0,1,u/.32f):1;
+                bool toCup=moving?r.Target==ZoneType.Cup:Hover==ZoneType.Cup;
+                var dest=toCup?bench.Right:bench.Left;
                 size=Mathf.Lerp(size,.31f,approach);
-                pos=Vector3.Lerp(pos,bench.Left.localPosition+P(0,Mathf.Lerp(94,6,drop*drop)),approach);
+                pos=Vector3.Lerp(pos,dest.localPosition+P(0,Mathf.Lerp(toCup?68:94,6,drop*drop)),approach);
                 rot=Quaternion.Euler(0,0,drop*15);
             }else if(t==ToolType.Tube && (moving || connected || held && Hover.HasValue && Hover.Value!=ZoneType.Cup)){
                 var span=bench.Right.localPosition-bench.Left.localPosition;

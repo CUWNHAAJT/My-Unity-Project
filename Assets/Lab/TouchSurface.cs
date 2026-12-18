@@ -16,7 +16,7 @@ public sealed class TouchSurface:MonoBehaviour,IPointerDownHandler,IPointerUpHan
     LabRun Run=>m.Run;
     LabBench Bench=>m.Bench;
     BenchProps Props=>Bench.Props;
-    bool Available=>m && !m.Paused && Run.Tracked && Run.Fault=="";
+    bool Available=>m && !m.Paused && Run.Tracked;
     public void Bind(LabManager manager){m=manager;}
     public void OnPointerDown(PointerEventData e){
         if(!Available || owner!=Idle || e.button!=PointerEventData.InputButton.Left || m.Studio.Pinching)return;
@@ -28,7 +28,7 @@ public sealed class TouchSurface:MonoBehaviour,IPointerDownHandler,IPointerUpHan
             Props.Focus=tool;return;
         }
         var z=DropZone.At(m.View,point);
-        if(z && Run.Accepts && !Run.V.tube){
+        if(z && Run.Accepts){
             vessel=z.zone==ZoneType.Cup?Bench.Right:Bench.Left;
             offset=vessel.localPosition-TablePoint(point);
         }
@@ -51,16 +51,20 @@ public sealed class TouchSurface:MonoBehaviour,IPointerDownHandler,IPointerUpHan
             if(tool!=ToolType.None)Run.Select(tool);
         }
         if(tool!=ToolType.None)Follow();
-        else if(vessel && Run.Accepts)Bench.Place(vessel,TablePoint(point)+offset,Props.Compact||m.Ar);
+        else if(vessel && Run.Accepts){
+            if(!Run.Chem.Tube)Bench.Place(vessel,TablePoint(point)+offset,Props.Compact||m.Ar);
+        }
         else if(!m.Ar)m.Studio.Drag(point);
     }
     ZoneType? Target()=>Bench.Destination(m.View,point,tool);
     void Follow(){
         var z=Target();
         if(pouring){
-            if(Run.Motion==tool && (!z.HasValue || (z==ZoneType.Cup)!=(tool==ToolType.Limewater))){
-                Run.StopPour();pouring=false;dwell=0;
-                Run.Select(tool);
+            if(Run.Motion==tool && (!z.HasValue || (z==ZoneType.Cup)!=(Run.Target==ZoneType.Cup))){
+                if(Run.StopPour()>=0){
+                    pouring=false;dwell=0;
+                    Run.Select(tool);
+                }else return;
             }else return;
         }
         if(!Run.Accepts || Run.Selected!=tool)return;
@@ -79,7 +83,7 @@ public sealed class TouchSurface:MonoBehaviour,IPointerDownHandler,IPointerUpHan
         if(!dragging || tool==ToolType.None)return;
         if(pouring){
             if(Run.Motion!=tool){Clear();return;}
-            var receiver=tool==ToolType.Limewater?Bench.Right:Bench.Left;
+            var receiver=Run.Target==ZoneType.Cup?Bench.Right:Bench.Left;
             Vector2 foot=m.View.WorldToScreenPoint(receiver.position);
             Vector2 rim=m.View.WorldToScreenPoint(receiver.TransformPoint(Vector3.up*(receiver==Bench.Left?.083f:.058f)));
             var axis=rim-foot;
@@ -88,7 +92,7 @@ public sealed class TouchSurface:MonoBehaviour,IPointerDownHandler,IPointerUpHan
         }
         Follow();
         var zone=Props.Hover;
-        if(!zone.HasValue || !LabRun.IsBottle(tool) || !Run.MayUse(tool) || (zone==ZoneType.Cup)!=(tool==ToolType.Limewater))return;
+        if(!zone.HasValue || !LabRun.IsBottle(tool) || !Run.MayApply(tool,zone.Value))return;
         dwell+=Time.unscaledDeltaTime;
         if(dwell<.24f)return;
         pouring=true;
@@ -101,9 +105,9 @@ public sealed class TouchSurface:MonoBehaviour,IPointerDownHandler,IPointerUpHan
         if(pouring){
             // A quick drop is a full pour. Holding through the start of the stream
             // grants continuous control, including stopping mid-dose.
-            if(Run.Motion==tool && Run.Progress>.25f && Run.Progress<.80f){
-                Run.StopPour();
-                m.Toast("Đã rót "+Mathf.RoundToInt(100*Run.Portion)+"%  ·  Kéo chai để rót tiếp");
+            if(Run.Motion==tool && Run.Progress>.22f && Run.Progress<.84f){
+                float ml=Run.StopPour();
+                if(ml>=0)m.Toast("Đã rót "+ml.ToString("0.#")+" mL");
             }
         }else if(dragging && tool!=ToolType.None && Run.Selected==tool){
             var z=Target();
@@ -115,7 +119,8 @@ public sealed class TouchSurface:MonoBehaviour,IPointerDownHandler,IPointerUpHan
                 var z=Bench.Destination(m.View,point,Run.Selected);
                 if(z.HasValue)m.Apply(z.Value);else Run.Deselect();
             }else if(vessel){
-                m.Toast((vessel==Bench.Left?"Bình tam giác":"Cốc thủy tinh")+"  ·  Kéo để di chuyển");
+                if(!Run.Guided)m.OpenVessel(vessel==Bench.Right);
+                else m.Toast((vessel==Bench.Left?"Bình tam giác":"Cốc thủy tinh")+"  ·  Kéo để di chuyển");
             }
         }
         Clear();

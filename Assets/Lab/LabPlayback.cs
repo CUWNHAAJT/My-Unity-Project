@@ -102,6 +102,32 @@ public sealed class LabPlayback : MonoBehaviour {
         }
         Assert(false,"canvas ready on "+m.Page);
     }
+    IEnumerator WaitForMotion(){
+        float timeout=Time.realtimeSinceStartup+6;
+        while(m.Run.HasMotion && Time.realtimeSinceStartup<timeout)yield return null;
+        Assert(!m.Run.HasMotion,"complete tool motion");
+        yield return new WaitForSeconds(.22f);
+        yield return Ready();
+    }
+    IEnumerator TapTool(ToolType tool,ZoneType zone,string screenshot=null){
+        Touch(Tool(tool));yield return Ready();
+        Assert(m.Run.Selected==tool,"tap to select "+tool);
+        if(screenshot!=null)yield return Shot(screenshot);
+        Touch(Point(zone));
+        // A tap anywhere on the flask automatically seats the tube at its mouth.
+        var target=tool==ToolType.Tube?ZoneType.FlaskMouth:zone;
+        Assert(m.Run.Motion==tool && m.Run.Target==target,"tap destination "+zone+" for "+tool);
+        yield return WaitForMotion();
+    }
+    IEnumerator TapExperiment(){
+        yield return TapTool(ToolType.Vinegar,ZoneType.Flask,m.Run.Guided?"16-guide-tap":null);
+        yield return TapTool(ToolType.Limewater,ZoneType.Cup);
+        yield return TapTool(ToolType.Soda,ZoneType.Flask);
+        yield return TapTool(ToolType.Tube,ZoneType.Flask);
+        Assert(m.Run.Step==LabStep.Observe && m.Run.Errors==0,"tap-only experiment");
+        yield return new WaitForSeconds(8);
+        yield return Ready();
+    }
     IEnumerator Test(){
         yield return new WaitForSeconds(.8f);
         yield return Shot("01-bench");
@@ -144,14 +170,14 @@ public sealed class LabPlayback : MonoBehaviour {
         yield return Shot("03-pour");
         Assert(m.Run.Motion==ToolType.Vinegar && m.Run.Dispensed>.06f,"hold to pour");
         Up();yield return new WaitForSeconds(.32f);
-        Assert(m.Run.Partial==ToolType.Vinegar && m.Run.Portion>0 && m.Run.Portion<1,"release pauses");
+        Assert(!m.Run.HasMotion && m.Run.Chem.Flask.vinegar>0 && m.Run.Chem.Flask.vinegar<30,"release pauses");
         Drag(ToolType.Vinegar,ZoneType.Flask);
         yield return new WaitForSeconds(2.45f);Assert(m.Run.Step==LabStep.AddLimewater,"resume and finish");
         yield return Shot("04-second");yield return Ready();
         Tap("Chế độ");yield return Ready();Tap("Tự làm");yield return Ready();
-        Assert(!m.Run.Guided && m.Run.V.acid,"hide guide mid-run");
+        Assert(!m.Run.Guided && m.Run.Chem.Flask.vinegar>=m.content.chem.vinegarDone,"hide guide mid-run");
         Tap("Chế độ");yield return Ready();Tap("Hướng dẫn");yield return Ready();
-        Assert(m.Run.Guided && m.Run.V.acid,"restore guide mid-run");
+        Assert(m.Run.Guided && m.Run.Chem.Flask.vinegar>=m.content.chem.vinegarDone,"restore guide mid-run");
         Tap("Quét AR");yield return Ready();float t=m.Run.Seconds;
         yield return new WaitForSeconds(.2f);Assert(m.Run.Seconds==t,"lost pauses timer");
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
@@ -177,7 +203,7 @@ public sealed class LabPlayback : MonoBehaviour {
         }
         Down(Tool(ToolType.Limewater));Move(Point(ZoneType.Cup));
         m.OnTrack(false);yield return Ready();
-        Assert(m.Bench.Props.Held==ToolType.None && !m.Run.Tracked && !m.Run.V.lime,"loss cancels grab");
+        Assert(m.Bench.Props.Held==ToolType.None && !m.Run.Tracked && m.Run.Chem.Cup.lime==0,"loss cancels grab");
         m.OnTrack(true);yield return new WaitForSeconds(.3f);yield return Ready();
         Drag(ToolType.Limewater,ZoneType.Cup);yield return new WaitForSeconds(1.02f);
         Assert(m.Run.Motion==ToolType.Limewater,"direct drag while tracked");
@@ -187,13 +213,13 @@ public sealed class LabPlayback : MonoBehaviour {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
         Destroy(feed);
 #endif
-        Assert(m.Run.V.acid && m.Run.V.lime && m.Run.Step==LabStep.AddSoda && m.Run.Accepts,"continue without quiz");
+        Assert(m.Run.Chem.Flask.vinegar>=m.content.chem.vinegarDone && m.Run.Chem.Cup.lime>=m.content.chem.limeDone && m.Run.Step==LabStep.AddSoda && m.Run.Accepts,"continue without quiz");
         Touch(Tool(ToolType.Soda));yield return Ready();
         Assert(m.Run.Selected==ToolType.Soda,"tap alternative");
         Touch(Point(ZoneType.Flask));yield return new WaitForSeconds(1.1f);yield return Shot("05-tube");
         Assert(m.Run.Step==LabStep.ConnectTube,"packet added");
         Drag(ToolType.Tube,ZoneType.FlaskMouth);
-        yield return new WaitForSeconds(1);Assert(m.Run.Step==LabStep.Observe && m.Run.V.tube,"tube attached without quiz");
+        yield return new WaitForSeconds(1);Assert(m.Run.Step==LabStep.Observe && m.Run.Chem.Tube,"tube attached without quiz");
         yield return new WaitForSeconds(3.1f);yield return Shot("06-observe");
         int bubbling=0;
         foreach(var ps in m.Bench.Root.GetComponentsInChildren<ParticleSystem>())if(ps.particleCount>0)bubbling++;
@@ -216,17 +242,111 @@ public sealed class LabPlayback : MonoBehaviour {
         string csv=File.ReadAllText(m.Run.Log.PathName);
         Assert(csv.Contains(",complete,Result")&&csv.Contains("6/6")&&csv.Contains("lost")&&csv.Contains("False"),"CSV");
         Tap("Khởi động lại");yield return Ready();Tap("Chế độ");yield return Shot("10-mode");Tap("Tự làm");yield return Shot("11-practice");
-        Drag(ToolType.Vinegar,ZoneType.Cup);yield return Shot("12-error");
-        Assert(m.Run.Fault=="L1","invalid destination");Tap("Thử lại");yield return Ready();
-        Assert(m.Run.Accepts&&m.Run.Errors==1,"retry");
+        yield return new WaitForSeconds(.45f);
+        Drag(ToolType.Vinegar,ZoneType.Cup);
+        yield return new WaitForSeconds(1.3f);
+        yield return Shot("12-cross-pour");
+        yield return WaitForMotion();
+        Assert(m.Run.Chem.Cup.vinegar>29 && m.Run.Accepts,"vinegar in cup is allowed");
+        Touch(Point(ZoneType.Cup));yield return Ready();
+        Assert(m.Sheet==Overlay.Vessel && m.VesselCup,"open cup actions");
+        float stop=m.Run.Seconds;
+        yield return Shot("12-cup");
+        Assert(m.Run.Seconds==stop,"vessel menu pauses run");
+        Tap("Đổ bỏ");yield return Ready();
+        Assert(m.Run.Chem.Cup.vinegar<1 && m.Run.Chem.Cup.vinegar>.8f,"cup film");
+        Touch(Point(ZoneType.Cup));yield return Ready();Tap("Tráng");yield return Ready();
+        Assert(m.Run.Chem.Cup.vinegar<.03f,"rinsed cup");
+        Drag(ToolType.Tube,ZoneType.FlaskMouth);yield return WaitForMotion();
+        Drag(ToolType.Soda,ZoneType.Flask);yield return Ready();
+        Assert(m.Run.Chem.T.packets==0 && m.Feedback.Contains("Tháo nút"),"stopper hint");
+        Touch(Point(ZoneType.Flask));yield return Ready();
+        Assert(m.Sheet==Overlay.Vessel && !m.VesselCup,"tap sealed flask");
+        yield return Shot("12-flask");
+        Tap("Tháo nút");yield return Ready();
+        Assert(!m.Run.Chem.Tube && m.Run.Accepts,"detach in place");
+        Drag(ToolType.Limewater,ZoneType.Cup);yield return WaitForMotion();
+        Drag(ToolType.Soda,ZoneType.Cup);yield return WaitForMotion();
+        yield return new WaitForSeconds(1.7f);yield return Shot("12-precipitate");
+        Assert(m.Run.Chem.Cup.Cloud(m.content.chem)>.9f && m.Run.Chem.T.co2Made<.1f,"precipitate from direct contact");
+        Assert(m.Run.Accepts && m.Page==ScreenId.Lab,"practice waits for finish");
+        Tap("Kết thúc");yield return Shot("13-summary");
+        Assert(m.Page==ScreenId.Results && m.Run.Verdict=="Kết quả không hợp lệ" && m.Run.Findings.Count<=3,"interprets false positive");
+        Tap("Xem bài học");yield return Shot("13-specific");
+        Tap("Cơ bản");yield return Ready();
+        Tap("Mở rộng");yield return Shot("13-more");
+        Tap("Lượt vừa rồi");yield return Ready();
+        Tap("Ôn tập");yield return Ready();
+        Assert(m.Total==9 && m.Round.Length==9,"practice review size");
+        for(int i=0;i<m.Total;i++){
+            Tap("Quiz "+((m.Current.correct+(i==7?1:0))%3));
+            if(i>=6)yield return Shot("13-review"+i);
+            yield return Ready();
+            Tap(i==m.Total-1?"Xem kết quả":"Câu tiếp theo");yield return Ready();
+        }
+        Assert(m.Page==ScreenId.Score && m.Score==8,"practice first score");
+        Tap("Xem câu 8");yield return Shot("13-score");
+        Tap("Ôn câu sai");yield return Ready();
+        Assert(m.Round.Length==1 && m.Round[0]==7,"retry practice only mistake");
+        Tap("Quiz "+m.Current.correct);yield return Ready();
+        Tap("Xem kết quả");yield return Ready();
+        Assert(m.Score==9,"practice corrected score");
+        csv=File.ReadAllText(m.Run.Log.PathName);
+        foreach(string evt in new[]{"pour","packet","tube_on","tube_off","empty","rinse","finish","complete"})
+            Assert(csv.Contains(","+evt+","),"practice event "+evt);
+        Assert(csv.Contains("9/9") && csv.Contains("FALSE_POSITIVE"),"practice CSV result");
+        Tap("Khởi động lại");yield return new WaitForSeconds(.45f);yield return Ready();
+        yield return TapTool(ToolType.Water,ZoneType.Flask,"13-water-tap");
+        Drag(ToolType.Soda,ZoneType.Flask);yield return WaitForMotion();
+        yield return new WaitForSeconds(1.8f);
+        Assert(m.Run.Chem.Flask.soda>17 && m.Run.Chem.T.co2Made==0,"water first control");
+        Drag(ToolType.Vinegar,ZoneType.Flask);yield return WaitForMotion();
+        Assert(m.Run.Chem.Flask.water>29 && m.Run.Chem.T.co2Made>0,"recover by adding vinegar");
+        yield return Shot("13-dilute");
+        Tap("Kết thúc");yield return Shot("13-dilute-summary");
+        Tap("Xem bài học");yield return Shot("13-dilute-lesson");
+        Tap("Đóng");yield return Ready();
+        Tap("Khởi động lại");yield return Ready();
         Tap("Làm lại");yield return Ready();Tap("Bắt đầu lại");yield return Ready();
         Assert(m.Run.Errors==0&&m.Run.Step==LabStep.AddVinegar,"new trial");
+        yield return new WaitForSeconds(.45f);
+        yield return TapExperiment();
+        Assert(m.Page==ScreenId.Lab && m.Run.Accepts,"successful practice waits for user");
+        Tap("Kết thúc");yield return Shot("13-success");
+        Assert(m.Run.Verdict=="Nhận biết được CO₂" && m.Run.Findings.Count==0,"successful practice");
+        Tap("Xem bài học");yield return Shot("13-success-lesson");
+        Tap("Đóng");yield return Ready();Tap("Khởi động lại");yield return Ready();
         Tap("Chế độ");yield return Ready();Tap("Hướng dẫn");yield return Ready();
         Tap("Lịch sử");yield return Shot("14-history");Tap("Đóng");yield return Ready();
         Assert(m.Sheet==Overlay.None,"return to lab");
         m.Studio.BeginDrag(new Vector2(220,270));m.Studio.Drag(new Vector2(360,210));m.Studio.EndDrag();
         yield return new WaitForSeconds(.5f);yield return Shot("15-orbit");
         Assert(Mathf.Abs(m.View.transform.position.x)>.08f,"orbit");
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // A clean Guided-AR session for the TeachingKit CSV importer. Use the
+        // known marker frame, so this test does not require webcam permissions.
+        Tap("Quét AR");yield return Ready();
+        var card=new Texture2D(width,height,TextureFormat.RGBA32,false);card.SetPixels32(desk);card.Apply();
+        var scene=new DesktopScanner(m.Studio,m.preview,m.Bench.Root,m.targetImage,m.OnTrack);
+        m.Studio.ShowCamera(card,false);
+        scene.TrackFrame(desk,width,height,false,Time.realtimeSinceStartup);
+        yield return new WaitForSeconds(.45f);yield return Ready();
+        Assert(m.Run.Tracked && m.Run.Ar && m.Run.Guided && !m.HasStarted,"fresh AR trial");
+        yield return TapExperiment();
+        Assert(m.Page==ScreenId.Results && m.Run.Chem.T.peakGasCloud>=.6f,"guided AR completion");
+        Tap("Ôn tập");yield return Ready();
+        for(int i=0;i<6;i++){
+            Tap("Quiz "+m.Current.correct);yield return Ready();
+            Tap(i==5?"Xem kết quả":"Câu tiếp theo");yield return Ready();
+        }
+        csv=File.ReadAllText(m.Run.Log.PathName);
+        // "mode" is also a column heading. Inspect event rows only.
+        string records=csv.Substring(csv.IndexOf('\n')+1);
+        Assert(m.Score==6 && records.Contains(",Guided-AR,complete,Result") && records.Contains("6/6")
+            && !records.Contains(",mode,") && !records.Contains(",space,")
+            && !records.Contains(",Practice-") && !records.Contains(",Guided-3D,"),"unmixed teaching CSV");
+        Destroy(card);
+#endif
         File.WriteAllText(Path.Combine(path,"pass.txt"),count+" player assertions passed");
         Debug.Log("QA COMPLETE "+count); Application.Quit(0);
     }

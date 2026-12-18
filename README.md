@@ -1,12 +1,16 @@
-# CO₂ Studio 3.0.0
+# CO₂ Studio 3.1.0
 
 **Đề tài 26110 · Lab Procedure Guide · Unity và Vuforia**
 
-CO₂ Studio mô phỏng cách tạo và nhận biết khí CO₂. Người dùng cầm chai giấm, rót nước vôi, thả gói baking soda rồi lắp ống dẫn. Khi khí đi từ bình tam giác sang cốc, nước vôi dần vẩn đục. Toàn bộ quy trình diễn ra trên một mặt bàn, với một gợi ý ngắn cho mỗi bước.
+CO₂ Studio mô phỏng cách tạo và nhận biết khí CO₂. Người dùng cầm chai giấm, rót nước vôi, thả gói baking soda rồi lắp ống dẫn. Khi khí đi từ bình tam giác sang cốc, nước vôi dần vẩn đục. Chế độ **Hướng dẫn** có năm bước. Ở **Tự làm**, bạn chọn dụng cụ, chất, thứ tự và lượng rót để xem kết quả thay đổi ra sao.
 
 ![Người dùng nghiêng chai giấm trên miệng bình và điều chỉnh tốc độ rót](Docs/Images/rot-giam.png)
 
-**[Tải bộ đầy đủ](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/release-co2-studio-v3/Downloads/CO2Studio-3.0.0.zip)** · [Android APK](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/release-co2-studio-v3/Downloads/CO2Studio.apk) · [Windows ZIP](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/release-co2-studio-v3/Downloads/CO2Studio-Windows.zip) · [Thẻ quét AR](TeachingKit/01_The_quet_AR.pdf) · [Hướng dẫn giấy](TeachingKit/02_Huong_dan_giay.pdf)
+**Chạy nhanh bản Windows 3.1.0** bằng cách mở `CO2Studio.exe` trong thư mục `CO2Studio-3.1.0`. Giữ nguyên các thư mục và tệp đi kèm. Chọn chai giấm có vòng sáng rồi chọn bình tam giác để rót tự động. Các trường hợp rót nhầm và pha loãng nằm trong **Hướng dẫn → Tự làm**.
+
+Mã nguồn 3.1.0 ở nhánh cục bộ `feature/co2-studio-chemistry`. Để tự dựng lại, mở thư mục dự án ở [phần 3.2](#mo-unity) và làm theo [phần 6](#tu-dung).
+
+**Các gói phát hành 3.0.0** · **[Tải bộ đầy đủ](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/release-co2-studio-v3/Downloads/CO2Studio-3.0.0.zip)** · [Android APK](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/release-co2-studio-v3/Downloads/CO2Studio.apk) · [Windows ZIP](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/release-co2-studio-v3/Downloads/CO2Studio-Windows.zip) · [Thẻ quét AR](TeachingKit/01_The_quet_AR.pdf) · [Hướng dẫn giấy](TeachingKit/02_Huong_dan_giay.pdf)
 
 Bạn muốn **dùng ngay ứng dụng**? Xem [cách chạy trên điện thoại và máy tính](#chay-san), sau đó thử [một lượt thí nghiệm](#thuc-hanh). Bạn muốn **tự làm từ đầu hoặc sửa mã nguồn**? Bắt đầu từ [cài công cụ](#cai-dat) rồi đi theo từng bước bên dưới.
 
@@ -36,10 +40,10 @@ Mở ứng dụng sẽ thấy **Bàn 3D**. Hai lựa chọn ở đầu màn hìn
 **Nút góc dưới bên trái** điều khiển mức hỗ trợ trong cả hai môi trường.
 
 - **Hướng dẫn** đánh dấu dụng cụ kế tiếp bằng vòng sáng. Khi bạn nhấc dụng cụ, vòng sáng chuyển đến nơi cần đặt. Ứng dụng giữ lại một phần khí để bạn có thời gian tìm ống dẫn.
-- **Tự làm** cho phép chuẩn bị hai dung dịch theo thứ tự tùy chọn, thử nước cất và quan sát hậu quả khi lắp ống quá muộn. Ứng dụng phản hồi khi gặp lỗi và cho thử lại.
+- **Tự làm** cho phép rót mỗi loại dung dịch và thả gói bột vào bình hoặc cốc, kể cả nhiều lần. Chạm vào bình hoặc cốc để đổ bỏ, tráng bằng nước cất hoặc tháo nút. Bấm **Kết thúc** khi bạn đã quan sát xong.
 - Bạn có thể đổi môi trường giữa lượt. Khi đổi mức hỗ trợ, hộp lựa chọn cho biết tiến độ có được giữ hay lượt mới sẽ bắt đầu. Ví dụ, đổi sang Hướng dẫn khi đang dùng nước cất sẽ bắt đầu lại.
 
-Sau bước quan sát, bạn có thể xem bài học hoặc làm sáu câu ôn tập. Có thể xem giải thích từng câu và làm lại riêng những câu sai. Màu dung dịch, số bọt khí và thời gian phản ứng là các giá trị minh họa trong mô phỏng.
+Sau lượt thực hành, **Xem bài học** mở phần giải thích theo kết quả vừa quan sát, hai phản ứng cơ bản và kiến thức mở rộng. Ôn tập là tùy chọn. Hướng dẫn có sáu câu. Tự làm có thêm ba câu về trung hòa, kết tủa do bột và CO₂ dư. Bạn có thể làm lại riêng các câu sai. Màu dung dịch, số bọt khí và thời gian phản ứng là các giá trị minh họa trong mô phỏng.
 
 ![Bàn 3D với hai chai, bình tam giác, cốc, gói bột và bộ dẫn khí](Docs/Images/ban-3d.png)
 
@@ -91,6 +95,8 @@ Nếu thiếu CMake hoặc Platform 36, bổ sung bằng SDK Manager vào đúng
 
 ### 3.1. Lấy đúng nhánh
 
+Với mã nguồn 3.1.0 có sẵn trên máy, dùng thư mục chứa `Assets`, `Packages` và `ProjectSettings` của nhánh `feature/co2-studio-chemistry` rồi chuyển tới phần 3.2. Hai cách tải dưới đây dành cho bản 3.0.0.
+
 **Cách A · Dùng GitHub**
 
 Mở PowerShell trong thư mục muốn lưu dự án. Các lệnh dưới đây lấy riêng nhánh phát hành. Lần tải đầu chỉ lấy tệp lớn trong `Packages` để tránh tải cả ba bộ cài khi bạn chỉ muốn sửa mã.
@@ -111,6 +117,7 @@ Kết quả mong đợi là `release-co2-studio-v3` và `138293552` byte. Nếu 
 
 Giải nén `CO2Studio-3.0.0.zip` vào một đường dẫn ngắn, ví dụ `E:\DoAn`. Mở thư mục `CO2Studio-3.0.0\Unity`. Kiểm tra có đủ `Assets`, `Packages` và `ProjectSettings`. Bạn có thể bắt đầu tại bước 3.2.
 
+<a id="mo-unity"></a>
 ### 3.2. Mở dự án bằng Unity Hub
 
 1. Mở **Projects → Add → Add project from disk**. Chọn thư mục chứa ba thư mục vừa nêu.
@@ -160,7 +167,7 @@ Phần này giải thích cách các thành phần được tạo và kết nố
 | 4. Nối ống | Nút nằm trên miệng bình, đầu còn lại ngập trong cốc | Ống nối hai dụng cụ và khí di chuyển qua ống |
 | 5. Quan sát | Đủ thời gian quan sát và có đủ khí vào cốc | Nước vôi vẩn đục, bảng hoàn thành xuất hiện |
 
-Các mốc kiểm tra dựa vào thao tác và trạng thái dụng cụ. Người học không bị ngắt giữa quy trình để làm trắc nghiệm.
+Đây là trình tự Hướng dẫn. Một lượt rót tự dừng ở 30 mL giấm hoặc 70 mL nước vôi. Nếu dừng tay sớm, người dùng có thể rót bù. Bước vẫn hoàn thành khi lượng đã rót đạt 25 mL giấm hoặc 60 mL nước vôi. Ứng dụng giữ lại khoảng ba phần tư lượng khí có thể sinh ra khi người dùng đang tìm ống.
 
 ### Bước 2 · Dựng cảnh Unity và gắn các thành phần
 
@@ -207,7 +214,11 @@ Khí đi qua ống và sục vào cốc nước vôi. Kết tủa canxi cacbonat
 
 **CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O**
 
-[ReactionSimulator trong LabTypes.cs](Assets/Lab/LabTypes.cs) tính phần khí còn lại, phần đã thoát và phần đã đi vào cốc theo thời gian. Cài đặt của bài có độ trễ ban đầu 1,5 giây và thời gian quan sát 6 giây. Trong Tự làm, nếu hơn nửa lượng khí đã thoát trước khi nối ống, ứng dụng cảnh báo người dùng.
+[Chemistry.cs](Assets/Lab/Chemistry.cs) theo dõi riêng thành phần trong bình và cốc. Thể tích chất lỏng tính theo mL và lượng chất phản ứng tính theo mmol. Khi gói giấy thấm ướt khoảng 1,5 giây, bột bắt đầu tiếp xúc với dung dịch. Tùy vị trí nút và mức ngập đầu ống, khí có thể thoát ngoài hoặc đi qua cốc. Hướng dẫn tự kết thúc sau 6–12 giây quan sát. Tự làm chờ người dùng bấm **Kết thúc**.
+
+Khi sục CO₂ dư, kết tủa trắng có thể tan dần theo phản ứng **CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂**. Nếu cho bột trực tiếp vào nước vôi, kết tủa cũng có thể xuất hiện. Ứng dụng theo dõi riêng nguồn tạo kết tủa để đánh giá bằng chứng nhận biết CO₂. Xem giải thích về [giấm và baking soda của ACS](https://www.acs.org/middleschoolchemistry/lessonplans/chapter6/lesson2.html) và [CO₂ dư trong nước vôi của Đại học Purdue](https://chemed.chem.purdue.edu/genchem/demosheets/18.2).
+
+Các hệ số tốc độ, tỉ lệ hấp thụ khí và màu chất lỏng là quy ước của mô phỏng. Thể tích hiển thị lấy theo lượng đã rót. Mô hình bỏ qua pH, nhiệt độ, áp suất và thể tích chất tan.
 
 [ReactionEffects.cs](Assets/Lab/ReactionEffects.cs) hiển thị bọt khí tại bình và cốc, cùng các hạt di chuyển trong ống. [BenchAudio.cs](Assets/Lab/BenchAudio.cs) tạo tiếng chạm, tiếng rót và tiếng sủi bọt theo trạng thái hiện tại. Có thể tắt âm bằng biểu tượng sóng âm trên thanh trên.
 
@@ -217,11 +228,11 @@ Khí đi qua ống và sục vào cốc nước vôi. Kết tủa canxi cacbonat
 
 [HUDController.cs](Assets/Lab/HUDController.cs) điều chỉnh giao diện theo vùng hiển thị an toàn. [HUDLab.cs](Assets/Lab/HUDLab.cs) hiển thị dụng cụ, bước hiện tại, tiến độ rót và phản hồi lỗi. [HUDResults.cs](Assets/Lab/HUDResults.cs) chỉ mở phần bài học, ôn tập và kết quả khi quy trình đã hoàn thành.
 
-Sáu câu hỏi lấy từ hai nhóm dữ liệu trong `StepContent`. Mỗi đáp án có giải thích. Sau lần làm đầu, người dùng có thể chọn số câu để xem lại hoặc làm lại đúng các câu sai. Điểm hiển thị được cập nhật sau khi sửa.
+`StepContent` chứa sáu câu chung trong `checks` và `quiz`, cùng ba câu dành cho Tự làm trong `practiceQuiz`. Mỗi đáp án có giải thích. Sau lần làm đầu, người dùng có thể chọn số câu để xem lại hoặc làm lại đúng các câu sai. Điểm hiển thị được cập nhật sau khi sửa.
 
 ### Bước 8 · Ghi nhật ký và kiểm tra trước khi đóng gói
 
-[SessionLogger.cs](Assets/Lab/SessionLogger.cs) tạo nhật ký khi bắt đầu tương tác với dụng cụ. [LabChecks.cs](Assets/Lab/Editor/LabChecks.cs) kiểm tra các quy tắc của quy trình. [LabPlayback.cs](Assets/Lab/LabPlayback.cs) thử một lượt trên giao diện Windows, từ chọn chai đến sửa câu sai và bắt đầu lượt mới. Cách tự chạy lại ở [phần 9](#kiem-thu).
+[SessionLogger.cs](Assets/Lab/SessionLogger.cs) tạo nhật ký khi bắt đầu tương tác với dụng cụ. [LabChecks.cs](Assets/Lab/Editor/LabChecks.cs) kiểm tra lượng chất, hiện tượng và cách chuyển bước. [LabPlayback.cs](Assets/Lab/LabPlayback.cs) thực hiện các lượt tự động trên Windows, gồm thao tác đúng, thử sai, xử lý dụng cụ, đọc bài học và sửa câu trả lời. Cách tự chạy lại ở [phần 9](#kiem-thu).
 
 <a id="thuc-hanh"></a>
 ## 5. Hướng dẫn một lượt thực hành
@@ -229,10 +240,10 @@ Sáu câu hỏi lấy từ hai nhóm dữ liệu trong `StepContent`. Mỗi đá
 ### 5.1. Thử với Bàn 3D
 
 1. Chọn **Bàn 3D** và **Hướng dẫn**. Tìm chai nắp cam có nhãn **GIẤM**.
-2. Nhấn giữ chai, kéo đến **bình tam giác**, giữ cho dòng giấm chảy. Thử thả tay khi thanh rót đang ở giữa, rồi kéo lại chai để hoàn thành.
-3. Kéo chai nắp xanh **NƯỚC VÔI** đến **cốc thủy tinh**. Rót đến khi gợi ý chuyển sang gói bột.
-4. Kéo gói tím **BAKING SODA** vào bình tam giác. Chờ gói rơi qua cổ bình.
-5. Nhấc bộ **ống dẫn** khỏi giá và kéo nút đến miệng bình. Quan sát đầu ống còn lại nằm dưới mặt nước vôi.
+2. Chạm chai giấm rồi chạm **bình tam giác**. Giấm sẽ tự rót và dừng. Trên máy tính, mỗi lần chạm tương ứng một lần bấm chuột trái.
+3. Chạm chai nắp xanh **NƯỚC VÔI** rồi chạm **cốc thủy tinh**. Chờ gợi ý chuyển sang gói bột.
+4. Chạm gói tím **BAKING SODA** rồi chạm bình tam giác. Chờ gói rơi qua cổ bình.
+5. Chạm **ống dẫn** trên giá rồi chạm bình để lắp nút. Quan sát đầu ống còn lại nằm dưới mặt nước vôi.
 6. Theo dõi bọt khí và màu nước vôi. Khi xuất hiện **Hoàn tất thí nghiệm**, chọn **Xem bài học** để ôn hai phản ứng hoặc **Ôn tập 6 câu** để tự kiểm tra.
 7. Chọn đáp án rồi đọc giải thích. Sau câu cuối, chọn **Xem kết quả**. Nếu có câu sai, dùng nút làm lại các câu sai. Chọn **Thực hành lại** để mở một lượt mới.
 
@@ -240,15 +251,29 @@ Sáu câu hỏi lấy từ hai nhóm dữ liệu trong `StepContent`. Mỗi đá
 | --- | --- |
 | Rót nhanh một lần | Kéo và thả nhanh chai vào đích hoặc chạm chai rồi chạm bình hay cốc |
 | Chỉnh tốc độ | Giữ chai ở vùng nhận, kéo lên để tăng và hạ xuống để giảm |
-| Dừng giữa chừng | Thả khi dòng đang chảy, sau đó dùng lại đúng chai |
+| Dừng giữa chừng | Nhả khi chất lỏng đang chảy. Trong Tự làm có thể đổi chai ngay |
 | Dời bình hay cốc | Kéo thân vật trước khi lắp ống và khi không có thao tác rót đang chạy |
 | Đổi góc nhìn 3D | Kéo khoảng trống trên bàn. Dùng con lăn, hai ngón tay hoặc nút cộng và trừ để thu phóng |
 | Trở về góc mặc định | Bấm biểu tượng tâm ngắm ở dưới bên phải |
 | Làm lại từ đầu | Bấm mũi tên tròn ở trên và xác nhận **Bắt đầu lại** |
 
-### 5.2. Thử một tình huống sai
+### 5.2. Tự làm và so sánh
 
-Chọn **Tự làm**. Thử dùng chai nước cất thay giấm, chuẩn bị cốc nước vôi rồi thả bột. Quan sát bình và đọc phản hồi. Chọn **Thử lại** để sửa bước sai. Thử thêm một lượt gắn ống quá muộn để so sánh độ đục. Ứng dụng ghi nhận lỗi thao tác riêng với kết quả ôn tập.
+Bấm **Hướng dẫn** ở góc dưới, chọn **Tự làm**. Cách đơn giản nhất là chạm chai rồi chạm nơi muốn rót. Chọn **Kết thúc → Xem bài học → Lượt vừa rồi** để xem nguyên nhân và cách thử lại.
+
+Ví dụ, khi thả bột vào cốc nước vôi, [phần giải thích cuối lượt](Docs/Images/luot-vua-roi.png) cho biết vì sao cốc đục dù chưa lắp ống. Mở **Cơ bản** để xem hai phương trình chính hoặc **Mở rộng** để tìm hiểu về pha loãng, chất hết trước và CO₂ dư.
+
+Số thao tác bị chặn chỉ tính những lần ứng dụng từ chối thao tác, chẳng hạn rót vào bình đang đóng nút. Nếu bạn rót nhầm vào cốc, chất lỏng vẫn vào cốc và phần nhận xét giải thích ảnh hưởng của nó.
+
+| Thử trên bàn | Điều cần quan sát |
+| --- | --- |
+| Cho nước cất và bột vào bình, chờ gói giấy thấm rồi rót thêm giấm | Bột tan trong nước. Khi thêm giấm, bọt khí mới xuất hiện. Dung dịch pha loãng sủi chậm hơn. |
+| Rót nước vôi vào cốc, thả bột ngay vào cốc | Cốc có thể đục do tiếp xúc trực tiếp. Chưa đủ bằng chứng kết luận khí đã đi từ bình sang cốc. |
+| Gắn nút trước khi cho bột | Chạm bình, chọn **Tháo nút** rồi thả bột. |
+| Rót nhầm giấm vào nước vôi | Giấm tiêu hao Ca(OH)₂. Chạm cốc, chọn **Đổ bỏ**, chạm lại rồi chọn **Tráng** trước khi rót nước vôi mới. |
+| Chuẩn bị giấm, thả bột và lắp ống vào lúc cốc còn ít nước vôi | Khi đầu ống chưa ngập, khí thoát ra ngoài. Bổ sung nước vôi và quan sát tiếp. |
+
+Trong Tự làm, mỗi lần rót đầy thêm 30 mL giấm, 30 mL nước cất hoặc 70 mL nước vôi. Bình chứa tối đa 60 mL, cốc chứa tối đa 90 mL. Mỗi gói bột tương ứng 1,5 g. Đổ bỏ để lại khoảng 3% hỗn hợp. Tráng thêm 10 mL nước cất rồi đổ đi trong một thao tác.
 
 | Xem lại kiến thức | Đọc giải thích từng đáp án |
 | --- | --- |
@@ -279,11 +304,11 @@ Chọn **Tự làm**. Thử dùng chai nước cất thay giấm, chuẩn bị c
 1. Kiểm tra công cụ ở phần 2.3 và giấy phép Vuforia ở phần 3.4. Chọn **Android** trong Build Profiles và chuyển sang nền tảng này.
 2. Đối chiếu cấu hình Android sau khi chạy **Configure project**.
 
-| Mục | Giá trị của bản 3.0.0 |
+| Mục | Giá trị của bản 3.1.0 |
 | --- | --- |
 | Tên hiển thị | CO2 Studio |
 | Application Identifier | `vn.lab26110.co2.studio` |
-| Version / Bundle Version Code | `3.0.0` / `3` |
+| Version / Bundle Version Code | `3.1.0` / `4` |
 | Minimum API Level | Android 10, API 29 |
 | Target API Level | API 36 |
 | Scripting Backend / CPU | IL2CPP / ARM64 |
@@ -310,7 +335,7 @@ Kiểm tra tên gói, phiên bản, `arm64-v8a`, quyền `android.permission.CAM
 
 ### 6.4. Ghép thành bộ bàn giao và kiểm tra
 
-1. Tạo thư mục `CO2Studio-3.0.0`. Chép `CO2Studio.apk` vào thư mục này và đặt toàn bộ bản Windows đã thử ở bước 6.2 trong thư mục con `Windows`.
+1. Tạo thư mục theo phiên bản, ví dụ `CO2Studio-3.1.0`. Chép `CO2Studio.apk` vào thư mục này và đặt toàn bộ bản Windows đã thử ở bước 6.2 trong thư mục con `Windows`.
 2. Tạo thư mục con `Unity` từ mã nguồn phát hành. Giữ đủ `Assets` cùng các tệp `.meta`, `Packages`, `ProjectSettings` và tài nguyên đi kèm dự án. Đối chiếu dung lượng gói Vuforia ở phần 3.1. Để trống khóa Vuforia trong mã nguồn gửi đi. Loại thư mục tạm, nhật ký cá nhân và kho khóa ký.
 3. Chép `TeachingKit` và `Docs/Images` vào bộ bàn giao, đặt README ở cấp ngoài cùng. Trong README dùng khi ngoại tuyến, liên kết chạy trỏ tới APK và EXE vừa chép, liên kết mã nguồn bắt đầu bằng `Unity/`. Xuất thêm bản HTML để mở bằng trình duyệt và thử các liên kết khi đã ngắt mạng.
 4. Tính mã SHA-256 cho từng tệp trong bộ, ghi vào `SHA256SUMS.txt` rồi nén cả thư mục. Giải nén sang thư mục mới và đối chiếu mã của từng tệp. Để kiểm tra riêng APK, mở PowerShell tại thư mục đã giải nén và chạy hai dòng dưới đây. Chuỗi 64 ký tự ở hai dòng kết quả phải giống nhau, bất kể viết hoa hay viết thường.
@@ -324,6 +349,8 @@ Select-String -Path .\SHA256SUMS.txt -Pattern '  CO2Studio\.apk$'
 
 <a id="chay-san"></a>
 ## 7. Dùng bản đã đóng gói
+
+Các tệp trong `Downloads` thuộc bản phát hành 3.0.0. Bản EXE mới từ bước 6.2 chạy trực tiếp trong thư mục Windows đã dựng.
 
 | Nhu cầu | Tệp cần lấy |
 | --- | --- |
@@ -370,8 +397,8 @@ Bấm biểu tượng **Lịch sử** ở góc trên, chọn **CSV** cạnh lư�
 
 - Trên Windows, ứng dụng mở thư mục nhật ký. Đường dẫn thông thường là `%USERPROFILE%\AppData\LocalLow\Lab26110\CO2 Studio\Lab26110`.
 - Trên Android, tìm bản xuất trong `Download/Lab26110`.
-- Trong CSV, dòng `complete` ghi thời gian thao tác tích lũy và số lỗi khi hoàn thành năm bước. Dòng `quiz` lưu từng đáp án. Dòng `score` đầu tiên ghi điểm ôn tập đầu tiên. Các lần sửa sai có thể sinh thêm dòng `score`.
-- `active_s` tính bằng giây, `mistakes` là số lỗi thao tác, `wrong_checks` là số lần trả lời sai tích lũy. `escaped` và `absorbed` là các giá trị mô phỏng. Nhật ký CSV không chứa hình ảnh hay âm thanh.
+- Trong CSV, dòng `complete` ghi thời gian thao tác tích lũy và số lỗi khi hoàn thành năm bước Hướng dẫn hoặc bấm Kết thúc ở Tự làm. Dòng `finish` ghi kết luận và tối đa ba mã nhận xét. Dòng `quiz` lưu từng đáp án. Dòng `score` đầu tiên ghi điểm ôn tập đầu tiên. Các lần sửa sai có thể sinh thêm dòng `score`.
+- `active_s` tính bằng giây, `mistakes` là số lỗi thao tác, `wrong_checks` là số lần trả lời sai tích lũy. `escaped` là tổng khí thoát ở hai dụng cụ và `absorbed` là lượng khí đã phản ứng trong cốc. Cả hai là số liệu mô phỏng theo mmol. Nhật ký ghi thêm `pour`, `pour_stop`, `packet`, `tube_on`, `tube_off`, `empty` và `rinse`. Nhật ký CSV không chứa hình ảnh hay âm thanh.
 
 ### 8.2. Tổ chức một buổi so sánh
 
@@ -389,10 +416,11 @@ Bộ tài liệu cung cấp quy trình và biểu mẫu trống. Chưa có kết
 
 | Hạng mục | Đã kiểm tra |
 | --- | --- |
-| Unity | 59 kiểm tra về quy trình, lỗi, điều khiển tốc độ rót, lượng khí và nội dung ôn tập |
-| Windows | 144 kiểm tra trong mỗi lượt tự động ở khung ngang 1360 × 780 và dọc 430 × 828, gồm chạy lại từ gói Windows đã giải nén |
-| Nhận diện thẻ | Ảnh thẻ chuẩn và khung ảnh thử, khả năng chọn bốn dụng cụ, mất và nhận lại thẻ, giữ tiến độ khi đổi môi trường |
-| Android | Dựng APK, kiểm tra thông tin ứng dụng, chữ ký, căn chỉnh, quyền camera, thư viện ARM64 và dữ liệu thẻ |
+| Kiểm tra trong Unity · CO₂ Studio 3.1.0 | 107 kiểm tra về thành phần trong bình và cốc, lượng khí, độ đục, đổi chế độ, thao tác và nội dung ôn tập |
+| Windows 3.1.0 | 368 kiểm tra ở mỗi khung ngang 1360 × 780 và dọc 430 × 828. Có lượt chỉ dùng thao tác chạm, lượt kéo và rót dở, sửa khi nhầm chất, kết thúc thủ công và làm lại câu sai |
+| Nhận diện thẻ | Ảnh thẻ chuẩn và khung hình mô phỏng, chọn bốn dụng cụ, mất và nhận lại thẻ, giữ tiến độ khi đổi môi trường |
+| Bảng tổng hợp | Đọc CSV từ lượt Hướng dẫn với ảnh thẻ mô phỏng, nhận đúng điểm 6/6. Loại các lượt Tự làm và lượt đổi môi trường giữa chừng |
+| Android 3.0.0 | Dựng APK, kiểm tra thông tin ứng dụng, chữ ký, căn chỉnh, quyền camera, thư viện ARM64 và dữ liệu thẻ |
 
 **Cần xác nhận trên thiết bị thật** gồm cài APK, cấp quyền, độ ổn định của Vuforia khi quét tờ giấy, thao tác cảm ứng và hiệu năng. Kiểm tra khung dọc trên Windows chỉ giúp rà bố cục. Chưa xác nhận bằng điện thoại Android hoặc webcam với thẻ in thật.
 
@@ -405,7 +433,7 @@ Start-Process -WindowStyle Hidden -FilePath '.\CO2Studio.exe' -ArgumentList '-la
 Get-Content .\QA\pass.txt
 ```
 
-Ứng dụng tự thao tác, ghi ảnh và CSV thử vào `QA` rồi thoát. Kết quả mong đợi là `144 player assertions passed`. Muốn thử khung dọc, đổi kích thước thành `430` và `828`. Không đưa CSV thử vào bảng kết quả người tham gia.
+Ứng dụng tự thao tác, ghi ảnh và CSV thử vào `QA` rồi thoát. Bản 3.1.0 cho kết quả `368 player assertions passed`. Muốn thử khung dọc, đổi kích thước thành `430` và `828`. Không đưa CSV thử vào bảng kết quả người tham gia.
 
 ### Danh sách thử lần đầu trên Android
 
@@ -413,7 +441,7 @@ Get-Content .\QA\pass.txt
 - [ ] Rót dở, thả tay, rót tiếp và di chuyển cốc. Kiểm tra lượng đã rót được giữ lại.
 - [ ] Quét thẻ, che rồi đưa lại thẻ. Kiểm tra đúng bước đang thực hiện.
 - [ ] Gắn ống, quan sát nước vôi và mở bài học sau khi hoàn tất.
-- [ ] Làm sáu câu, cố ý sai một câu rồi thử lại riêng câu đó.
+- [ ] Thử sáu câu trong Hướng dẫn và chín câu trong Tự làm. Cố ý sai một câu rồi thử lại riêng câu đó.
 - [ ] Xuất CSV và kiểm tra thư mục Download. Ghi mẫu điện thoại và phiên bản Android khi báo lỗi.
 
 <a id="go-loi"></a>
@@ -429,7 +457,7 @@ Get-Content .\QA\pass.txt
 | EXE thiếu DLL | Giải nén lại toàn bộ thư mục và chạy EXE tại chỗ. |
 | Không mở được camera | Kiểm tra quyền camera, đóng phần mềm đang giữ webcam, thử lại. Nếu tự build, kiểm tra khóa Vuforia. |
 | Có hình camera nhưng thiếu dụng cụ | Đối chiếu đúng thẻ nền vàng, bốn góc và ánh sáng. Đưa máy xa hơn nếu một phần thẻ ra ngoài khung. |
-| Chai không rót hoặc không lắp được ống | Kiểm tra bước hiện tại và phần rót đang dở. Chờ gói bột rơi xong rồi kéo nút đến miệng bình. |
+| Bình đang đóng nút | Trong Tự làm, chạm vào thân bình rồi chọn **Tháo nút** trước khi thêm chất. Trong Hướng dẫn, làm theo dụng cụ được đánh dấu. |
 | Bảng tổng hợp từ chối CSV | Chọn lượt hoàn thành chỉ dùng Hướng dẫn và Quét AR. Tệp có đổi chế độ giữa chừng vẫn dùng để xem lại cá nhân. |
 
 ## Tài nguyên

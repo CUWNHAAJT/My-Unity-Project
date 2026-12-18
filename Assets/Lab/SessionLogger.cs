@@ -25,7 +25,7 @@ public sealed class SessionLogger {
         try{
             string data=string.Format(CultureInfo.InvariantCulture,
                 "{0},{1:O},{2},{3},{4},\"{5}\",{6:F3},{7:F3},{8},{9},{10:F3},{11:F3}\r\n",
-                Id,DateTime.UtcNow,s.Mode+"-"+(s.Ar?"AR":"3D"),evt,s.Step,detail.Replace("\"","\"\""),s.Seconds,s.Seconds-s.StepStart,s.Errors,s.WrongChecks,s.V.gas.escaped,s.V.gas.absorbed);
+                Id,DateTime.UtcNow,s.Mode+"-"+(s.Ar?"AR":"3D"),evt,s.Step,detail.Replace("\"","\"\""),s.Seconds,s.Seconds-s.StepStart,s.Errors,s.WrongChecks,s.Chem.T.lostFlask+s.Chem.T.lostCup,s.Chem.T.absorbed);
             File.AppendAllText(PathName,data);
         }catch(Exception ex){Fail(ex);}
     }

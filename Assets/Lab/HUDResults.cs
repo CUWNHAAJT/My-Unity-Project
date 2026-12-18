@@ -15,18 +15,35 @@ public sealed partial class HUDController {
         if(m.Page==ScreenId.Quiz){QuizCard();return;}
         if(m.Page==ScreenId.Lesson){Lesson();return;}
         if(m.Page==ScreenId.Score){Scorecard();return;}
-        float width=Mathf.Min(w-28,690),x=(w-width)/2,height=small?202:150,y=h-height-(small?16:30);
+        int rows=r.Guided?0:Mathf.Max(1,r.Findings.Count);
+        float width=Mathf.Min(w-28,690),x=(w-width)/2;
+        float height=(small?202:150)+rows*32,y=h-height-(small?16:30);
         Plate(x,y,width,height,28,Deep,true);
-        Box(x+21,y+21,44,44,Mint,22);
-        Pic("done",x+31,y+31,24,24,Ink);
-        Label("Hoàn tất thí nghiệm",x+79,y+12,width-139,38,22,White,true);
-        Label(TimeText(r.Seconds)+"   ·   "+r.Errors+" lỗi thao tác",x+79,y+47,width-144,23,14,Muted);
+        bool recognized=r.Guided || r.Chem.T.peakGasCloud>=.6f;
+        Box(x+21,y+21,44,44,recognized?Mint:"FFCF8F",22);
+        if(recognized)Pic("done",x+31,y+31,24,24,Ink);
+        else Label("i",x+21,y+20,44,44,24,Ink,true,C);
+        Label(r.Guided?"Hoàn tất thí nghiệm":r.Verdict,x+79,y+11,width-146,40,small?19:22,White,true);
+        string feedback=r.Guided?r.Errors+" lỗi thao tác":r.Errors+" thao tác bị chặn";
+        Label(TimeText(r.Seconds)+"   ·   "+feedback,x+79,y+47,width-144,23,14,Muted);
         Icon("clock2",x+width-63,y+21,()=>m.SetSheet(Overlay.History),"Lịch sử",44);
-        float half=(width-48)*.50f;
-        float size=small?half:(width-56)/3;
-        ButtonAt("Thực hành lại",x+20,y+85,size,46,m.Begin,false,"Khởi động lại");
-        ButtonAt("Ôn tập "+m.Total+" câu",x+28+size,y+85,size,46,m.Quiz,false,"Ôn tập");
-        ButtonAt("Xem bài học",small?x+20:x+36+size*2,small?y+140:y+85,small?width-40:size,46,()=>m.Go(ScreenId.Lesson));
+        for(int i=0;i<rows;i++){
+            bool clean=r.Findings.Count==0;
+            string text=clean?"Thao tác chuẩn":r.Findings[i].text;
+            string color=clean?Mint:FindingColor(r.Findings[i].level);
+            Box(x+27,y+86+i*32,8,8,color,4);
+            Label(text,x+47,y+74+i*32,width-64,32,15,clean?Mint:White);
+        }
+        float buttons=y+85+rows*32;
+        float size=small?(width-48)*.5f:(width-56)/3;
+        ButtonAt("Thực hành lại",x+20,buttons,size,46,m.Begin,false,"Khởi động lại");
+        ButtonAt("Ôn tập "+m.Total+" câu",x+28+size,buttons,size,46,m.Quiz,false,"Ôn tập");
+        ButtonAt("Xem bài học",small?x+20:x+36+size*2,small?buttons+55:buttons,small?width-40:size,46,()=>m.Go(ScreenId.Lesson));
+    }
+
+    static string FindingColor(Level level){
+        if(level==Level.Wrong)return Red;
+        return level==Level.Reduced?"FFCF8F":Muted;
     }
     (float x,float y,float width) ReviewFrame(string name,float height){
         float width=Mathf.Min(w-28,592),x=(w-width)/2,y=(h-height)/2;
@@ -36,21 +53,74 @@ public sealed partial class HUDController {
         Icon("cancel",x+width-60,y+18,m.Back,"Đóng",38);
         return(x,y,width);
     }
+    int lessonTab;
+    public void ResetLesson(){lessonTab=r.Guided?1:0;}
+
     void Lesson(){
-        var (x,y,width)=ReviewFrame("BÀI HỌC   /   CO₂",572);
-        Label("Từ bọt khí đến kết tủa",x+25,y+65,width-50,48,small?23:29,White,true);
-        for(int i=0;i<2;i++){
-            float top=y+129+i*152;
-            Box(x+20,top,width-40,141,"1B3036",19);
-            string color=i==0?"FFCF8F":"77E4DC";
-            Label(i==0?"01    Trong bình tam giác":"02    Trong cốc nước vôi",x+36,top+9,width-72,32,17,color,true);
-            string note=i==0?"Axit axetic trong giấm phản ứng với baking soda. Bọt sủi lên là khí CO₂.":
-                "Khí CO₂ đi qua ống dẫn và phản ứng với nước vôi. Kết tủa CaCO₃ màu trắng làm dung dịch vẩn đục.";
-            Label(note,x+36,top+40,width-72,56,15,White);
-            Label(D.equations[i],x+36,top+96,width-72,36,15,color,true);
+        var (x,y,width)=ReviewFrame("BÀI HỌC   /   CO₂",596);
+        string[] tabs={"Lượt vừa rồi","Cơ bản","Mở rộng"};
+        float segment=(width-42)/tabs.Length;
+        Box(x+21,y+67,width-42,44,"172D34",17);
+        for(int i=0;i<tabs.Length;i++){
+            int tab=i;
+            float left=x+24+i*segment;
+            bool selected=lessonTab==i;
+            Click(Box(left,y+70,segment-6,38,selected?"315056":"00000001",14),
+                ()=>{lessonTab=tab;Render();},tabs[i]);
+            Label(tabs[i],left,y+70,segment-6,38,14,selected?Mint:Muted,true,C);
         }
-        Label("Gắn nút sớm để hạn chế khí thoát. Đầu ống trong cốc cần ngập dưới mặt nước vôi.",x+25,y+432,width-50,53,14,Muted);
-        ButtonAt("Ôn tập "+m.Total+" câu",x+21,y+500,width-42,50,m.Quiz,true,"Ôn tập");
+        if(lessonTab==0)ReviewTrial(x,y,width);
+        else if(lessonTab==1){
+            LessonCard(x,y+129,width,"Trong bình tam giác",
+                "Axit axetic trong giấm gặp baking soda sau khi gói giấy thấm ướt. Phản ứng tạo muối natri axetat, nước và khí CO₂. Khí thoát ra tạo bọt.",
+                D.equations[0],"FFCF8F");
+            LessonCard(x,y+316,width,"Trong cốc nước vôi",
+                "Khí theo ống dẫn, sục qua nước vôi trong. CO₂ phản ứng với canxi hiđroxit tạo những hạt canxi cacbonat màu trắng. Các hạt này làm cốc vẩn đục.",
+                D.equations[1],"77E4DC");
+            Label("Trong phương trình, ↑ chỉ khí thoát ra và ↓ chỉ kết tủa.",x+25,y+492,width-50,34,14,Muted);
+        }else{
+            ShortNote(x,y+128,width,"Nước cất và giấm","Nước cất hòa tan bột. Thêm giấm mới có axit để tạo CO₂. Pha loãng làm phản ứng chậm hơn dù lượng axit ban đầu vẫn như cũ.","77E4DC");
+            ShortNote(x,y+262,width,"Chất nào hết trước?","Một phần axit phản ứng với một phần baking soda theo tỉ lệ mol 1 : 1. Chất hết trước giới hạn lượng CO₂ tạo ra. Thêm bột khi hết axit sẽ để lại bột dư.","FFCF8F");
+            ShortNote(x,y+396,width,"Vì sao cốc có thể trong trở lại?","CO₂ dư làm kết tủa tan dần thành canxi hiđrocacbonat tan trong nước.\nCaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂",Mint);
+        }
+        ButtonAt("Ôn tập "+m.Total+" câu",x+21,y+529,width-42,47,m.Quiz,true,"Ôn tập");
+    }
+
+    void LessonCard(float x,float y,float width,string title,string note,string formula,string accent){
+        Box(x+21,y,width-42,174,"1B3036",19);
+        Label(title,x+36,y+10,width-72,31,17,accent,true);
+        Label(note,x+36,y+42,width-72,83,15,White);
+        Label(formula,x+36,y+126,width-72,39,15,accent,true);
+    }
+
+    void ShortNote(float x,float y,float width,string title,string note,string accent){
+        Box(x+21,y,width-42,121,"1B3036",17);
+        Label(title,x+36,y+6,width-72,30,16,accent,true);
+        Label(note,x+36,y+36,width-72,77,15,White);
+    }
+
+    void ReviewTrial(float x,float y,float width){
+        if(r.Findings.Count==0){
+            LessonCard(x,y+129,width,"Khí đã đi từ bình sang cốc",
+                "Giấm và baking soda tạo khí trong bình. Khi nút đã gắn, ống dẫn đưa khí sang cốc. Đầu ống ngập dưới mặt nước vôi giúp khí tiếp xúc với dung dịch.",
+                "Bọt khí cho thấy có khí sinh ra.","FFCF8F");
+            LessonCard(x,y+316,width,"Dấu hiệu nhận biết CO₂",
+                "Nước vôi đã vẩn đục khi khí đi qua. Kết tủa trắng là CaCO₃. Nếu chỉ nhìn bọt trong bình, bạn chưa thể xác định khí đó là CO₂.",
+                "Thử thay giấm bằng nước cất để đối chiếu.",Mint);
+            return;
+        }
+        for(int i=0;i<r.Findings.Count;i++){
+            var finding=r.Findings[i];
+            ShortNote(x,y+128+i*134,width,finding.text,LessonNotes.Explain(finding.code,r.Chem),FindingColor(finding.level));
+        }
+        if(r.Findings.Count<3){
+            float next=y+128+r.Findings.Count*134;
+            ShortNote(x,next,width,"Cách thử lại",
+                "Rót giấm vào bình, nước vôi vào cốc. Thả bột vào bình rồi lắp ống. Quan sát cả bọt trong bình và độ đục của cốc.",Mint);
+            if(r.Findings.Count==1)
+                ShortNote(x,next+134,width,"Thay đổi một yếu tố",
+                    "Lần sau, thử đổi một thứ, chẳng hạn lượng giấm hoặc lúc lắp ống. So sánh hai lượt để tìm nguyên nhân làm hiện tượng thay đổi.","77E4DC");
+        }
     }
     void QuizCard(){
         var (x,y,width)=ReviewFrame(m.Round.Length<m.Total?"LÀM LẠI CÂU SAI":"ÔN TẬP   /   CO₂",566);
@@ -119,6 +189,18 @@ public sealed partial class HUDController {
     }
     void Sheet(){
         switch(m.Sheet){
+            case Overlay.Vessel:{
+                bool cup=m.VesselCup;
+                bool detach=!cup && r.Chem.Tube;
+                var (x,y,width)=Panel(cup?"Cốc thủy tinh":"Bình tam giác",210,m.Back);
+                Label(detach?"Tháo nút để thêm chất vào bình.":"Tráng bằng nước cất giúp rửa phần còn bám.",
+                    x+24,y+63,width-48,48,15,Muted);
+                float size=detach?(width-56)/3:(width-48)/2;
+                ButtonAt("Đổ bỏ",x+20,y+137,size,48,m.EmptyVessel,false);
+                ButtonAt("Tráng",x+28+size,y+137,size,48,m.RinseVessel,!detach);
+                if(detach)ButtonAt("Tháo nút",x+36+size*2,y+137,size,48,m.DetachTube);
+                break;
+            }
             case Overlay.Mode:{
                 var (x,y,width)=Panel("Chế độ",m.HasStarted?286:244,m.Back);
                 for(int i=0;i<2;i++){

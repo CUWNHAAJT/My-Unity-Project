@@ -12,7 +12,8 @@ public sealed class BenchAudio {
     readonly System.Random rng=new System.Random(26110);
     ToolType selected;
     LabRun active;
-    bool tube,soda;
+    bool tube;
+    int packets;
     public bool Muted {get;private set;}
     public BenchAudio(GameObject host,bool silentTest){
         pour=Water(false);bubbles=Water(true);
@@ -82,18 +83,19 @@ public sealed class BenchAudio {
         if(volume<=0 && voice.volume<=0 && voice.isPlaying)voice.Stop();
     }
     public void Tick(LabRun r,bool paused){
-        if(active!=r){active=r;selected=ToolType.None;tube=soda=false;}
+        if(active!=r){active=r;selected=ToolType.None;tube=false;packets=0;}
         if(paused || Muted || !r.Tracked){
             stream.Stop();gas.Stop();contact.Stop();return;
         }
         if(r.Selected!=selected && r.Selected!=ToolType.None)
             contact.PlayOneShot(r.Selected==ToolType.Soda?paper:glass,.17f);
-        if(!tube && r.V.tube)contact.PlayOneShot(cork,.32f);
-        if(!soda && r.V.soda)contact.PlayOneShot(paper,.17f);
-        selected=r.Selected;tube=r.V.tube;soda=r.V.soda;
+        if(!tube && r.Chem.Tube)contact.PlayOneShot(cork,.32f);
+        int currentPackets=r.Chem.T.packets+r.Chem.T.packetsCup;
+        if(currentPackets>packets)contact.PlayOneShot(paper,.17f);
+        selected=r.Selected;tube=r.Chem.Tube;packets=currentPackets;
         bool pouring=LabRun.IsBottle(r.Motion) && r.Progress>.21f && r.Progress<.845f;
         Mix(stream,pouring?.28f*Mathf.Sqrt(r.Flow):0,.79f+.29f*r.Dispensed);
-        float intensity=r.V.acid && soda ? Mathf.Clamp01(r.V.gas.rate*r.D.tau/r.D.total):0;
+        float intensity=Mathf.Clamp01((r.Chem.Flask.rate+r.Chem.Cup.rate)/(r.Chem.C.packet/6f));
         Mix(gas,.24f*Mathf.Sqrt(intensity),tube?.89f:1.1f);
     }
 }

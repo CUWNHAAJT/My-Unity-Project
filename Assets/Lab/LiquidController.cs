@@ -17,16 +17,17 @@ public sealed class LiquidController {
         mat.SetFloat("_Studio",1);
 
     }
-    public void Display(float fill,float cloud,float clock,bool pouring,bool water){
+    public void Display(float fill,Color tint,float cloud,float clock,bool pouring){
+        fill=Mathf.Clamp(fill,0,lime?1.3f:2f);
         body.gameObject.SetActive(fill>.005f);
         if(fill<=.005f)return;
         mat.SetVector("_FillAxis",body.up);
         mat.SetVector("_WobbleAxis1",body.right);
         mat.SetVector("_WobbleAxis2",body.forward);
-        Color color=lime?Color.Lerp(new Color(.35f,.90f,.89f,.14f),new Color(1,1,.99f,.98f),cloud):
-            (water?new Color(.34f,.73f,.99f,.56f):new Color(1,.74f,.26f,.48f));
+        Color color=Color.Lerp(tint,new Color(1,1,.99f,.98f),cloud);
         mat.SetColor("_BaseColor",color);
-        var top=Color.Lerp(color,Color.white,lime?.36f:.21f); top.a=lime?.30f+.66f*cloud:.53f;
+        var top=Color.Lerp(color,Color.white,lime?.36f:.21f);
+        top.a=Mathf.Lerp(lime?Mathf.Max(.3f,tint.a):.53f,.96f,cloud);
         mat.SetColor("_TopColor",top);
         mat.SetFloat("_FillAmount",(.002f+(lime?.0415f:.038f)*fill)*body.lossyScale.y);
         float dt=Mathf.Max(0,clock-lastTime);lastTime=clock;

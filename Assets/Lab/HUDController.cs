@@ -170,7 +170,6 @@ public sealed partial class HUDController:MonoBehaviour {
 
             if(!r.Tracked)Scanner();
 
-            else if(r.Fault!="")Fault();
             else Bench();
         }
         Header();
@@ -201,7 +200,7 @@ public sealed partial class HUDController:MonoBehaviour {
             string state=m.ScanNote;
             notice.text=string.IsNullOrEmpty(state)?"Đưa thẻ vào khung hình":state;
         }
-        if(m.Page==ScreenId.Lab && r.Tracked && r.Fault.Length==0)LiveBench();
+        if(m.Page==ScreenId.Lab && r.Tracked)LiveBench();
     }
 }
 }
