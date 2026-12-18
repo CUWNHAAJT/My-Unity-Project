@@ -4,15 +4,15 @@
 
 CO₂ Studio mô phỏng cách tạo và nhận biết khí CO₂. Người dùng cầm chai giấm, rót nước vôi, thả gói baking soda rồi lắp ống dẫn. Khi khí đi từ bình tam giác sang cốc, nước vôi dần vẩn đục. Chế độ **Hướng dẫn** có năm bước. Ở **Tự làm**, bạn chọn dụng cụ, chất, thứ tự và lượng rót để xem kết quả thay đổi ra sao.
 
+**[Tải bản Windows 3.1.0](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/feature/co2-studio-chemistry/Downloads/CO2Studio-Windows.zip)** · [Cách thao tác mới](#thao-tac-moi) · [12 tình huống và 2 ví dụ dễ nhầm](#tinh-huong) · [Đọc kết quả](#doc-ket-qua)
+
+Giải nén toàn bộ ZIP, mở `CO2Studio-3.1.0` rồi chạy **CO2Studio.exe**. Bấm chai giấm có vòng sáng rồi bấm bình tam giác để rót. Muốn thử nước cất trước hoặc rót nhầm, bấm **Hướng dẫn → Tự làm** ở góc dưới bên trái. Mở **Huong-dan.html** cạnh EXE để xem các tình huống khi không có mạng.
+
 ![Người dùng nghiêng chai giấm trên miệng bình và điều chỉnh tốc độ rót](Docs/Images/rot-giam.png)
 
-**Chạy nhanh bản Windows 3.1.0** bằng cách mở `CO2Studio.exe` trong thư mục `CO2Studio-3.1.0`. Giữ nguyên các thư mục và tệp đi kèm. Chọn chai giấm có vòng sáng rồi chọn bình tam giác để rót tự động. Các trường hợp rót nhầm và pha loãng nằm trong **Hướng dẫn → Tự làm**.
+Mã nguồn và bản Windows trên nhánh `feature/co2-studio-chemistry` là **3.1.0**. [APK Android](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/release-co2-studio-v3/Downloads/CO2Studio.apk) và [bộ bàn giao 3.0.0](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/release-co2-studio-v3/Downloads/CO2Studio-3.0.0.zip) thuộc phiên bản trước, chưa có các tình huống mới. Để tự dựng APK 3.1.0, làm theo [phần 3](#mo-du-an) và [phần 6](#tu-dung).
 
-Mã nguồn 3.1.0 ở nhánh cục bộ `feature/co2-studio-chemistry`. Để tự dựng lại, mở thư mục dự án ở [phần 3.2](#mo-unity) và làm theo [phần 6](#tu-dung).
-
-**Các gói phát hành 3.0.0** · **[Tải bộ đầy đủ](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/release-co2-studio-v3/Downloads/CO2Studio-3.0.0.zip)** · [Android APK](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/release-co2-studio-v3/Downloads/CO2Studio.apk) · [Windows ZIP](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/release-co2-studio-v3/Downloads/CO2Studio-Windows.zip) · [Thẻ quét AR](TeachingKit/01_The_quet_AR.pdf) · [Hướng dẫn giấy](TeachingKit/02_Huong_dan_giay.pdf)
-
-Bạn muốn **dùng ngay ứng dụng**? Xem [cách chạy trên điện thoại và máy tính](#chay-san), sau đó thử [một lượt thí nghiệm](#thuc-hanh). Bạn muốn **tự làm từ đầu hoặc sửa mã nguồn**? Bắt đầu từ [cài công cụ](#cai-dat) rồi đi theo từng bước bên dưới.
+[Thẻ quét AR](TeachingKit/01_The_quet_AR.pdf) · [Hướng dẫn giấy](TeachingKit/02_Huong_dan_giay.pdf) · [Bắt đầu nhanh](TeachingKit/00_Bat_dau.txt)
 
 | Phần | Nội dung |
 | --- | --- |
@@ -20,7 +20,7 @@ Bạn muốn **dùng ngay ứng dụng**? Xem [cách chạy trên điện thoạ
 | [2. Chuẩn bị máy](#cai-dat) | Git, Git LFS, Unity, công cụ Android và Vuforia |
 | [3. Mở dự án](#mo-du-an) | Lấy đúng nhánh, cấu hình thẻ, chạy trong Editor |
 | [4. Trình tự xây dựng](#xay-dung) | Từ cảnh Unity đầu tiên đến thao tác, phản ứng, giao diện và nhật ký |
-| [5. Thực hành](#thuc-hanh) | Cầm, kéo, rót, lắp ống, quan sát và ôn tập |
+| [5. Thực hành](#thuc-hanh) | [Thao tác khi rót nhầm](#thao-tac-moi), [12 tình huống và 2 ví dụ](#tinh-huong), [đọc kết quả](#doc-ket-qua) |
 | [6. Tạo bản chạy](#tu-dung) | Tự xuất EXE và APK từ Unity |
 | [7. Cài ứng dụng có sẵn](#chay-san) | Chạy trên Windows và Android, in thẻ và quét |
 | [8. Đánh giá](#danh-gia) | Đọc CSV, tổ chức so sánh với hướng dẫn giấy |
@@ -95,15 +95,13 @@ Nếu thiếu CMake hoặc Platform 36, bổ sung bằng SDK Manager vào đúng
 
 ### 3.1. Lấy đúng nhánh
 
-Với mã nguồn 3.1.0 có sẵn trên máy, dùng thư mục chứa `Assets`, `Packages` và `ProjectSettings` của nhánh `feature/co2-studio-chemistry` rồi chuyển tới phần 3.2. Hai cách tải dưới đây dành cho bản 3.0.0.
+Nếu đã có mã nguồn của nhánh `feature/co2-studio-chemistry`, mở thư mục chứa `Assets`, `Packages` và `ProjectSettings` rồi chuyển tới [phần 3.2](#mo-unity).
 
-**Cách A · Dùng GitHub**
-
-Mở PowerShell trong thư mục muốn lưu dự án. Các lệnh dưới đây lấy riêng nhánh phát hành. Lần tải đầu chỉ lấy tệp lớn trong `Packages` để tránh tải cả ba bộ cài khi bạn chỉ muốn sửa mã.
+Để tải mới, mở PowerShell trong thư mục muốn lưu dự án. Các lệnh sau lấy riêng nhánh 3.1.0 và chỉ tải gói lớn của Vuforia, giúp giảm dung lượng khi bạn chỉ muốn sửa mã.
 
 ```powershell
 $env:GIT_LFS_SKIP_SMUDGE = "1"
-git clone --single-branch --branch release-co2-studio-v3 https://github.com/CUWNHAAJT/My-Unity-Project.git CO2Studio
+git clone --single-branch --branch feature/co2-studio-chemistry https://github.com/CUWNHAAJT/My-Unity-Project.git CO2Studio
 Remove-Item Env:\GIT_LFS_SKIP_SMUDGE
 Set-Location .\CO2Studio
 git lfs pull --include="Packages/*.tgz"
@@ -111,11 +109,9 @@ git branch --show-current
 (Get-Item .\Packages\com.ptc.vuforia.engine-11.4.4.tgz).Length
 ```
 
-Kết quả mong đợi là `release-co2-studio-v3` và `138293552` byte. Nếu gói chỉ có vài trăm byte, đó là tệp trỏ tới nội dung Git LFS. Kiểm tra kết nối và chạy lại lệnh `git lfs pull` trước khi mở Unity. Khi cần tải thêm tất cả bản chạy, dùng `git lfs pull` không kèm bộ lọc.
+Kết quả mong đợi là `feature/co2-studio-chemistry` và `138293552` byte. Nếu gói chỉ có vài trăm byte, đó là tệp trỏ tới nội dung Git LFS. Kiểm tra kết nối và chạy lại lệnh `git lfs pull` trước khi mở Unity. Khi cần tải thêm tất cả bản chạy, dùng `git lfs pull` không kèm bộ lọc.
 
-**Cách B · Dùng bộ đầy đủ**
-
-Giải nén `CO2Studio-3.0.0.zip` vào một đường dẫn ngắn, ví dụ `E:\DoAn`. Mở thư mục `CO2Studio-3.0.0\Unity`. Kiểm tra có đủ `Assets`, `Packages` và `ProjectSettings`. Bạn có thể bắt đầu tại bước 3.2.
+Nếu mục tiêu là chạy trên máy tính, bạn chỉ cần [tải bản Windows](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/feature/co2-studio-chemistry/Downloads/CO2Studio-Windows.zip) và làm theo [phần 7](#chay-san).
 
 <a id="mo-unity"></a>
 ### 3.2. Mở dự án bằng Unity Hub
@@ -257,23 +253,92 @@ Các hệ số tốc độ, tỉ lệ hấp thụ khí và màu chất lỏng l�
 | Trở về góc mặc định | Bấm biểu tượng tâm ngắm ở dưới bên phải |
 | Làm lại từ đầu | Bấm mũi tên tròn ở trên và xác nhận **Bắt đầu lại** |
 
-### 5.2. Tự làm và so sánh
+<a id="thao-tac-moi"></a>
+### 5.2. Cách thao tác trong Tự làm
 
-Bấm **Hướng dẫn** ở góc dưới, chọn **Tự làm**. Cách đơn giản nhất là chạm chai rồi chạm nơi muốn rót. Chọn **Kết thúc → Xem bài học → Lượt vừa rồi** để xem nguyên nhân và cách thử lại.
+Chọn **Bàn 3D** nếu bạn chưa có camera. Ở góc dưới bên trái, bấm **Hướng dẫn → Tự làm**. Chai **NƯỚC CẤT** nắp xanh dương xuất hiện bên cạnh chai giấm nắp cam và chai nước vôi nắp xanh lá. Bình tam giác có cổ hẹp, cốc thủy tinh có miệng rộng.
 
-Ví dụ, khi thả bột vào cốc nước vôi, [phần giải thích cuối lượt](Docs/Images/luot-vua-roi.png) cho biết vì sao cốc đục dù chưa lắp ống. Mở **Cơ bản** để xem hai phương trình chính hoặc **Mở rộng** để tìm hiểu về pha loãng, chất hết trước và CO₂ dư.
+**Thử nhanh nước cất trước.** Chạm chai nước vôi rồi chạm cốc. Chạm chai nước cất rồi chạm bình. Chạm gói bột rồi chạm bình, chờ khoảng 5 giây. Khi chưa thấy bọt, thử rót giấm vào chính bình đó rồi lắp ống ngay. Sau khoảng 15–20 giây, so sánh những gì bạn thấy trong bình và trong cốc.
 
-Số thao tác bị chặn chỉ tính những lần ứng dụng từ chối thao tác, chẳng hạn rót vào bình đang đóng nút. Nếu bạn rót nhầm vào cốc, chất lỏng vẫn vào cốc và phần nhận xét giải thích ảnh hưởng của nó.
-
-| Thử trên bàn | Điều cần quan sát |
+| Bạn muốn làm gì? | Thao tác trên Windows hoặc màn hình cảm ứng |
 | --- | --- |
-| Cho nước cất và bột vào bình, chờ gói giấy thấm rồi rót thêm giấm | Bột tan trong nước. Khi thêm giấm, bọt khí mới xuất hiện. Dung dịch pha loãng sủi chậm hơn. |
-| Rót nước vôi vào cốc, thả bột ngay vào cốc | Cốc có thể đục do tiếp xúc trực tiếp. Chưa đủ bằng chứng kết luận khí đã đi từ bình sang cốc. |
-| Gắn nút trước khi cho bột | Chạm bình, chọn **Tháo nút** rồi thả bột. |
-| Rót nhầm giấm vào nước vôi | Giấm tiêu hao Ca(OH)₂. Chạm cốc, chọn **Đổ bỏ**, chạm lại rồi chọn **Tráng** trước khi rót nước vôi mới. |
-| Chuẩn bị giấm, thả bột và lắp ống vào lúc cốc còn ít nước vôi | Khi đầu ống chưa ngập, khí thoát ra ngoài. Bổ sung nước vôi và quan sát tiếp. |
+| Rót một lần | Bấm chuột trái hoặc chạm chai, sau đó chọn bình hoặc cốc. Đợi chai về chỗ. Có thể kéo và thả nhanh chai lên vật nhận. |
+| Chỉ rót một ít | **Giữ** chai, kéo đến vật nhận, đợi dòng chất lỏng xuất hiện rồi mới nhả. Hạ tay xuống để rót chậm hơn. Sau khi dừng giữa dòng, xem thông báo **Đã rót … mL**. Thả ngay khi vừa kéo tới sẽ rót cả liều. |
+| Rót tiếp hoặc đổi chất | Chờ chai về chỗ rồi chọn lại chai cũ hoặc một chai khác. Mỗi lần rót đều cộng vào lượng đã có. |
+| Thả bột hoặc lắp ống | Chạm gói tím rồi chạm bình hoặc cốc. Để lắp ống, chạm ống trên giá rồi chạm thân bình. Nút tự gắn vào miệng bình. |
+| Bỏ chọn dụng cụ | Chạm lại dụng cụ đang chọn hoặc chạm khoảng trống trên bàn. |
+| Tháo nút | Khi tay trống, chạm **thân bình → Tháo nút**. Thêm chất rồi chọn lại ống và chạm bình để lắp. Khi bình đang đậy, bạn vẫn rót được vào cốc. |
+| Đổ bỏ và tráng | Chạm **bình hoặc cốc → Đổ bỏ**. Chạm lại đúng vật đó → **Tráng**. Mỗi lần chọn xong bảng sẽ đóng. Phản ứng tạm dừng khi bảng đang mở. |
+| Xem kết quả | Sau khi đã bắt đầu, chờ thao tác hiện tại kết thúc rồi bấm **Kết thúc → Xem bài học → Lượt vừa rồi**. Trong Tự làm, ứng dụng chờ bạn chủ động kết thúc. |
+| Bắt đầu lượt sạch | Khi đang làm, bấm mũi tên tròn → **Bắt đầu lại**. Ở màn kết quả, chọn **Thực hành lại**. Kiểm tra góc trái vẫn ghi **Tự làm**. |
 
-Trong Tự làm, mỗi lần rót đầy thêm 30 mL giấm, 30 mL nước cất hoặc 70 mL nước vôi. Bình chứa tối đa 60 mL, cốc chứa tối đa 90 mL. Mỗi gói bột tương ứng 1,5 g. Đổ bỏ để lại khoảng 3% hỗn hợp. Tráng thêm 10 mL nước cất rồi đổ đi trong một thao tác.
+| Chọn chai nước cất | Mở bảng thao tác của bình | Đọc kết quả sau khi thử |
+| --- | --- | --- |
+| ![Chai nước cất đã được chọn](Docs/Images/chon-nuoc-cat.png) | ![Chạm vào bình đang đậy để tháo nút, đổ bỏ hoặc tráng](Docs/Images/thao-nut.png) | ![Kết quả khi cho bột trực tiếp vào cốc](Docs/Images/ket-qua-tu-lam.png) |
+
+**Các lượng trong mô phỏng.** Mỗi lần rót trọn liều thêm 30 mL giấm, 30 mL nước cất hoặc 70 mL nước vôi. Mỗi gói bột tương ứng 1,5 g. Bình chứa tối đa 60 mL, cốc chứa 90 mL. Đầu ống ngập khi cốc có ít nhất 24 mL chất lỏng. Đổ bỏ để lại khoảng 3% hỗn hợp. Tráng thêm 10 mL nước cất rồi đổ đi. Bạn có thể ước lượng theo vạch và thông báo sau khi rót dở.
+
+<a id="tinh-huong"></a>
+### 5.3. Mười hai tình huống để tự thử
+
+Mỗi dòng dưới đây bắt đầu từ **một lượt mới ở Tự làm**, kể cả các dòng a, b, c. Nếu không ghi lượng, hãy chạm để rót một lần. **Giấm → bình** nghĩa là chọn chai giấm rồi chọn bình tam giác. **Lắp ống** nghĩa là chọn ống rồi chọn bình. Các mốc chờ là gợi ý trong ứng dụng, có thể thay đổi theo lượng rót và lúc lắp ống.
+
+**Lượt chuẩn để đối chiếu** — Giấm → bình. Nước vôi → cốc. Bột → bình. Lắp ống ngay khi gói rơi xong. Chờ khoảng 10 giây. Bạn sẽ thấy bọt khí trong bình, khí đi qua ống và nước vôi vẩn đục. Chọn **Kết thúc** để xem kết luận **Nhận biết được CO₂**.
+
+#### Đổi thứ tự hoặc rót nhầm dụng cụ
+
+| Tình huống | Thử lần lượt | Quan sát và cách xử lý |
+| --- | --- | --- |
+| **1. Nước cất rồi bột** | Nước vôi → cốc. Nước cất → bình. Bột → bình. Chờ 5 giây. | Bột thấm nước nhưng bình chưa sủi khí. Bấm **Kết thúc** để đọc giải thích. Hoặc giữ nguyên lượt, rót giấm vào bình, lắp ống ngay và chờ 15–20 giây để thấy sự khác biệt. |
+| **2. Pha loãng giấm trước** | Nước cất → bình. Giấm → bình. Nước vôi → cốc. Bột → bình. Lắp ống ngay. | So với lượt chuẩn, bọt xuất hiện thưa hơn lúc đầu. Chờ khoảng 20 giây, cốc vẫn có thể đục rõ. Pha loãng làm giảm nồng độ axit. |
+| **3. Thả bột trước giấm** | Nước vôi → cốc. Bột → bình khô. Chờ 4 giây. Giấm → bình. Lắp ống ngay. | Gói khô chưa phản ứng. Khi có giấm, khí bắt đầu sinh ra sau lúc giấy thấm. Lắp ống kịp vẫn có thể nhận biết CO₂. Thử lại với cách 9b để so sánh. |
+| **4. Giấm vào cốc nước vôi** | Nước vôi → cốc. Kéo chai giấm, rót khoảng 10 mL vào **cốc**. Giấm → bình. Bột → bình. Lắp ống, chờ 12 giây. | Bình sủi nhưng cốc có thể vẫn trong vì giấm đã trung hòa nước vôi. Để sửa, xem cách 11. |
+| **5a. Nước vôi vào bình giấm** | Giấm → bình. Rót khoảng 20 mL nước vôi vào **bình**. Nước vôi → cốc. Bột → bình. Lắp ống. | Một phần axit bị trung hòa. Nếu giấm còn đủ, cốc vẫn đục. Khi kết thúc, xem nhận xét về vị trí rót nước vôi. |
+| **5b. Nước vôi gặp bột trong bình** | Nước cất → bình. Bột → bình. Chờ 3 giây. Rót khoảng 20 mL nước vôi vào bình. | Chính **bình** có thể đục dù chưa thêm giấm. Bột gặp nước vôi tạo kết tủa ngay tại chỗ. Đổ bỏ, tráng bình rồi thử lại theo lượt chuẩn. |
+| **6. Rót nước vôi muộn** | Giấm → bình. Bột → bình. Lắp ống khi cốc trống. Chờ 6 giây mới rót nước vôi vào cốc, rồi quan sát thêm 12 giây. | Khí ban đầu thoát ra khi đầu ống còn khô. Cốc có thể chỉ đục nhẹ. Lượt sau hãy chuẩn bị nước vôi trước khi thả bột. |
+
+#### Thay đổi lượng và cách rót
+
+| Tình huống | Thử lần lượt | Quan sát và cách xử lý |
+| --- | --- | --- |
+| **7a. Thiếu giấm** | Rót khoảng 10 mL giấm vào bình. Nước vôi → cốc. Bột → bình. Lắp ống. Chờ khoảng 30 giây. | Bọt thưa dần khi axit gần hết, bột còn dư. Cốc vẫn có thể đủ đục để nhận biết khí. So sánh với 7b. |
+| **7b. Thêm nhiều giấm** | Giấm → bình **hai lần**. Nước vôi → cốc. Chỉ thả **một** gói vào bình. Lắp ống, quan sát khoảng 30 giây. | Mực chất lỏng trong bình cao hơn. Khi gói bột đã phản ứng hết, giấm còn dư cũng không tạo thêm khí. |
+| **7c. Đầu ống chưa ngập** | Giấm → bình. Rót khoảng 15 mL nước vôi vào cốc. Bột → bình. Lắp ống. | Khí đi qua ống nhưng chưa sục qua nước vôi. Thử rót thêm nước vôi vào cốc ngay khi bình còn sủi và quan sát lại. |
+| **7d. Rót tràn** | Nước vôi → cốc **hai lần**. Sau đó giấm → bình, bột → bình, lắp ống. | Cốc chỉ giữ tối đa 90 mL. Phần vượt quá bị tính là tràn. Xem nhận xét lúc kết thúc. Lượt sau dừng dòng sớm hoặc chỉ rót một lần. |
+| **8. Dừng giữa dòng rồi rót tiếp** | Rót khoảng 10 mL giấm vào bình rồi nhả tay. Chạm chai giấm và chạm bình thêm một lần. Nước vôi → cốc. Bột → bình. Lắp ống. | Lượng đầu tiên được giữ lại. Lần chạm tiếp theo thêm trọn 30 mL, tổng khoảng 40 mL. Muốn thêm ít hơn, hãy kéo và nhả giữa dòng lần nữa. |
+
+#### Lắp ống, làm sạch và lặp lại thao tác
+
+| Tình huống | Thử lần lượt | Quan sát và cách xử lý |
+| --- | --- | --- |
+| **9a. Lắp nút quá sớm** | Giấm → bình. Nước vôi → cốc. Lắp ống trước khi thả bột. Thử thả bột vào bình. | Ứng dụng nhắc **Tháo nút trước**. Chạm thân bình → **Tháo nút**. Thả bột rồi lắp ống lại. Bạn có thể làm tiếp ngay trong lượt này. |
+| **9b. Lắp ống muộn** | Giấm → bình. Nước vôi → cốc. Bột → bình. Chờ khoảng 12 giây rồi mới lắp ống. Chờ thêm 12 giây. | Một phần khí thoát qua miệng bình. Cốc đục yếu hơn lượt chuẩn hoặc vẫn trong nếu đã chờ quá lâu. |
+| **9c. Bỏ qua ống dẫn** | Giấm → bình. Nước vôi → cốc. Bột → bình. Để bình mở khoảng 12 giây rồi chọn **Kết thúc**. | Có bọt trong bình, nước vôi vẫn trong. Khí chưa được dẫn sang cốc. Thử lại và lắp ống ngay sau khi thả bột. |
+| **10. Pha loãng nước vôi** | Nước cất → **cốc**. Rót thêm khoảng 30 mL nước vôi vào cốc. Giấm → bình. Bột → bình. Lắp ống. Quan sát liên tục khoảng 25 giây. | Cốc có thể đục nhẹ rồi trong lại sớm. Trong cốc có ít nước vôi hơn lượt chuẩn. So sánh với cách 2, khi nước cất ở trong bình. |
+| **11. Làm sạch sau khi rót nhầm** | Giấm → cốc. Chạm cốc → **Đổ bỏ**. Chạm lại cốc → **Tráng**. Rót nước vôi mới vào cốc. Giấm → bình. Bột → bình. Lắp ống. | Tráng làm giảm lượng giấm còn bám. Cốc có thể đục lại sau khi khí đi qua. Dùng cùng cách này để vệ sinh bình. |
+| **12. Thêm gói bột thứ hai** | Giấm → bình một lần. Nước vôi → cốc. Bột → bình **hai lần liên tiếp**. Lắp ống ngay sau gói thứ hai. Quan sát khoảng 45 giây. | Khí sinh ra nhiều hơn ban đầu. Cốc có thể đục rồi nhạt dần. Khi giấm gần hết, một phần bột còn dư. So sánh với ví dụ B bên dưới. |
+
+#### Hai trường hợp dễ kết luận nhầm
+
+**A. Cốc đục dù chưa dẫn khí.** Rót nước vôi vào cốc, thả bột thẳng vào **cốc** và chờ 3–5 giây. Bột tiếp xúc trực tiếp với nước vôi cũng tạo kết tủa. Bấm **Kết thúc** để xem **Kết quả không hợp lệ** và [giải thích của lượt này](Docs/Images/luot-vua-roi.png). Thử lại với bột trong bình giấm, nước vôi trong cốc và ống nối hai bên.
+
+**B. Cốc đã đục rồi trong trở lại.** Rót giấm vào bình hai lần, rót nước vôi vào cốc một lần. Thả hai gói bột liên tiếp vào bình, lắp ống ngay và quan sát liên tục khoảng 45–60 giây. CO₂ dư có thể làm kết tủa tan dần. Khi cốc đã trong hơn, giữ nguyên ống và rót thêm khoảng 15 mL nước vôi vào cốc. Quan sát xem cốc có đục trở lại. Nếu bạn lắp ống muộn, lượng khí còn lại có thể chưa đủ để thấy rõ cả hai giai đoạn.
+
+<a id="doc-ket-qua"></a>
+### 5.4. Đọc kết quả và thử lại
+
+Chọn **Kết thúc** sau khi quan sát. Ứng dụng xét cả lúc cốc đục nhất do khí từ bình đi sang. Vì vậy ở ví dụ B, bạn vẫn có thể thấy **Nhận biết được CO₂** khi cốc đã trong trở lại.
+
+| Kết luận | Cách hiểu và bước thử tiếp |
+| --- | --- |
+| **Nhận biết được CO₂** | Cốc từng đục rõ do khí đi qua nước vôi. Đọc thêm nhận xét về lượng rót hoặc khí bị thất thoát nếu có. |
+| **Hiện tượng chưa rõ** | Cốc chỉ đục nhẹ. Thử chuẩn bị nước vôi sớm hơn và lắp ống ngay sau khi thả bột. |
+| **Chưa nhận biết được CO₂** | Xem bình có sủi không, sau đó kiểm tra ống, mực chất lỏng và nước vôi trong cốc. |
+| **Kết quả không hợp lệ** | Bột trực tiếp làm đục nước vôi và chưa có đủ dấu hiệu nhận biết khí từ bình. Tráng cốc hoặc chọn **Thực hành lại**. |
+
+- **Thao tác bị chặn** đếm những lần ứng dụng từ chối thao tác, chẳng hạn khi cố thả bột qua nút đang đóng. Rót nhầm vào cốc vẫn thực hiện được. Vì vậy số này có thể bằng 0 ngay cả khi thí nghiệm chưa thành công.
+- **Xem bài học → Lượt vừa rồi** giải thích tối đa ba nhận xét theo lượt thực tế. **Cơ bản** có hai phương trình chính. **Mở rộng** giải thích pha loãng, chất hết trước và CO₂ dư.
+- **Ôn tập** là tùy chọn. Chế độ Hướng dẫn có 6 câu, Tự làm có 9 câu. Sau khi xem điểm, bạn có thể làm lại riêng các câu sai. Chọn **Thực hành lại** để thử tình huống khác.
 
 | Xem lại kiến thức | Đọc giải thích từng đáp án |
 | --- | --- |
@@ -296,7 +361,7 @@ Trong Tự làm, mỗi lần rót đầy thêm 30 mL giấm, 30 mL nước cất
 1. Chọn Windows, kiến trúc Intel 64 bit. Đảm bảo đang dùng mục tiêu Standalone Windows 64.
 2. Chọn **Lab 26110 → Build Windows**. Chờ Console báo `[LabTest] StandaloneWindows64 Succeeded errors 0`.
 3. Mở `Builds\Windows\CO2Studio.exe`. Thử kéo một chai, xoay bàn và chạy hết quy trình.
-4. Đóng ứng dụng. Đưa EXE, `CO2Studio_Data`, `MonoBleedingEdge`, `D3D12`, các tệp DLL và thành phần chạy đi kèm vào cùng một thư mục **CO2 Studio**. Bỏ thư mục kiểm thử `QA` và thư mục có tên chứa `BackUpThisFolder`.
+4. Đóng ứng dụng. Đưa EXE, `CO2Studio_Data`, `MonoBleedingEdge`, `D3D12`, các tệp DLL và thành phần chạy đi kèm vào cùng một thư mục **CO2Studio-3.1.0**. Bỏ thư mục kiểm thử `QA` và thư mục có tên chứa `BackUpThisFolder`.
 5. Nén cả thư mục thành `CO2Studio-Windows.zip`. Giải nén sang vị trí khác rồi chạy lại để chắc chắn các thư viện đi kèm đầy đủ.
 
 ### 6.3. Android
@@ -350,17 +415,17 @@ Select-String -Path .\SHA256SUMS.txt -Pattern '  CO2Studio\.apk$'
 <a id="chay-san"></a>
 ## 7. Dùng bản đã đóng gói
 
-Các tệp trong `Downloads` thuộc bản phát hành 3.0.0. Bản EXE mới từ bước 6.2 chạy trực tiếp trong thư mục Windows đã dựng.
+Để thử các tình huống ở mục 5.3, dùng bản Windows 3.1.0 hoặc tự dựng bản 3.1.0 từ mã nguồn của nhánh này.
 
 | Nhu cầu | Tệp cần lấy |
 | --- | --- |
-| Cài trên điện thoại | [CO2Studio.apk](Downloads/CO2Studio.apk) |
-| Chạy trên máy tính | [CO2Studio-Windows.zip](Downloads/CO2Studio-Windows.zip) |
-| Nhận cả ứng dụng, tài liệu và mã Unity | [CO2Studio-3.0.0.zip](Downloads/CO2Studio-3.0.0.zip) |
-| In ảnh dùng để quét | [01_The_quet_AR.pdf](TeachingKit/01_The_quet_AR.pdf) |
+| Chạy trên Windows 64 bit · 3.1.0 | [Tải ZIP Windows](https://media.githubusercontent.com/media/CUWNHAAJT/My-Unity-Project/feature/co2-studio-chemistry/Downloads/CO2Studio-Windows.zip) · [Xem tệp trong kho](Downloads/CO2Studio-Windows.zip) |
+| In ảnh để quét | [01_The_quet_AR.pdf](TeachingKit/01_The_quet_AR.pdf) |
 | Đối chiếu tệp tải về | [SHA256SUMS.txt](Downloads/SHA256SUMS.txt) |
+| Cài Android · bản cũ 3.0.0 | [CO2Studio.apk](Downloads/CO2Studio.apk) |
+| Tham khảo bộ bàn giao cũ 3.0.0 | [CO2Studio-3.0.0.zip](Downloads/CO2Studio-3.0.0.zip) |
 
-Các liên kết tải ở đầu trang lấy trực tiếp nội dung Git LFS. Nếu mở một tệp trên GitHub, chọn **Download raw file**. Với bộ đầy đủ, giải nén cả thư mục trước khi mở ứng dụng.
+Nếu mở tệp ZIP trên GitHub, chọn **Download raw file** để lấy đủ nội dung lưu bằng Git LFS.
 
 ### 7.1. Trên điện thoại Android
 
@@ -372,9 +437,9 @@ Các liên kết tải ở đầu trang lấy trực tiếp nội dung Git LFS. 
 
 ### 7.2. Trên máy tính Windows
 
-1. Với ZIP Windows, chọn **Extract All** rồi mở thư mục **CO2 Studio**. Với bộ đầy đủ, mở thư mục **Windows**.
+1. Với ZIP Windows 3.1.0, chọn **Extract All** rồi mở thư mục **CO2Studio-3.1.0**. Tệp **Huong-dan.html** cạnh EXE có hướng dẫn thao tác và ví dụ để thử khi ngoại tuyến.
 2. Bấm đúp **CO2Studio.exe**. Giữ nguyên các tệp DLL và thư mục dữ liệu cạnh EXE.
-3. Dùng chuột trái để kéo chai, bình và cốc. Kéo vùng trống để xoay, cuộn con lăn để thu phóng.
+3. Bấm chuột trái lên chai rồi bấm bình hoặc cốc để rót nhanh. Kéo và giữ chai nếu muốn rót từng phần. Kéo vùng trống để xoay, cuộn con lăn để thu phóng.
 4. Chọn **Quét AR** nếu có webcam. Khi chưa có webcam, vẫn có thể hoàn thành cả lượt ở **Bàn 3D**.
 
 <a id="the-quet"></a>
@@ -462,6 +527,6 @@ Get-Content .\QA\pass.txt
 
 ## Tài nguyên
 
-- [Mã nguồn và nhánh phát hành](https://github.com/CUWNHAAJT/My-Unity-Project/tree/release-co2-studio-v3) · [Hướng dẫn nhanh](TeachingKit/00_Bat_dau.txt).
+- [Mã nguồn 3.1.0](https://github.com/CUWNHAAJT/My-Unity-Project/tree/feature/co2-studio-chemistry) · [Hướng dẫn nhanh](TeachingKit/00_Bat_dau.txt).
 - [Video tham khảo cách bố trí không gian thực hành](https://www.youtube.com/watch?v=WzikXYOd0E8) · [Tài nguyên giao diện](Assets/Lab/Resources/Art).
 - Dự án dùng phông Be Vietnam Pro có bổ sung ký tự công thức. Xem [giấy phép SIL Open Font License](Assets/Lab/Resources/Art/OFL.txt).

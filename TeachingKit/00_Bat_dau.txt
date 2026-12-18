@@ -1,48 +1,47 @@
-CO₂ STUDIO 3.0.0
+CO₂ STUDIO 3.1.0
 Đề tài 26110 · Điều chế và nhận biết CO₂
 
 1. Mở ứng dụng
 
-   Nếu bạn đã giải nén bộ CO2Studio-3.0.0
-   • Windows 64 bit · Mở Windows rồi bấm đúp CO2Studio.exe.
-   • Android 10 trở lên, ARM64 · Chép CO2Studio.apk sang điện thoại,
-     mở tệp, chọn Cài đặt rồi mở CO2 Studio.
-   • Muốn sửa dự án · Mở thư mục Unity bằng Unity Hub với Editor 6000.6.4f1.
-     Xem README để cài các công cụ và thiết lập Vuforia.
-
-   Nếu bạn đang mở mã nguồn trên GitHub
-   • Mở README ở đầu nhánh release-co2-studio-v3 và chọn tệp cần tải.
-   • Giải nén trọn bộ CO2Studio-Windows.zip rồi chạy CO2 Studio/CO2Studio.exe.
-     APK và ZIP Windows cũng nằm trong thư mục Downloads của nhánh.
+   • Trên GitHub, chọn nhánh feature/co2-studio-chemistry. Bấm Tải bản
+     Windows 3.1.0 ở đầu README. Giải nén toàn bộ CO2Studio-Windows.zip.
+   • Trong thư mục CO2Studio-3.1.0, bấm đúp CO2Studio.exe. Giữ nguyên
+     các tệp đi kèm. Mở Huong-dan.html để xem thao tác và các tình huống.
+   • APK có sẵn và bộ CO2Studio-3.0.0.zip là bản trước. Để dựng bản mới
+     cho Android, xem mục 3 và mục 6 trong README của nhánh 3.1.0.
 
 2. Chọn nơi đặt bộ dụng cụ
 
-   • Bàn 3D hiện sẵn dụng cụ. Kéo khoảng trống để xoay, cuộn chuột
-     hoặc dùng hai ngón để chỉnh khoảng cách.
+   • Bàn 3D hiện sẵn dụng cụ. Kéo khoảng trống để xoay và cuộn chuột
+     để chỉnh khoảng cách. Bạn có thể thử mọi tình huống ngay tại đây.
    • Quét AR dùng thẻ 01_The_quet_AR.pdf. In A4 ngang ở 100%.
      Kiểm tra ảnh rộng 20 cm, vạch chuẩn dài 5 cm. Đặt giấy phẳng,
      cấp quyền camera rồi đưa đủ bốn góc thẻ vào hình.
-   • Khi mất dấu, đưa camera về thẻ. Có thể chuyển về Bàn 3D
+   • Khi mất dấu, đưa camera về thẻ. Bạn có thể chuyển về Bàn 3D
      và tiếp tục bước đang làm.
 
-3. Thực hành
+3. Làm quen với Hướng dẫn
 
-   1) Kéo chai GIẤM đến bình tam giác, giữ cho giấm chảy.
-   2) Rót NƯỚC VÔI vào cốc. Kéo lên để rót nhanh hơn.
-   3) Thả gói BAKING SODA vào bình tam giác.
-   4) Kéo ống dẫn đến miệng bình ngay khi gói bột rơi xong.
+   Mỗi lần chạm tương ứng một lần bấm chuột trái trên máy tính.
+   1) Chạm chai GIẤM rồi chạm bình tam giác.
+   2) Chạm chai NƯỚC VÔI rồi chạm cốc.
+   3) Chạm gói BAKING SODA rồi chạm bình tam giác.
+   4) Chạm ống dẫn rồi chạm bình ngay sau khi gói bột rơi xong.
    5) Quan sát bọt khí đi qua ống và nước vôi vẩn đục.
 
-   Nhả tay giữa dòng để dừng. Kéo lại đúng chai để rót tiếp.
-   Muốn rót nhanh một lần, chạm vào chai rồi chạm vào vật nhận.
-   Muốn thử độc lập, bấm Hướng dẫn ở góc dưới trái và chọn Tự làm.
+4. Tự làm và thử thay đổi thứ tự
 
-4. Sau khi hoàn thành
-
-   • Mở Xem bài học để đọc hai phản ứng. Chọn Ôn tập 6 câu
-     để nhận giải thích và làm lại những câu sai.
-   • Mở Lịch sử rồi chọn CSV. Windows mở thư mục nhật ký.
-     Android lưu bản xuất trong Download/Lab26110.
+   • Chọn Hướng dẫn ở góc dưới bên trái rồi chọn Tự làm.
+   • Rót nước vôi vào cốc. Cho nước cất rồi thả bột vào bình, đợi
+     5 giây. Thử thêm giấm vào bình, lắp ống ngay và so sánh sau 20 giây.
+   • Muốn rót một ít, kéo và giữ chai đến khi thấy dòng chảy rồi nhả.
+     Mỗi lần rót tiếp đều thêm vào lượng đã có.
+   • Chạm lại dụng cụ đang chọn để bỏ chọn. Chạm bình hoặc cốc khi
+     tay trống để Đổ bỏ hoặc Tráng. Chạm bình đang đóng để Tháo nút.
+   • Chọn Kết thúc → Xem bài học → Lượt vừa rồi. Xem thêm Cơ bản và
+     Mở rộng. Hướng dẫn có 6 câu ôn tập, Tự làm có 9 câu. Ôn tập tùy chọn.
+   • Chọn Thực hành lại để mở lượt mới. Muốn lưu nhật ký, mở Lịch sử
+     rồi chọn CSV. Windows mở thư mục nhật ký.
 
 5. Nếu tổ chức buổi so sánh giấy và AR
 
